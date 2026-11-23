@@ -34,7 +34,11 @@ export const privacyContent: Record<Locale, { title: string; lastUpdated: string
         content: 'Utilizziamo cookie essenziali per il funzionamento del sito e cookie analytics per comprendere come viene utilizzato. Puoi gestire le preferenze sui cookie tramite le impostazioni del tuo browser.',
       },
       {
-        title: '8. Contatti',
+        title: '8. Dati dei candidati e recruitment',
+        content: 'Quando invii una candidatura attraverso la pagina Carriere raccogliamo i dati che fornisci volontariamente: nome, email, telefono, località, link professionali (LinkedIn, portfolio), disponibilità, permesso di lavoro, lettera di presentazione e curriculum vitae. La base giuridica è il consenso e l\'esecuzione di misure precontrattuali. I curricula sono archiviati in modo privato su Vercel Blob e le notifiche interne sono inviate tramite Resend. Conserviamo le candidature per un massimo di 6 mesi dalla ricezione, salvo consenso a una conservazione più lunga o obblighi legali. Non richiediamo dati sanitari o altre categorie particolari di dati. Per accesso, rettifica, cancellazione o revoca del consenso: privacy@mindmedixai.health.',
+      },
+      {
+        title: '9. Contatti',
         content: 'Per domande su questa informativa o sul trattamento dei dati: contact@mindmedixai.health. MindMedix AI, Ancona, Italia.',
       },
     ],
@@ -72,7 +76,11 @@ export const privacyContent: Record<Locale, { title: string; lastUpdated: string
         content: 'We use essential cookies for site functionality and analytics cookies to understand how the site is used. You can manage cookie preferences through your browser settings.',
       },
       {
-        title: '8. Contact',
+        title: '8. Candidate and Recruitment Data',
+        content: 'When you submit an application through the Careers page, we collect the data you provide voluntarily: name, email, phone, location, professional links (LinkedIn, portfolio), availability, work authorization, cover letter, and CV. The legal basis is consent and the performance of pre-contractual measures. CVs are stored privately on Vercel Blob and internal notifications are sent via Resend. We retain applications for a maximum of 6 months from receipt, unless you consent to longer retention or legal obligations require otherwise. We do not request health data or other special categories of data. For access, rectification, erasure, or withdrawal of consent: privacy@mindmedixai.health.',
+      },
+      {
+        title: '9. Contact',
         content: 'For questions about this policy or data processing: contact@mindmedixai.health. MindMedix AI, Ancona, Italy.',
       },
     ],

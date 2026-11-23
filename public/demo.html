@@ -262,9 +262,9 @@
 <div class="stats-bar">
   <div class="stats-bar-inner">
     <div class="stat-cell">
-      <div class="stat-val" style="color:var(--blue-lt)" id="cnt-accuracy">0%</div>
-      <div class="stat-lbl" data-i18n="stats.accuracy">Overall Accuracy</div>
-      <div class="stat-note" data-i18n="stats.accuracyNote">LOWO cross-validation · 10 folds</div>
+      <div class="stat-val" style="color:var(--blue-lt)" id="cnt-accuracy">0</div>
+      <div class="stat-lbl" data-i18n="stats.accuracy">Macro F1 Score</div>
+      <div class="stat-note" data-i18n="stats.accuracyNote">LOWO cross-validation · 170 samples</div>
     </div>
     <div class="stat-cell">
       <div class="stat-val" style="color:var(--red)" id="cnt-recall">0%</div>
@@ -465,8 +465,8 @@
         <div class="cm-note" data-i18n="val.crisisNote">Recall · 29 samples · 28/29 caught</div>
       </div>
       <div class="accuracy-pair">
-        <div><div class="acc-val">97.1%</div><div class="acc-lbl" data-i18n="val.overallAcc">Overall Accuracy</div></div>
         <div><div class="acc-val">0.97</div><div class="acc-lbl" data-i18n="val.f1">Macro F1 Score</div></div>
+        <div><div class="acc-val">97%</div><div class="acc-lbl" data-i18n="stats.recall">Crisis Recall</div></div>
       </div>
     </div>
     <div class="val-card">
@@ -475,9 +475,9 @@
         <div class="method-row"><span class="method-key" data-i18n="val.m1k">Data source</span><span data-i18n="val.m1v">34 real Italian hospital wards (Ceschia et al., 2023)</span></div>
         <div class="method-row"><span class="method-key" data-i18n="val.m2k">Model</span><span data-i18n="val.m2v">XGBoost multiclass classifier (3 risk levels)</span></div>
         <div class="method-row"><span class="method-key" data-i18n="val.m3k">Validation</span><span data-i18n="val.m3v">Leave-One-Ward-Out CV — 10 folds, 170 samples</span></div>
-        <div class="method-row"><span class="method-key" data-i18n="val.m4k">Temporal CV</span><span data-i18n="val.m4v">Train weeks 1–4, predict week 5 → 97.1%</span></div>
+        <div class="method-row"><span class="method-key" data-i18n="val.m4k">Temporal CV</span><span data-i18n="val.m4v">Train weeks 1–4, predict week 5 → F1 0.97</span></div>
         <div class="method-row"><span class="method-key" data-i18n="val.m5k">Privacy</span><span data-i18n="val.m5v">Zero personal data — anonymous IDs only</span></div>
-        <div class="method-row"><span class="method-key" data-i18n="val.m6k">Compliance</span><span data-i18n="val.m6v">GDPR Art.89 · EU AI Act ready</span></div>
+        <div class="method-row"><span class="method-key" data-i18n="val.m6k">Compliance</span><span data-i18n="val.m6v">GDPR principles · EU AI Act in development</span></div>
         <div class="method-row"><span class="method-key" data-i18n="val.m7k">Not a device</span><span data-i18n="val.m7v">Operational AI only — NOT a medical device</span></div>
       </div>
       <div style="margin-top:16px;padding:10px 12px;background:rgba(16,185,129,.07);border:1px solid var(--green);border-radius:6px;font-size:11px;color:var(--green)" data-i18n="val.privacy">
@@ -496,13 +496,13 @@
   <div class="pipeline">
     <div class="pipe-step" style="background:var(--card)"><div class="pipe-num">01</div><div class="pipe-title" data-i18n="pipe.t1">Data Ingestion</div><div class="pipe-desc" data-i18n="pipe.d1">Anonymised shift rosters and absence records from your HR system. No patient data ever touched.</div><div class="pipe-tag" data-i18n="pipe.tag1">Zucchetti · TeamSystem · HL7</div></div>
     <div class="pipe-step" style="background:var(--navy)"><div class="pipe-num">02</div><div class="pipe-title" data-i18n="pipe.t2">Signal Extraction</div><div class="pipe-desc" data-i18n="pipe.d2">22 weekly features per ward: absence rates, overtime trends, fatigue indices, shift refusals — rolling 4-week windows.</div><div class="pipe-tag">22 Features · Rolling 4-week</div></div>
-    <div class="pipe-step" style="background:var(--card)"><div class="pipe-num">03</div><div class="pipe-title" data-i18n="pipe.t3">Risk Prediction</div><div class="pipe-desc" data-i18n="pipe.d3">XGBoost classifier outputs STABLE / AT_RISK / CRISIS with confidence scores and top driving signals per ward.</div><div class="pipe-tag">97.1% Accuracy · 97% Crisis Recall</div></div>
+    <div class="pipe-step" style="background:var(--card)"><div class="pipe-num">03</div><div class="pipe-title" data-i18n="pipe.t3">Risk Prediction</div><div class="pipe-desc" data-i18n="pipe.d3">XGBoost classifier outputs STABLE / AT_RISK / CRISIS with confidence scores and top driving signals per ward.</div><div class="pipe-tag">F1 0.97 · Crisis Recall 97%</div></div>
     <div class="pipe-step" style="background:var(--navy)"><div class="pipe-num">04</div><div class="pipe-title" data-i18n="pipe.t4">Action Report</div><div class="pipe-desc" data-i18n="pipe.d4">Weekly dashboard: which wards to act on, available staff IDs, and the cost differential of acting now vs waiting.</div><div class="pipe-tag" data-i18n="pipe.tag4">3-week advance warning</div></div>
   </div>
   <div class="cost-cards">
     <div class="cost-card"><div class="cost-card-sub" data-i18n="costcard.actSub">Cost if you act now</div><div class="cost-card-val" style="color:var(--green)">1.25×</div><div class="cost-card-note" data-i18n="costcard.actNote">Planned overtime — €18.5/h × 1.25</div></div>
     <div class="cost-card"><div class="cost-card-sub" data-i18n="costcard.waitSub">Cost if you wait</div><div class="cost-card-val" style="color:var(--red)">1.90×</div><div class="cost-card-note" data-i18n="costcard.waitNote">Agency (gettonisti) — €35/h gross</div></div>
-    <div class="cost-card" style="background:rgba(16,185,129,.06);border-color:var(--green)"><div class="cost-card-sub" data-i18n="costcard.saveSub">Avg saving per crisis prevented</div><div class="cost-card-val" style="color:var(--green)">€2,400</div><div class="cost-card-note" data-i18n="costcard.saveNote">Per ward event · scales with hospital size</div></div>
+    <div class="cost-card" style="background:rgba(16,185,129,.06);border-color:var(--green)"><div class="cost-card-sub" data-i18n="costcard.saveSub">Saving from prevented crisis</div><div class="cost-card-val" style="color:var(--green)">Prevention</div><div class="cost-card-note" data-i18n="costcard.saveNote">Prevention vs waiting</div></div>
   </div>
 </section>
 
@@ -517,8 +517,8 @@
       <a href="/MindMedix_Sample_Report.pdf" class="btn-outline" download="MindMedix_Sample_Report.pdf" data-i18n="cta.btn2">Download Sample Report</a>
     </div>
     <div class="cta-badges">
-      <span class="cta-badge"><span class="cta-check">✓</span> <span data-i18n="cta.b1">GDPR compliant</span></span>
-      <span class="cta-badge"><span class="cta-check">✓</span> <span data-i18n="cta.b2">EU AI Act ready</span></span>
+      <span class="cta-badge"><span class="cta-check">✓</span> <span data-i18n="cta.b1">GDPR principles</span></span>
+      <span class="cta-badge"><span class="cta-check">✓</span> <span data-i18n="cta.b2">EU AI Act in development</span></span>
       <span class="cta-badge"><span class="cta-check">✓</span> <span data-i18n="cta.b3">Not a medical device</span></span>
       <span class="cta-badge"><span class="cta-check">✓</span> <span data-i18n="cta.b4">No patient data</span></span>
     </div>
@@ -534,7 +534,7 @@
     </div>
     <div style="text-align:right">
       <a href="https://mindmedixai.health/en">mindmedixai.health</a><br>
-      <span>GDPR · EU AI Act · <span data-i18n="footer.notDevice">Not a medical device</span></span>
+      <span>GDPR · EU AI Act framework · <span data-i18n="footer.notDevice">Not a medical device</span></span>
     </div>
   </footer>
 </div>
@@ -553,7 +553,7 @@ const T = {
     'hero.cta1':'Try the Model →','hero.cta2':'Book a Call →',
     'hero.cardTitle':'Current Week — All Departments',
     'hero.moreText':'+ 5 more departments below ↓',
-    'stats.accuracy':'Overall Accuracy','stats.accuracyNote':'LOWO cross-validation · 10 folds',
+    'stats.accuracy':'Macro F1 Score','stats.accuracyNote':'LOWO cross-validation · 170 samples',
     'stats.recall':'Crisis Recall','stats.recallNote':'28 / 29 crisis events caught',
     'stats.wards':'Real Hospital Wards','stats.wardsNote':'Italian NHS data · Ceschia 2023',
     'stats.weeks':'3 Weeks','stats.weeksLbl':'Advance Warning','stats.weeksNote':'Before shortage becomes critical',
@@ -600,14 +600,14 @@ const T = {
     'val.stableNote':'Recall · 91 samples · 0 false negatives',
     'val.atriskNote':'Recall · 50 samples',
     'val.crisisNote':'Recall · 29 samples · 28/29 caught',
-    'val.overallAcc':'Overall Accuracy','val.f1':'Macro F1 Score',
+    'val.overallAcc':'F1 Score','val.f1':'Macro F1 Score',
     'val.methodTitle':'Methodology & Compliance',
     'val.m1k':'Data source','val.m1v':'34 real Italian hospital wards (Ceschia et al., 2023)',
     'val.m2k':'Model','val.m2v':'XGBoost multiclass classifier (3 risk levels)',
     'val.m3k':'Validation','val.m3v':'Leave-One-Ward-Out CV — 10 folds, 170 samples',
-    'val.m4k':'Temporal CV','val.m4v':'Train weeks 1–4, predict week 5 → 97.1%',
+    'val.m4k':'Temporal CV','val.m4v':'Train weeks 1–4, predict week 5 → F1 0.97',
     'val.m5k':'Privacy','val.m5v':'Zero personal data — anonymous IDs only',
-    'val.m6k':'Compliance','val.m6v':'GDPR Art.89 · EU AI Act ready',
+    'val.m6k':'Compliance','val.m6v':'GDPR principles · EU AI Act in development',
     'val.m7k':'Not a device','val.m7v':'Operational AI only — NOT a medical device',
     'val.privacy':'MindMedix AI never processes patient data or personal nurse identifiers.',
     'how.label':'Platform Pipeline','how.title':'How It Works',
@@ -625,7 +625,7 @@ const T = {
     'cta.title':'48-hour setup. Zero risk. Immediate insight.',
     'cta.sub':'Connect your existing HR scheduling data and receive your first staffing risk report within 48 hours. No infrastructure changes. No personal data required.',
     'cta.btn1':'Book a Call — 30 min →','cta.btn2':'Download Sample Report',
-    'cta.b1':'GDPR compliant','cta.b2':'EU AI Act ready','cta.b3':'Not a medical device','cta.b4':'No patient data',
+    'cta.b1':'GDPR principles','cta.b2':'EU AI Act in development','cta.b3':'Not a medical device','cta.b4':'No patient data',
     'footer.tagline':'Hospital Workforce Intelligence',
     'footer.note':'Illustrative demo · Based on anonymised Italian hospital data (Ceschia et al., 2023)',
     'footer.notDevice':'Not a medical device',
@@ -639,7 +639,7 @@ const T = {
     'hero.cta1':'Prova il Modello →','hero.cta2':'Prenota una Call →',
     'hero.cardTitle':'Settimana Corrente — Tutti i Reparti',
     'hero.moreText':'+ 5 altri reparti qui sotto ↓',
-    'stats.accuracy':'Accuratezza Complessiva','stats.accuracyNote':'LOWO cross-validation · 10 fold',
+    'stats.accuracy':'F1 Macro','stats.accuracyNote':'LOWO cross-validation · 170 campioni',
     'stats.recall':'Rilevamento Crisi','stats.recallNote':'28 / 29 crisi rilevate',
     'stats.wards':'Reparti Ospedalieri Reali','stats.wardsNote':'Dati NHS italiani · Ceschia 2023',
     'stats.weeks':'3 Settimane','stats.weeksLbl':'Anticipo','stats.weeksNote':'Prima che la carenza diventi critica',
@@ -686,14 +686,13 @@ const T = {
     'val.stableNote':'Recall · 91 campioni · 0 falsi negativi',
     'val.atriskNote':'Recall · 50 campioni',
     'val.crisisNote':'Recall · 29 campioni · 28/29 crisi rilevate',
-    'val.overallAcc':'Accuratezza Complessiva','val.f1':'Macro F1 Score',
-    'val.methodTitle':'Metodologia e Conformità',
+    'val.overallAcc':'F1 Macro','val.f1':'Macro F1 Score','val.methodTitle':'Metodologia e Conformità',
     'val.m1k':'Fonte dati','val.m1v':'34 reparti ospedalieri italiani reali (Ceschia et al., 2023)',
     'val.m2k':'Modello','val.m2v':'Classificatore XGBoost multiclasse (3 livelli di rischio)',
     'val.m3k':'Validazione','val.m3v':'Leave-One-Ward-Out CV — 10 fold, 170 campioni',
-    'val.m4k':'CV Temporale','val.m4v':'Train settimane 1–4, previsione settimana 5 → 97.1%',
+    'val.m4k':'CV Temporale','val.m4v':'Train settimane 1–4, previsione settimana 5 → F1 0.97',
     'val.m5k':'Privacy','val.m5v':'Nessun dato personale — solo ID anonimi',
-    'val.m6k':'Conformità','val.m6v':'GDPR Art.89 · Pronto EU AI Act',
+    'val.m6k':'Conformità','val.m6v':'GDPR principles · EU AI Act in development',
     'val.m7k':'Non è un dispositivo','val.m7v':'Solo AI operativa — NON è un dispositivo medico',
     'val.privacy':'MindMedix AI non elabora mai dati paziente o identificatori personali degli infermieri.',
     'how.label':'Pipeline della Piattaforma','how.title':'Come Funziona',
@@ -711,7 +710,7 @@ const T = {
     'cta.title':'Setup 48 ore. Rischio zero. Insight immediato.',
     'cta.sub':'Collega i tuoi dati di scheduling HR esistenti e ricevi il tuo primo report di rischio del personale entro 48 ore. Nessuna modifica infrastrutturale. Nessun dato personale richiesto.',
     'cta.btn1':'Prenota una Call — 30 min →','cta.btn2':'Scarica Report di Esempio',
-    'cta.b1':'Conforme GDPR','cta.b2':'Pronto EU AI Act','cta.b3':'Non è un dispositivo medico','cta.b4':'Nessun dato paziente',
+    'cta.b1':'GDPR principles','cta.b2':'EU AI Act in sviluppo','cta.b3':'Non è un dispositivo medico','cta.b4':'Nessun dato paziente',
     'footer.tagline':'Intelligenza per il Personale Ospedaliero',
     'footer.note':'Demo illustrativa · Basata su dati ospedalieri italiani anonimi (Ceschia et al., 2023)',
     'footer.notDevice':'Non è un dispositivo medico',
@@ -806,13 +805,13 @@ function animateCount(id, target, suffix, duration) {
   (function step(now) {
     const t = Math.min((now-start)/duration, 1);
     const e = 1-Math.pow(1-t,3);
-    el.textContent = Math.round(target*e)+suffix;
+    el.textContent = (Number.isInteger(target) ? Math.round(target*e) : (target*e).toFixed(2)) + suffix;
     if (t<1) requestAnimationFrame(step);
   })(start);
 }
 new IntersectionObserver(entries => {
   if (entries[0].isIntersecting) {
-    animateCount('cnt-accuracy',97,'%',1200);
+    animateCount('cnt-accuracy',0.97,'',1200);
     animateCount('cnt-recall',  97,'%',1200);
     animateCount('cnt-hospitals',34,'',900);
   }

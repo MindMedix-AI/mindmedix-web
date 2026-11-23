@@ -1,6 +1,6 @@
 'use client'
 
-import Header from '@/components/Header'
+import Nav from '@/components/layout/Nav'
 import { useLanguage } from '@/context/LanguageContext'
 import { translations } from '@/lib/translations'
 
@@ -10,7 +10,7 @@ export default function DemoPage() {
 
   return (
     <>
-      <Header />
+      <Nav />
       <main className="pt-[72px] bg-[#080C14]" style={{ height: '100dvh', display: 'flex', flexDirection: 'column' }}>
         <div className="flex-1 relative">
           <iframe

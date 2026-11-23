@@ -90,6 +90,7 @@ Our platform forecasts staffing shortages, operational stress, and burnout risks
 ## Contact
 
 - Website: https://mindmedixai.health
+- Careers: https://mindmedixai.health/en/careers
 - Email: contact@mindmedixai.health
 - LinkedIn: https://www.linkedin.com/company/mindmedix-ai
 - GitHub: https://github.com/MindMedix-AI

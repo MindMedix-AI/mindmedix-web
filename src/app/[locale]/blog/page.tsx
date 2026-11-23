@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Header from '@/components/Header'
-import Footer from '@/components/Footer'
+import Nav from '@/components/layout/Nav'
+import Footer from '@/components/layout/Footer'
 import BlogCard from '@/components/BlogCard'
 import BlogSidebar from '@/components/BlogSidebar'
 import { getPosts, getAllAuthors } from '@/lib/posts'
@@ -57,7 +57,7 @@ export default function BlogPage({
 
   return (
     <>
-      <Header />
+      <Nav />
       <main id="main-content" tabIndex={-1}>
         <section className="pt-32 pb-16 px-6">
           <div className="max-w-7xl mx-auto">

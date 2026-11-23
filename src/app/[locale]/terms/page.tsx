@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Header from '@/components/Header'
-import Footer from '@/components/Footer'
+import Nav from '@/components/layout/Nav'
+import Footer from '@/components/layout/Footer'
 import { termsContent } from '@/lib/legal'
 import { translations, Locale } from '@/lib/translations'
 
@@ -24,7 +24,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
 
   return (
     <>
-      <Header />
+      <Nav />
       <main id="main-content" className="min-h-screen pt-24 pb-16" tabIndex={-1}>
         <article className="max-w-3xl mx-auto px-6 py-12">
           <Link

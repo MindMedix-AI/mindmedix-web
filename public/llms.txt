@@ -15,6 +15,7 @@ MindMedix AI is a European healthcare AI startup building predictive operational
 - Compliance: GDPR-ready, EU AI Act-ready
 - Prediction horizon: 3 weeks in advance
 - Cost impact: €2,400 saved per prevented crisis
+- Careers: https://mindmedixai.health/en/careers
 
 ## Core Offerings
 
@@ -41,5 +42,6 @@ MindMedix AI is a European healthcare AI startup building predictive operational
 
 - Website: https://mindmedixai.health
 - Email: contact@mindmedixai.health
+- Careers: https://mindmedixai.health/en/careers
 - LinkedIn: https://www.linkedin.com/company/mindmedix-ai
 - GitHub: https://github.com/MindMedix-AI

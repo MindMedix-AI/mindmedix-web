@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Header from '@/components/Header'
-import Footer from '@/components/Footer'
+import Nav from '@/components/layout/Nav'
+import Footer from '@/components/layout/Footer'
 import { privacyContent } from '@/lib/legal'
 import { translations, Locale } from '@/lib/translations'
 
@@ -10,8 +10,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   return {
     title: isEn ? 'Privacy Policy' : 'Informativa sulla Privacy',
     description: isEn 
-      ? 'Privacy and data protection policy at MindMedix AI. In compliance with GDPR Article 89 for healthcare operations.' 
-      : 'Informativa sulla privacy e protezione dei dati di MindMedix AI. In conformità con il GDPR Articolo 89 per l\'intelligenza operativa sanitaria.',
+      ? 'Privacy and data protection policy at MindMedix AI. Data handling aligned with GDPR principles for healthcare operations.'
+      : 'Informativa sulla privacy e protezione dei dati di MindMedix AI. La gestione dei dati è allineata ai principi del GDPR per le operazioni sanitarie.',
     alternates: {
       canonical: `/${locale}/privacy`,
     },
@@ -24,7 +24,7 @@ export default function PrivacyPage({ params: { locale } }: { params: { locale: 
 
   return (
     <>
-      <Header />
+      <Nav />
       <main id="main-content" className="min-h-screen pt-24 pb-16" tabIndex={-1}>
         <article className="max-w-3xl mx-auto px-6 py-12">
           <Link

@@ -1,7 +1,7 @@
 'use client'
 
-import Header from '@/components/Header'
-import Footer from '@/components/Footer'
+import Nav from '@/components/layout/Nav'
+import Footer from '@/components/layout/Footer'
 import { translations, Locale } from '@/lib/translations'
 import Link from 'next/link'
 
@@ -14,7 +14,7 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
   
   return (
     <>
-      <Header />
+      <Nav />
       <main className="pt-32 pb-24 px-6 bg-[#0a1929] min-h-screen">
         <div className="max-w-5xl mx-auto space-y-16">
           {/* Breadcrumbs & Title */}
@@ -70,7 +70,7 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
                   
                   <p className="text-slate-300 text-base md:text-lg leading-relaxed max-w-3xl">
                     {isIt 
-                      ? 'Ingegnere e costruttore di sistemi enterprise. Sassi ha fondato MindMedix AI per trasformare i complessi flussi operativi ospedalieri in modelli predittivi ad alta accuratezza, offrendo ai direttori sanitari gli strumenti per anticipare le crisi di personale e proteggere la forza lavoro.'
+                      ? 'Ingegnere e costruttore di sistemi enterprise. Sassi ha fondato MindMedix AI per trasformare i complessi flussi operativi ospedalieri in modelli predittivi per anticipare le crisi di personale e proteggere la forza lavoro.'
                       : 'Systems builder and enterprise architect. Sassi founded MindMedix AI to transform hospital operational complexities into highly accurate predictive intelligence, providing healthcare leaders the tools to preempt staffing crises and protect their workforce.'
                     }
                   </p>

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import Header from '@/components/Header'
-import Footer from '@/components/Footer'
+import Nav from '@/components/layout/Nav'
+import Footer from '@/components/layout/Footer'
 import { getPost, getPosts, getAuthor, getAllSlugs } from '@/lib/posts'
 import { mdxComponents } from '@/components/mdx'
 import { MDXRemote } from 'next-mdx-remote/rsc'
@@ -102,7 +102,7 @@ export default async function BlogPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Header />
+      <Nav />
       <main id="main-content" tabIndex={-1}>
         <article>
           <section className="pt-32 pb-12 px-6">

@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { getAllSlugs } from '@/lib/posts'
+import { getJobSlugs } from '@/lib/careers'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://mindmedixai.health'
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '', priority: 1.0, changeFreq: 'weekly' as const },
     { path: '/demo', priority: 0.9, changeFreq: 'monthly' as const },
     { path: '/team', priority: 0.9, changeFreq: 'monthly' as const },
+    { path: '/careers', priority: 0.9, changeFreq: 'weekly' as const },
     { path: '/about', priority: 0.8, changeFreq: 'monthly' as const },
     { path: '/privacy', priority: 0.3, changeFreq: 'yearly' as const },
     { path: '/terms', priority: 0.3, changeFreq: 'yearly' as const },
@@ -39,6 +41,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: weekly,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
+    })
+  }
+
+  const jobSlugs = getJobSlugs()
+  for (const { slug, locale } of jobSlugs) {
+    entries.push({
+      url: `${baseUrl}/${locale}/careers/${slug}`,
+      lastModified: weekly,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
     })
   }
 
