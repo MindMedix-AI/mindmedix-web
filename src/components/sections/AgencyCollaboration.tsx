@@ -43,12 +43,12 @@ export default function AgencyCollaboration() {
     ? [
         { title: 'Solo agenzie approvate', note: 'Nessuna agenzia esterna senza verifica preliminare' },
         { title: 'Approvazione sempre umana', note: 'Nessuna assegnazione automatica senza conferma del direttore' },
-        { title: 'Tracciabilità completa', note: 'Ogni coordinamento documentato e verificabile' },
+        { title: 'Tracciabilità operativa', note: 'Richieste, approvazioni e conferme dovrebbero essere documentate e verificabili' },
       ]
     : [
         { title: 'Approved agencies only', note: 'No external agency without prior verification' },
         { title: 'Human approval always', note: 'No assignment without director confirmation' },
-        { title: 'Full traceability', note: 'Every coordination step documented and auditable' },
+        { title: 'Operational traceability', note: 'Requests, approvals, and confirmations should be documented and verifiable' },
       ]
 
   return (
@@ -56,13 +56,39 @@ export default function AgencyCollaboration() {
       <Container>
         <SectionHeader eyebrow={c.label} title={c.title} lead={c.copy} tone="light" />
 
-        {/* Workflow diagram */}
+        {/* Operating model */}
         <Reveal>
-          <div className="mt-16 rounded-card border border-line-light bg-paper-warm p-6 md:p-10">
+          <div className="mt-16 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {(locale === 'it' ? [
+              { title: 'Partner approvati', body: 'Solo agenzie approvate dall’ospedale possono partecipare ai flussi di coordinamento.' },
+              { title: 'Responsabilità ospedale', body: 'L’ospedale definisce il fabbisogno, approva le opzioni e mantiene l’autorità decisionale.' },
+              { title: 'Responsabilità agenzia', body: 'Il partner approvato conferma disponibilità e informazioni operative secondo il processo concordato.' },
+              { title: 'Approvazione umana', body: 'Nessuna assegnazione dovrebbe essere finalizzata senza revisione e approvazione umana.' },
+              { title: 'Responsabilità e tracciabilità', body: 'Richieste, approvazioni e conferme dovrebbero essere registrate per audit operativo.' },
+              { title: 'Stato attuale vs roadmap', body: 'Il supporto al flusso di coordinamento è in sviluppo; integrazioni live e conferme automatizzate restano elementi di roadmap salvo verifica.' },
+            ] : [
+              { title: 'Approved partners', body: 'Only hospital-approved agencies can participate in coordination workflows.' },
+              { title: 'Hospital responsibilities', body: 'The hospital defines demand, approves options, and retains decision authority.' },
+              { title: 'Agency responsibilities', body: 'The approved partner confirms availability and operational information through the agreed process.' },
+              { title: 'Human approval', body: 'No assignment should be finalised without human review and approval.' },
+              { title: 'Accountability and traceability', body: 'Requests, approvals, and confirmations should be recorded for operational audit.' },
+              { title: 'Current functionality vs roadmap', body: 'Coordination workflow support is in development; live integrations and automated confirmations remain roadmap items unless verified.' },
+            ]).map((item) => (
+              <div key={item.title} className="rounded-card border border-line-light bg-paper-warm p-6">
+                <h3 className="font-sans text-base font-medium tracking-tight text-ink">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft/75">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* Workflow diagram */}
+        <Reveal delay={80}>
+          <div className="mt-8 rounded-card border border-line-light bg-paper-warm p-6 md:p-10">
             <div className="mb-6 flex items-center justify-between">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-soft/60">{labels.flowLabel}</p>
               <span className="rounded-pill border border-line-light bg-paper px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-soft/60">
-                {locale === 'it' ? 'Roadmap' : 'Roadmap'}
+                {locale === 'it' ? 'Illustrativo' : 'Illustrative'}
               </span>
             </div>
             <svg viewBox="0 0 880 240" className="h-auto w-full" role="img" aria-label={locale === 'it' ? 'Flusso di collaborazione con agenzie' : 'Agency collaboration workflow'}>

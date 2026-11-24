@@ -42,14 +42,32 @@ export default function IntegrationArchitecture() {
 
   const trustPoints = locale === 'it'
     ? [
-        { title: 'Nessuna integrazione IT complessa', note: 'Export CSV settimanale dal sistema HR esistente. Zero API, zero installazioni nella fase pilot.' },
-        { title: 'Dati anonimizzati', note: 'Solo metadati operativi. Nessun dato clinico. Nessun accesso a cartelle paziente.' },
-        { title: 'Accanto ai sistemi esistenti', note: 'MindMedix opera come livello di intelligenza sopra i vostri sistemi HR, rostering e gestione della forza lavoro.' },
+        { title: 'Accanto ai sistemi esistenti', note: 'MindMedix è progettato per operare come livello di intelligence accanto ai sistemi HR, rostering e gestione della forza lavoro esistenti. L’ambito di integrazione viene confermato durante la valutazione iniziale.' },
+        { title: 'Ambito dati definito', note: 'I requisiti sui dati, i metodi di trasferimento e le salvaguardie vengono concordati con l’ospedale prima di qualsiasi pilot. Eventuali affermazioni su anonimizzazione o esclusione di dati clinici devono essere verificate nel contesto del progetto.' },
+        { title: 'Onboarding controllato', note: 'La valutazione iniziale parte da export strutturati o metodi di trasferimento concordati, soggetti ad approvazione IT e protezione dati.' },
       ]
     : [
-        { title: 'No complex IT integration', note: 'Weekly CSV export from your existing HR system. Zero APIs, zero installations in the pilot phase.' },
-        { title: 'Anonymised data only', note: 'Operational metadata only. No clinical data. No access to patient records.' },
-        { title: 'Alongside existing systems', note: 'MindMedix operates as an intelligence layer on top of your existing HR, rostering and workforce management systems.' },
+        { title: 'Alongside existing systems', note: 'MindMedix is designed to operate as an intelligence layer alongside existing HR, rostering, and workforce management systems. Integration scope is confirmed during initial evaluation.' },
+        { title: 'Defined data scope', note: 'Data requirements, transfer methods, and safeguards are agreed with the hospital before any pilot. Any anonymisation or clinical-data exclusion claims should be verified for the project context.' },
+        { title: 'Controlled onboarding', note: 'Initial evaluation starts with structured exports or agreed transfer methods, subject to hospital IT and data protection approval.' },
+      ]
+
+  const onboardingSteps = locale === 'it'
+    ? [
+        { title: 'Sistemi sorgente esistenti', body: 'Identificare i sistemi HR, rostering, presenze e operativi rilevanti che contengono i dati di forza lavoro.' },
+        { title: 'Informazioni richieste sulla forza lavoro', body: 'Definire le informazioni operative minime necessarie per la valutazione, con revisione IT e protezione dati.' },
+        { title: 'Preparazione dati e mappatura campi', body: 'Allineare campi, definizioni e formati tra i sistemi sorgente e il modello di valutazione.' },
+        { title: 'Metodo di export e trasferimento concordato', body: 'Concordare un metodo di trasferimento sicuro e appropriato prima di qualsiasi scambio di dati.' },
+        { title: 'Revisione qualità dei dati', body: 'Verificare completezza, coerenza e limiti dei dati prima dell’analisi operativa.' },
+        { title: 'Valutazione operativa iniziale', body: 'Eseguire una valutazione delimitata rispetto al contesto operativo dell’ospedale.' },
+      ]
+    : [
+        { title: 'Existing source systems', body: 'Identify relevant HR, rostering, attendance, and operational systems that hold workforce data.' },
+        { title: 'Required workforce information', body: 'Define the minimum operational information needed for evaluation, with IT and data protection review.' },
+        { title: 'Data preparation and field mapping', body: 'Align fields, definitions, and formats between source systems and the evaluation model.' },
+        { title: 'Agreed export and transfer method', body: 'Agree a secure and appropriate transfer method before any data exchange.' },
+        { title: 'Data-quality review', body: 'Check completeness, consistency, and limitations of the data before operational analysis.' },
+        { title: 'Initial operational evaluation', body: 'Run a bounded evaluation against the hospital’s operational context.' },
       ]
 
   return (
@@ -79,7 +97,7 @@ export default function IntegrationArchitecture() {
                 {locale === 'it' ? 'Architettura di integrazione' : 'Integration architecture'}
               </p>
               <span className="rounded-pill border border-line bg-void px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-text-muted">
-                {locale === 'it' ? 'CSV · settimanale' : 'CSV · weekly'}
+                {locale === 'it' ? 'Metodo concordato' : 'Agreed method'}
               </span>
             </div>
             <svg viewBox="0 0 920 300" className="h-auto w-full" role="img" aria-label={locale === 'it' ? 'Architettura di integrazione MindMedix' : 'MindMedix integration architecture'}>
@@ -194,10 +212,38 @@ export default function IntegrationArchitecture() {
           </div>
         </Reveal>
 
-        {/* Trust points */}
+        {/* Onboarding process */}
         <Reveal delay={120}>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {trustPoints.map((tp, i) => (
+          <div className="mt-10 rounded-card border border-line bg-void-surface p-6 md:p-8">
+            <div className="max-w-3xl">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-text-faint">
+                {locale === 'it' ? 'Onboarding ospedaliero' : 'Hospital onboarding'}
+              </p>
+              <h3 className="mt-3 font-sans text-2xl font-light tracking-tight text-text">
+                {locale === 'it' ? 'Requisiti pratici per la valutazione iniziale.' : 'Practical requirements for initial evaluation.'}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-text-muted">
+                {locale === 'it'
+                  ? 'L’ambito tecnico e di dati viene confermato con i team IT e protezione dati dell’ospedale. Nessun formato, sistema o infrastruttura viene presupposto prima della valutazione.'
+                  : 'Technical and data scope is confirmed with the hospital’s IT and data protection teams. No format, system, or infrastructure capability is assumed before evaluation.'}
+              </p>
+            </div>
+            <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {onboardingSteps.map((step, i) => (
+                <div key={step.title} className="rounded-card border border-line bg-void p-5">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent/80">{String(i + 1).padStart(2, '0')}</span>
+                  <h4 className="mt-3 font-sans text-base font-medium tracking-tight text-text">{step.title}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-text-muted">{step.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Trust points */}
+        <Reveal delay={160}>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {trustPoints.map((tp) => (
               <div key={tp.title} className="rounded-card border border-line bg-void-surface p-6">
                 <div className="flex items-center gap-3">
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-signal-stable/10">

@@ -17,14 +17,14 @@ export const translations = {
     },
     demo: {
       title: 'MindMedix AI — Demo Live',
-      description: 'Esplora il motore predittivo di MindMedix AI. Visualizza i livelli di rischio per reparto, prova il modello in tempo reale e scopri come prevediamo le crisi 3 settimane prima.',
+      description: 'Esplora il motore predittivo di MindMedix AI. Visualizza i livelli di rischio per reparto, prova il modello in tempo reale e valuta segnali di pressione operativa per la pianificazione.',
     },
     hero: {
       label: 'Institutional Workforce Intelligence',
-      headline: 'Rilevamento Preventivo delle Crisi Operative con 3 settimane di anticipo.',
+      headline: 'Intelligenza operativa per anticipare la pressione sulla forza lavoro ospedaliera.',
       headlineHighlight: '',
-      subheadline: 'Intelligence predittiva per sistemi ospedalieri europei. Validata su 34 reparti reali (Ceschia et al., 2023) con F1 0.97 per la crisi operativa. AI operativa per la resilienza della forza lavoro.',
-      authority: 'Dataset validato · Ospedali Italiani · No Clinical AI · Privacy Standard Enterprise',
+      subheadline: 'Intelligence operativa per sistemi ospedalieri europei. Supporta la pianificazione della forza lavoro con segnali predittivi in revisione e supervisione umana. AI operativa per la resilienza della forza lavoro.',
+      authority: 'Evidenze in revisione · Contesto ospedaliero europeo · No Clinical AI · Governance privacy',
       ctaPilot: 'Pianifica Consultazione Strategica',
       ctaPartners: 'Infrastruttura e Metodologia →',
       ctaDemo: 'Prova la Demo Live →',
@@ -65,10 +65,10 @@ export const translations = {
       title: 'Un livello di intelligenza strategica per la continuità operativa',
       intro: 'MindMedix AI integra un layer di intelligenza predittiva sopra i vostri sistemi HR esistenti, fornendo ai direttori sanitari gli strumenti per proteggere la forza lavoro e ottimizzare i costi.',
       features: [
-        { title: 'Modelli Predittivi', description: 'Analizziamo i pattern storici di 34 reparti ospedalieri reali per rilevare carenze 3 settimane prima che accadano.' },
+        { title: 'Modelli Predittivi', description: 'Analizziamo pattern operativi storici per supportare l’identificazione precoce della pressione sulla forza lavoro, nell’ambito di validazione concordato.' },
         { title: 'Intelligence Decisionale (Semafori)', description: 'Nessun dato complesso. Un sistema intuitivo a semaforo indica dove intervenire, permettendo decisioni board-level rapide e basate sui fatti.' },
         { title: 'Ottimizzazione Costi Operativi', description: 'Riduciamo la dipendenza da agenzie e straordinari di emergenza attraverso la prevenzione.' },
-        { title: 'Architettura Privacy-First', description: 'Solo metadati operativi anonimizzati. Nessun dato clinico. Conformità e standard etici in revisione legale.' },
+        { title: 'Architettura Privacy-First', description: 'Ambito di dati operativi concordato con l’ospedale. Nessuna cartella clinica richiesta nel design iniziale. Salvaguardie e requisiti di governance rivisti prima del pilot.' },
       ],
       dashboardTitle: 'Intelligence Operativa - Preview',
       dashboardMetrics: ['Continuità Assistenziale', 'Resilienza Forza Lavoro', 'Protezione Budget'],
@@ -90,8 +90,8 @@ export const translations = {
         { title: 'Human-in-the-loop — sempre', description: 'L\'AI segnala. Il direttore decide. Nessuna modifica autonoma ai turni. Nessun accesso a cartelle cliniche. Solo supporto decisionale operativo.' },
       ],
       securityTitle: 'Sicurezza enterprise',
-      securityDesc: 'Costruito in Europa. Privacy first. Conforme GDPR. Non dispositivo medico. AI etica.',
-      badges: ['GDPR', 'Residenza Dati in UE', 'Human-in-the-loop', 'Non dispositivo medico'],
+      securityDesc: 'Progettato in Europa. Privacy first. Progettato tenendo conto dei principi GDPR. Non dispositivo medico. AI etica.',
+      badges: ['Principi GDPR', 'Governance dati', 'Human-in-the-loop', 'Non dispositivo medico'],
     },
     value: {
       label: 'Impatto',
@@ -112,7 +112,7 @@ export const translations = {
       pillars: [
         { title: 'Costruito in Europa', description: 'Progettato e sviluppato in Italia per standard e normative sanitarie europee.' },
         { title: 'Privacy-first', description: 'I tuoi dati restano tuoi. Nessuna condivisione con terzi. Architettura costruita per la fiducia istituzionale.' },
-        { title: 'Conforme GDPR', description: 'Conformità by design. Residenza dati, consenso e trasparenza al centro.' },
+        { title: 'Progettato con principi GDPR', description: 'Privacy e governance by design. Ambito dati, consenso e trasparenza vengono definiti nel contesto del deployment.' },
         { title: 'AI Human-in-the-Loop', description: 'L\'AI supporta le decisioni; gli umani restano al comando. Nessuna modifica autonoma della forza lavoro.' },
         { title: 'Non un dispositivo medico', description: 'Solo intelligenza operativa. Non diagnosticiamo, trattiamo o sostituiamo il giudizio clinico.' },
         { title: 'AI Etica', description: 'Trasparente, verificabile e allineata con l\'etica sanitaria e i valori istituzionali.' },
@@ -147,7 +147,7 @@ export const translations = {
           }
         ]
       },
-      p1: 'MindMedix AI è una piattaforma di workforce intelligence per ospedali europei. Aiutiamo i sistemi sanitari a prevedere carenze di personale e rischi di burnout con 3 settimane di anticipo, utilizzando dati operativi anonimizzati.',
+      p1: 'MindMedix AI è una piattaforma di workforce intelligence per ospedali europei. Aiutiamo i team ospedalieri ad anticipare la pressione sul personale e il rischio operativo, utilizzando dati operativi della forza lavoro concordati nell’ambito del progetto.',
       p2: 'Sotto la guida di Sassi Hamdi, il nostro team unisce eccellenza tecnica in sistemi AI enterprise con il rigoroso rispetto delle normative europee sulla privacy.',
       p3: 'La nostra visione è un sistema sanitario dove la tecnologia anticipa le crisi operative, permettendo ai direttori sanitari di agire prima che il burnout impatti la qualità delle cure.',
       location: 'Sede Legale',
@@ -173,7 +173,7 @@ export const translations = {
         },
         {
           question: 'Qual è il problema principale che risolve?',
-          answer: 'Risolviamo la crisi strutturale della forza lavoro sanitaria. Prevediamo carenze di personale e burnout con 3 settimane di anticipo, riducendo i costi di emergenza e lo stress del personale.'
+          answer: 'Affrontiamo la pressione sulla pianificazione della forza lavoro aiutando gli ospedali a identificare prima il rischio, supportare le decisioni di pianificazione e rivedere i compromessi operativi prima che la pressione aumenti.'
         },
         {
           question: 'MindMedix AI è un\'IA clinica?',
@@ -185,7 +185,7 @@ export const translations = {
         },
         {
           question: 'Utilizzate dati dei pazienti?',
-          answer: 'No. Il sistema utilizza solo metadati operativi anonimizzati. Non abbiamo accesso ai dati clinici. La gestione dei dati e i presupposti di ricerca rispettano i principi del GDPR.'
+          answer: 'Il design iniziale del prodotto è pensato per lavorare con dati operativi della forza lavoro concordati e non richiede cartelle cliniche a livello di paziente. Ambito dati, salvaguardie e modalità di trattamento vengono definiti con l’ospedale prima di qualsiasi pilot e rivisti rispetto ai requisiti GDPR applicabili.'
         },
         {
           question: 'Dove ha sede MindMedix AI?',
@@ -245,7 +245,7 @@ export const translations = {
       culture: [
         { title: 'Problemi reali', description: 'Lavoriamo su carenze di personale e stress operativo che hanno un impatto diretto sulle persone e sui budget sanitari.' },
         { title: 'Senior by default', description: 'Team compatto, decisioni rapide e responsabilità chiare. Ognuno possiede il proprio ambito dall\'inizio alla fine.' },
-        { title: 'Privacy-first', description: 'Solo metadati operativi anonimizzati. La minimizzazione dei dati è un requisito di progettazione, non un ripensamento.' },
+        { title: 'Privacy-first', description: 'Ambito dati operativi concordato e minimizzazione dei dati. I requisiti vengono definiti con l’ospedale prima del pilot.' },
         { title: 'Velocità con rigore', description: 'Iteriamo in fretta, ma con test, revisioni e documentazione. La qualità non è negoziabile in sanità.' },
       ],
       benefitsLabel: 'Cosa offriamo',
@@ -354,7 +354,7 @@ export const translations = {
     },
     demo: {
       title: 'MindMedix AI — Live Demo',
-      description: 'Explore the MindMedix AI prediction engine. View per-ward risk levels, try the model in real time, and see how we predict staffing crises 3 weeks in advance.',
+      description: 'Explore the MindMedix AI prediction engine. View per-ward risk levels, try the model in real time, and see how workforce pressure signals can support earlier planning review.',
     },
     hero: {
       label: 'Institutional Workforce Intelligence',
@@ -427,8 +427,8 @@ export const translations = {
         { title: 'Human-in-the-loop — always', description: 'The AI flags. The director decides. No autonomous shift changes. No access to medical records. Operational decision support only.' },
       ],
       securityTitle: 'Enterprise-grade security',
-      securityDesc: 'Built in Europe. Privacy-first. GDPR-aware. Not a medical device. Ethical AI.',
-      badges: ['GDPR', 'EU Data Residency', 'Human-in-the-loop', 'Not a medical device'],
+      securityDesc: 'Built in Europe. Privacy-first. Designed with GDPR principles in mind. Not a medical device. Ethical AI.',
+      badges: ['GDPR principles', 'Data governance', 'Human-in-the-loop', 'Not a medical device'],
     },
     value: {
       label: 'Impact',
@@ -449,7 +449,7 @@ export const translations = {
       pillars: [
         { title: 'Built in Europe', description: 'Designed and developed in Italy for European healthcare standards and regulations.' },
         { title: 'Privacy-first', description: 'Your data stays yours. No third-party sharing. Architecture built for institutional trust.' },
-        { title: 'GDPR-aware', description: 'Compliance by design. Data residency, consent, and transparency at the core.' },
+        { title: 'Designed with GDPR principles in mind', description: 'Privacy and governance by design. Data scope, consent, and transparency are defined for the deployment context.' },
         { title: 'Human-in-the-loop AI', description: 'AI supports decisions; humans remain in control. No autonomous workforce changes.' },
         { title: 'Not a medical device', description: 'Operational intelligence only. We do not diagnose, treat, or replace clinical judgment.' },
         { title: 'Ethical AI', description: 'Transparent, auditable, and aligned with healthcare ethics and institutional values.' },
@@ -484,7 +484,7 @@ export const translations = {
           }
         ]
       },
-      p1: 'MindMedix AI is a workforce intelligence platform for European hospitals. We help healthcare systems anticipate staffing shortages and burnout risks 3 weeks in advance, using anonymized operational data.',
+      p1: 'MindMedix AI is a workforce intelligence platform for European hospitals. We help healthcare teams anticipate staffing pressure and operational risk earlier, using agreed operational workforce data within a defined project scope.',
       p2: 'Under the leadership of Sassi Hamdi, our team combines technical excellence in enterprise AI systems with a strict commitment to European privacy regulations.',
       p3: 'Our vision is a healthcare system where technology anticipates operational crises, allowing hospital directors to act before burnout impacts the quality of care.',
       location: 'Official Headquarters',
@@ -510,7 +510,7 @@ export const translations = {
         },
         {
           question: 'What problem does MindMedix AI solve?',
-          answer: 'We solve the structural healthcare workforce crisis. We predict staffing shortages and burnout 3 weeks in advance, reducing emergency costs and staff stress.'
+          answer: 'We address workforce planning pressure by helping hospitals identify staffing risk earlier, support planning decisions, and review operational trade-offs before pressure escalates.'
         },
         {
           question: 'Is MindMedix AI a clinical AI?',
@@ -522,7 +522,7 @@ export const translations = {
         },
         {
           question: 'Do you use patient data?',
-          answer: 'No. The system uses only anonymized operational metadata. We have no access to clinical data. Data handling and research assumptions respect GDPR principles.'
+          answer: 'The initial product design is intended to work with agreed operational workforce data and does not require patient-level clinical records. Data scope, safeguards, and handling arrangements are defined with the hospital before any pilot and reviewed for applicable GDPR requirements.'
         },
         {
           question: 'Where is MindMedix AI based?',

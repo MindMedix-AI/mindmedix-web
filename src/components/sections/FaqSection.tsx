@@ -74,8 +74,8 @@ export default function FaqSection() {
                 </p>
                 <p className="mt-4 text-base leading-relaxed text-ink-soft/80">
                   {locale === 'it'
-                    ? 'Il team del pilot ospedaliero risponde a ogni richiesta entro due giorni lavorativi. Nessun dato clinico richiesto.'
-                    : 'The hospital pilot team responds to every request within two working days. No clinical data required.'}
+                    ? 'Il team può rispondere a domande su ambito, dati richiesti, governance e processo di valutazione. I requisiti sui dati vengono confermati durante la valutazione iniziale.'
+                    : 'The team can answer questions about scope, data requirements, governance, and the evaluation process. Data requirements are confirmed during initial evaluation.'}
                 </p>
                 <div className="mt-6">
                   <ButtonLink href={`/${locale}/contact`} size="sm">
@@ -89,9 +89,9 @@ export default function FaqSection() {
                 </p>
                 <ul className="mt-4 space-y-3">
                   {[
-                    locale === 'it' ? 'Nessun dato clinico o paziente' : 'No clinical or patient data',
-                    locale === 'it' ? 'Solo metadati operativi anonimizzati' : 'Anonymised operational metadata only',
-                    locale === 'it' ? 'Conformità in revisione legale' : 'Compliance under legal review',
+                    locale === 'it' ? 'Ambito dati concordato prima del pilot' : 'Data scope agreed before any pilot',
+                    locale === 'it' ? 'Revisione IT e protezione dati richiesta' : 'IT and data protection review required',
+                    locale === 'it' ? 'Supervisione umana nelle decisioni operative' : 'Human oversight in operational decisions',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
                       <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-signal-stable" />
@@ -107,7 +107,7 @@ export default function FaqSection() {
           <Reveal delay={120}>
             <div className="rounded-card border border-line-light bg-paper-warm px-6 md:px-8">
               {c.items.map((item, i) => (
-                <FaqItem key={item.q} question={item.q} answer={item.a} icon={FAQ_ICONS[i]} defaultOpen={i === 0} />
+                <FaqItem key={item.q} question={item.q} answer={item.a} icon={FAQ_ICONS[i] ?? FAQ_ICONS[0]} defaultOpen={i === 0} />
               ))}
             </div>
           </Reveal>

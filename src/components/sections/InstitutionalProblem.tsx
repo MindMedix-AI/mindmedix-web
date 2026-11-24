@@ -137,13 +137,13 @@ export default function InstitutionalProblem() {
   const trustMarkers = locale === 'it'
     ? [
         { label: 'Contesto sanitario europeo', note: 'Progettato per i sistemi ospedalieri europei' },
-        { label: 'Privacy by design', note: 'Solo metadati operativi anonimizzati' },
+        { label: 'Privacy by design', note: 'Ambito dati operativi concordato, rivisto prima del pilot' },
         { label: 'Human-in-the-loop', note: 'L’AI segnala, il direttore decide' },
         { label: 'Ambito operativo', note: 'Nessuna decisione clinica automatizzata' },
       ]
     : [
         { label: 'European healthcare context', note: 'Designed for European hospital systems' },
-        { label: 'Privacy by design', note: 'Anonymised operational metadata only' },
+        { label: 'Privacy by design', note: 'Agreed operational data scope, reviewed before pilot' },
         { label: 'Human-in-the-loop', note: 'AI flags, the director decides' },
         { label: 'Operational scope', note: 'No automated clinical decisions' },
       ]

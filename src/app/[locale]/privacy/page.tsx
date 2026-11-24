@@ -9,9 +9,9 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   const isEn = locale === 'en'
   return {
     title: isEn ? 'Privacy Policy' : 'Informativa sulla Privacy',
-    description: isEn 
-      ? 'Privacy and data protection policy at MindMedix AI. Data handling aligned with GDPR principles for healthcare operations.'
-      : 'Informativa sulla privacy e protezione dei dati di MindMedix AI. La gestione dei dati è allineata ai principi del GDPR per le operazioni sanitarie.',
+    description: isEn
+      ? 'Privacy and data protection policy at MindMedix AI. Data handling is designed with GDPR principles in mind for healthcare operations.'
+      : 'Informativa sulla privacy e protezione dei dati di MindMedix AI. La gestione dei dati è progettata tenendo conto dei principi del GDPR per le operazioni sanitarie.',
     alternates: {
       canonical: `/${locale}/privacy`,
     },

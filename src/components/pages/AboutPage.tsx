@@ -74,12 +74,12 @@ export default function AboutPage() {
               </p>
               <div className="mt-12 grid gap-6 sm:grid-cols-2">
                 <div className="rounded-card border border-line bg-void p-8">
-                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-signal-critical">Non clinico</p>
-                  <p className="mt-4 font-sans text-xl font-light tracking-tight text-text">Niente cartelle cliniche</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-signal-critical">{isIt ? 'Ambito non clinico' : 'Non-clinical scope'}</p>
+                  <p className="mt-4 font-sans text-xl font-light tracking-tight text-text">{isIt ? 'Nessuna cartella clinica richiesta nel design iniziale' : 'No clinical records required in the initial design'}</p>
                 </div>
                 <div className="rounded-card border border-line bg-void p-8">
-                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-signal-critical">100% operativo</p>
-                  <p className="mt-4 font-sans text-xl font-light tracking-tight text-text">Analisi forza lavoro</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-signal-critical">{isIt ? 'Focus operativo' : 'Operational focus'}</p>
+                  <p className="mt-4 font-sans text-xl font-light tracking-tight text-text">{isIt ? 'Intelligence della forza lavoro' : 'Workforce intelligence'}</p>
                 </div>
               </div>
             </div>

@@ -9,8 +9,8 @@ export async function generateMetadata(
       ? 'Live Demo — MindMedix AI | Hospital Staffing Risk Prediction'
       : 'Demo Live — MindMedix AI | Previsione Rischio Personale Ospedaliero',
     description: isEn
-      ? 'Interactive demo: see how MindMedix AI predicts staffing crises 3 weeks in advance, validated on real hospital wards. Operational intelligence, not clinical AI.'
-      : 'Demo interattiva: scopri come MindMedix AI prevede le crisi del personale 3 settimane prima, validata su reparti ospedalieri reali. Intelligenza operativa, non IA clinica.',
+      ? 'Interactive demo: explore how MindMedix AI presents workforce pressure signals for operational planning review. Illustrative operational intelligence, not clinical AI.'
+      : 'Demo interattiva: esplora come MindMedix AI presenta segnali di pressione della forza lavoro per la revisione della pianificazione operativa. Intelligenza operativa illustrativa, non IA clinica.',
     alternates: {
       canonical: `/${locale}/demo`,
       types: {

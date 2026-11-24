@@ -6,34 +6,35 @@ export default function JsonLd({ locale = 'en' }: JsonLdProps) {
   const isEn = locale === 'en'
 
   const faqData = isEn ? [
-    { q: 'What is MindMedix AI?', a: 'MindMedix AI is a European healthcare AI company building predictive operational intelligence for hospitals. We help healthcare systems forecast workforce shortages, detect burnout risks, and optimize operations before crises occur.' },
-    { q: 'How accurate is the prediction model?', a: 'The model was validated on 34 real hospital wards (Ceschia et al., 2023): a macro F1 score of 0.97 for operational crises, with 28 of 29 staffing crises caught in advance.' },
-    { q: 'How far in advance can you predict staffing shortages?', a: 'MindMedix AI predicts operational stress and staffing shortages up to 3 weeks in advance, giving hospital administrators actionable time to intervene.' },
-    { q: 'How does MindMedix AI address GDPR and the EU AI Act?', a: 'MindMedix AI handles operational metadata in line with GDPR principles and is developed with the EU AI Act framework in mind. We process only anonymized operational metadata — zero patient data.' },
+    { q: 'What is MindMedix AI?', a: 'MindMedix AI is a European healthcare AI company building operational workforce intelligence for hospitals. We help healthcare systems anticipate workforce pressure, support planning decisions, and improve operational visibility.' },
+    { q: 'How is the model evaluated?', a: 'MindMedix AI uses research and validation workflows to assess model behaviour on historical operational data. Performance figures are under review and are not presented as validated deployment claims until verification is complete.' },
+    { q: 'How far in advance can staffing pressure be identified?', a: 'MindMedix AI is designed to provide earlier planning signals for operational review. Forecast horizons and performance depend on the deployment context, data quality, and validation scope.' },
+    { q: 'How does MindMedix AI approach GDPR and the EU AI Act?', a: 'MindMedix AI is designed with GDPR principles and the EU AI Act framework in mind. Data scope, safeguards, and processing arrangements are defined with the hospital before any pilot and reviewed for the applicable deployment context.' },
     { q: 'Is this a medical device?', a: 'No. MindMedix AI is an operational intelligence platform, not a medical device. It does not provide clinical decision support or patient diagnosis.' },
-    { q: 'Which hospitals can use MindMedix AI?', a: 'MindMedix AI is designed for European hospitals of any size. Our model has been validated on medium-to-large hospital wards and integrates with existing HR and scheduling systems.' },
-    { q: 'How much does MindMedix AI cost?', a: 'MindMedix AI is currently available through our pilot program. Contact us for a strategic consultation and pilot pricing tailored to your hospital system.' },
-    { q: 'How long does implementation take?', a: 'The initial pilot phase is scoped in short cycles with report delivery within 48 hours of assessment, with full deployment scope depending on each hospital integration.' },
+    { q: 'Which hospitals can use MindMedix AI?', a: 'MindMedix AI is designed for European hospitals evaluating operational workforce intelligence. Integration scope and data requirements are confirmed during initial evaluation.' },
+    { q: 'How much does MindMedix AI cost?', a: 'MindMedix AI is currently available through an evaluation and pilot process. Commercial terms are defined with each hospital based on scope and requirements.' },
+    { q: 'How long does implementation take?', a: 'Evaluation timing depends on data readiness, integration scope, and governance review. Timelines are agreed with the hospital during the initial assessment.' },
   ] : [
-    { q: 'Cos\'è MindMedix AI?', a: 'MindMedix AI è una startup europea di AI sanitaria che sviluppa intelligenza operativa predittiva per gli ospedali. Aiutiamo i sistemi sanitari a prevedere carenze di personale, rilevare rischi di burnout e ottimizzare le operazioni prima delle crisi.' },
-    { q: 'Quanto è accurato il modello predittivo?', a: 'Il modello è stato validato su 34 reparti ospedalieri reali (Ceschia et al., 2023): con un macro F1 di 0.97 per le crisi operative, con 28 delle 29 crisi di carenza individuate in anticipo.' },
-    { q: 'Con quanto anticipo potete prevedere le carenze?', a: 'MindMedix AI prevede stress operativo e carenze di personale fino a 3 settimane in anticipo, dando ai direttori sanitari il tempo per intervenire.' },
-    { q: 'How does MindMedix AI address GDPR and the EU AI Act?', a: 'MindMedix AI gestisce i metadati operativi secondo i principi del GDPR e sviluppa la piattaforma con il quadro normativo dell\'EU AI Act. Elaboriamo solo metadati operativi anonimizzati — zero dati paziente.' },
+    { q: 'Cos\'è MindMedix AI?', a: 'MindMedix AI è una società europea di AI sanitaria che sviluppa intelligence operativa della forza lavoro per gli ospedali. Aiutiamo i sistemi sanitari ad anticipare la pressione sul personale, supportare le decisioni di pianificazione e migliorare la visibilità operativa.' },
+    { q: 'Come viene valutato il modello?', a: 'MindMedix AI utilizza flussi di ricerca e validazione per valutare il comportamento del modello su dati operativi storici. Le metriche di performance sono in revisione e non vengono presentate come affermazioni validate per il deployment finché la verifica non è completa.' },
+    { q: 'Con quanto anticipo può essere identificata la pressione sul personale?', a: 'MindMedix AI è progettata per fornire segnali di pianificazione più tempestivi per la revisione operativa. Orizzonti previsionali e performance dipendono dal contesto di deployment, dalla qualità dei dati e dall’ambito di validazione.' },
+    { q: 'Come MindMedix AI affronta GDPR e EU AI Act?', a: 'MindMedix AI è progettata tenendo conto dei principi del GDPR e del quadro dell’EU AI Act. Ambito dei dati, salvaguardie e modalità di trattamento vengono definiti con l’ospedale prima di qualsiasi pilot e rivisti per il contesto applicabile.' },
     { q: 'È un dispositivo medico?', a: 'No. MindMedix AI è una piattaforma di intelligence operativa, non un dispositivo medico. Non fornisce supporto decisionale clinico né diagnosi.' },
-    { q: 'Quanto costa MindMedix AI?', a: 'MindMedix AI è attualmente disponibile tramite il nostro programma pilota. Contattaci per una consulenza strategica e prezzi pilota personalizzati.' },
-    { q: 'Quanto tempo richiede l\'implementazione?', a: 'La fase iniziale del pilot è organizzata in cicli brevi con consegna del report entro 48 ore della valutazione, mentre l\'estensione completa allo scaling dipende dalle esigenze di integrazione del singolo ospedale.' },
+    { q: 'Quali ospedali possono usare MindMedix AI?', a: 'MindMedix AI è progettata per ospedali europei che valutano intelligence operativa della forza lavoro. Ambito di integrazione e requisiti sui dati vengono confermati durante la valutazione iniziale.' },
+    { q: 'Quanto costa MindMedix AI?', a: 'MindMedix AI è attualmente disponibile tramite un processo di valutazione e pilot. I termini commerciali vengono definiti con ciascun ospedale in base ad ambito e requisiti.' },
+    { q: 'Quanto tempo richiede l\'implementazione?', a: 'I tempi di valutazione dipendono dalla prontezza dei dati, dall’ambito di integrazione e dalla revisione di governance. Le tempistiche vengono concordate con l’ospedale durante la valutazione iniziale.' },
   ]
 
   const howItWorksSteps = isEn ? [
-    { name: 'Connect', text: 'Integrate with existing HR and shift scheduling systems. We ingest anonymized operational data — no patient data required.' },
-    { name: 'Analyze', text: 'Our AI processes 30+ operational risk indicators to build a comprehensive picture of each ward\'s health.' },
-    { name: 'Predict', text: 'The prediction model identifies wards at risk of staffing shortages and operational stress up to 3 weeks in advance.' },
-    { name: 'Act', text: 'Hospital administrators receive clear risk flags (green/yellow/red) and actionable recommendations to prevent crises.' },
+    { name: 'Connect', text: 'Review existing HR and shift scheduling systems. MindMedix AI works with an agreed operational workforce data scope defined before any pilot.' },
+    { name: 'Analyze', text: 'The platform processes operational indicators to build a structured view of workforce pressure and planning constraints.' },
+    { name: 'Predict', text: 'The model generates planning signals to help identify wards or periods that may require earlier operational review.' },
+    { name: 'Act', text: 'Hospital teams receive operational indicators and decision-support views for human-reviewed planning and coordination.' },
   ] : [
-    { name: 'Connetti', text: 'Integrazione con i sistemi HR e di turnistica esistenti. Elaboriamo solo dati operativi anonimizzati — nessun dato paziente.' },
-    { name: 'Analizza', text: 'La nostra AI elabora oltre 30 indicatori di rischio operativo per costruire un quadro completo della salute di ogni reparto.' },
-    { name: 'Prevedi', text: 'Il modello predittivo identifica i reparti a rischio di carenza di personale e stress operativo fino a 3 settimane in anticipo.' },
-    { name: 'Agisci', text: 'I direttori sanitari ricevono chiari indicatori di rischio (verde/giallo/rosso) e raccomandazioni attuabili per prevenire le crisi.' },
+    { name: 'Connetti', text: 'Rivedi i sistemi HR e di turnistica esistenti. MindMedix AI lavora con un ambito di dati operativi della forza lavoro concordato prima di qualsiasi pilot.' },
+    { name: 'Analizza', text: 'La piattaforma elabora indicatori operativi per costruire una vista strutturata della pressione sulla forza lavoro e dei vincoli di pianificazione.' },
+    { name: 'Prevedi', text: 'Il modello genera segnali di pianificazione per aiutare a identificare reparti o periodi che potrebbero richiedere una revisione operativa anticipata.' },
+    { name: 'Agisci', text: 'I team ospedalieri ricevono indicatori operativi e viste di supporto decisionale per pianificazione e coordinamento con revisione umana.' },
   ]
 
   const schema = {

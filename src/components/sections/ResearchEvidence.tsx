@@ -103,8 +103,8 @@ export default function ResearchEvidence() {
   const c = content.evidence
 
   const steps = locale === 'it'
-    ? ['Provenienza dati', 'Definizione campioni', 'Etichette di crisi', 'Validazione LOWO', 'Risultati', 'Limitazioni']
-    : ['Data provenance', 'Sample definition', 'Crisis labels', 'LOWO validation', 'Results', 'Limitations']
+    ? ['Provenienza dati', 'Definizione campioni', 'Etichette di crisi', 'Validazione con reparto escluso', 'Risultati', 'Limitazioni']
+    : ['Data provenance', 'Sample definition', 'Crisis labels', 'Ward-held-out validation', 'Results', 'Limitations']
 
   const evidenceLabels = EVIDENCE_LABELS(locale)
 

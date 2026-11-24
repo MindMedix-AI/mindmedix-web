@@ -42,11 +42,11 @@ const ITEM_ICONS = [
 
 function PrivacyFlowDiagram({ locale }: { locale: string }) {
   const steps = locale === 'it'
-    ? ['Dati HR', 'Anonimizzazione', 'Metadati operativi', 'Intelligenza MindMedix']
-    : ['HR data', 'Anonymisation', 'Operational metadata', 'MindMedix intelligence']
+    ? ['Dati forza lavoro', 'Minimizzazione', 'Dataset operativo concordato', 'Intelligenza MindMedix']
+    : ['Workforce data', 'Minimisation', 'Agreed operational dataset', 'MindMedix intelligence']
   const descs = locale === 'it'
-    ? ['Turni, presenze, costi', 'Rimozione identificatori', 'Solo pattern operativi', 'Previsione e pianificazione']
-    : ['Shifts, attendance, costs', 'Identifier removal', 'Operational patterns only', 'Forecasting & planning']
+    ? ['Turni, presenze, costi', 'Ambito e salvaguardie rivisti', 'Uso operativo definito', 'Previsione e pianificazione']
+    : ['Shifts, attendance, costs', 'Scope and safeguards reviewed', 'Defined operational use', 'Forecasting & planning']
   const colors = ['#e5484d', '#e8a33d', '#2d8cff', '#2f9e6e']
 
   return (
@@ -92,7 +92,7 @@ function PrivacyFlowDiagram({ locale }: { locale: string }) {
         )
       })}
       <text x="360" y="118" textAnchor="middle" fill="rgba(154,160,154,0.6)" fontSize="9" fontFamily="IBM Plex Mono, monospace">
-        {locale === 'it' ? 'Nessun dato clinico · Nessun dato paziente · Solo metadati operativi' : 'No clinical data · No patient data · Operational metadata only'}
+        {locale === 'it' ? 'Ambito dati concordato · Salvaguardie riviste · Supervisione umana' : 'Agreed data scope · Safeguards reviewed · Human oversight'}
       </text>
       <line x1="60" y1="108" x2="660" y2="108" stroke="rgba(47,158,110,0.2)" strokeWidth="1" />
     </svg>
@@ -105,21 +105,21 @@ export default function SecurityResponsibility() {
   const c = content.security
 
   const labels = locale === 'it'
-    ? ['Privacy by design', 'Human-in-the-loop', 'Trasparenza', 'Governance']
-    : ['Privacy by design', 'Human-in-the-loop', 'Transparency', 'Governance']
+    ? ['Ambito dati', 'Supervisione umana', 'Auditabilità', 'Governance']
+    : ['Data scope', 'Human oversight', 'Auditability', 'Governance']
 
   const trustMarkers = locale === 'it'
     ? [
-        { title: 'Dati anonimizzati', note: 'Solo metadati operativi. Nessun dato clinico o paziente.' },
-        { title: 'Residenza dati in UE', note: 'Elaborazione allineata ai framework normativi europei.' },
-        { title: 'Auditabilità', note: 'Ogni decisione tracciabile e verificabile.' },
-        { title: 'Revisione legale in corso', note: 'Conformità in fase di assessment formale.' },
+        { title: 'Ambito e minimizzazione dati', note: 'L’ambito dei dati operativi viene definito e minimizzato con l’ospedale prima del pilot.' },
+        { title: 'Elaborazione, accesso e conservazione', note: 'Metodi di trasferimento, controlli di accesso e conservazione vengono concordati nel contesto del progetto.' },
+        { title: 'Supervisione umana e responsabilità', note: 'I leader operativi mantengono l’autorità decisionale; l’AI supporta la revisione.' },
+        { title: 'Auditabilità e governance', note: 'Le decisioni e i flussi di revisione dovrebbero essere tracciabili e verificabili.' },
       ]
     : [
-        { title: 'Anonymised data', note: 'Operational metadata only. No clinical or patient data.' },
-        { title: 'EU data residency', note: 'Processing aligned with European regulatory frameworks.' },
-        { title: 'Auditability', note: 'Every decision traceable and verifiable.' },
-        { title: 'Legal review in progress', note: 'Compliance under formal assessment.' },
+        { title: 'Data scope and minimisation', note: 'Operational data scope is defined and minimised with the hospital before any pilot.' },
+        { title: 'Processing, access, and retention', note: 'Transfer methods, access controls, and retention are agreed for the project context.' },
+        { title: 'Human oversight and accountability', note: 'Operational leaders retain decision authority; AI supports review.' },
+        { title: 'Auditability and governance', note: 'Decisions and review workflows should be traceable and verifiable.' },
       ]
 
   return (
@@ -150,7 +150,7 @@ export default function SecurityResponsibility() {
                 {locale === 'it' ? 'Flusso privacy dei dati' : 'Data privacy flow'}
               </p>
               <span className="rounded-pill border border-line-light bg-paper px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-soft/60">
-                {locale === 'it' ? 'Solo metadati' : 'Metadata only'}
+                {locale === 'it' ? 'Ambito definito' : 'Defined scope'}
               </span>
             </div>
             <PrivacyFlowDiagram locale={locale} />

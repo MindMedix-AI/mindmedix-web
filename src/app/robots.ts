@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/'],
+        disallow: ['/api/', '/admin/'],
       },
       {
         userAgent: 'CCBot',
@@ -25,6 +25,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: ['/', '/llms.txt', '/llms-full.txt'],
       },
     ],
-    sitemap: 'https://mindmedixai.health/sitemap.xml',
+    sitemap: 'https://www.mindmedixai.health/sitemap.xml',
   }
 }

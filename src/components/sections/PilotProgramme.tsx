@@ -7,22 +7,36 @@ import { homeEn } from '@/content/en/home'
 import { homeIt } from '@/content/it/home'
 
 const STEP_ICONS = [
-  // 1. You give us the data — upload/export
+  // 1. Readiness assessment
   () => (
     <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-      <polyline points="17 8 12 3 7 8" />
-      <line x1="12" y1="3" x2="12" y2="15" />
+      <path d="M9 11l2 2 4-4" />
+      <path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" />
     </svg>
   ),
-  // 2. We run the model — gear/settings
+  // 2. Data scope and baseline
+  () => (
+    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h10" />
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+    </svg>
+  ),
+  // 3. Operational evaluation
   () => (
     <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
       <circle cx="12" cy="12" r="3" />
-      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
     </svg>
   ),
-  // 3. You decide — checkmark
+  // 4. Stakeholder review
+  () => (
+    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+    </svg>
+  ),
+  // 5. Decision
   () => (
     <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
       <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
@@ -38,16 +52,16 @@ export default function PilotProgramme() {
 
   const benefits = locale === 'it'
     ? [
-        { title: 'Zero costi se non adatto', note: 'Nessun impegno finanziario se il pilot non soddisfa le aspettative' },
-        { title: 'Un solo reparto', note: 'Ambito circoscritto, rischio controllato, risultati misurabili' },
-        { title: 'Otto settimane', note: 'Tempo sufficiente per validare il valore operativo' },
-        { title: 'Dati anonimizzati', note: 'Solo metadati operativi, nessun dato clinico o paziente' },
+        { title: 'Ambito delimitato', note: 'Valutazione su un singolo reparto con obiettivi e confini concordati' },
+        { title: 'Decisione ospedaliera', note: 'L’ospedale valuta i risultati e decide se adottare, estendere o fermarsi' },
+        { title: 'Otto settimane', note: 'Finestra temporale definita per la valutazione operativa iniziale' },
+        { title: 'Ambito dati concordato', note: 'Requisiti, trasferimento e salvaguardie dei dati definiti prima del pilot' },
       ]
     : [
-        { title: 'No cost if it does not fit', note: 'No financial commitment if the pilot does not meet expectations' },
-        { title: 'Single ward scope', note: 'Bounded scope, controlled risk, measurable results' },
-        { title: 'Eight weeks', note: 'Enough time to validate operational value' },
-        { title: 'Anonymised data', note: 'Operational metadata only, no clinical or patient data' },
+        { title: 'Bounded scope', note: 'Single-ward evaluation with agreed objectives and boundaries' },
+        { title: 'Hospital-led decision', note: 'The hospital reviews results and decides whether to adopt, extend, or stop' },
+        { title: 'Eight weeks', note: 'A defined window for initial operational evaluation' },
+        { title: 'Agreed data scope', note: 'Data requirements, transfer, and safeguards defined before the pilot' },
       ]
 
   return (
@@ -73,12 +87,12 @@ export default function PilotProgramme() {
           <div className="mt-20 rounded-card border border-line bg-void-surface p-6 md:p-10">
             <div className="relative">
               {/* connecting line with animated dots */}
-              <div aria-hidden className="absolute left-8 right-8 top-10 h-px md:left-16 md:right-16">
+              <div aria-hidden className="absolute left-8 right-8 top-10 hidden h-px lg:block lg:left-12 lg:right-12">
                 <div className="h-full w-full" style={{ background: 'linear-gradient(90deg, rgba(45,140,255,0.15) 0%, rgba(45,140,255,0.5) 50%, rgba(45,140,255,0.15) 100%)' }} />
                 <span className="pilot-flow-dot absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_10px_3px_rgba(45,140,255,0.5)]" style={{ left: 0 }} />
                 <span className="pilot-flow-dot-2 absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_10px_3px_rgba(45,140,255,0.5)]" style={{ left: 0 }} />
               </div>
-              <ol className="relative grid gap-8 md:grid-cols-3 md:gap-6">
+              <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
                 {c.steps.map((s, i) => (
                   <li key={s.key} className="flex flex-col items-center text-center">
                     <Reveal delay={i * 120}>
@@ -87,7 +101,7 @@ export default function PilotProgramme() {
                         <span className="mt-1 font-mono text-[9px] text-text-faint">{String(i + 1).padStart(2, '0')}</span>
                       </div>
                       <h3 className="mt-8 font-sans text-xl font-light tracking-tight text-text">{s.title}</h3>
-                      <p className="mt-3 max-w-[220px] text-base leading-relaxed text-text-muted">{s.body}</p>
+                      <p className="mt-3 max-w-[240px] text-sm leading-relaxed text-text-muted">{s.body}</p>
                     </Reveal>
                   </li>
                 ))}
@@ -123,8 +137,8 @@ export default function PilotProgramme() {
             </ButtonLink>
             <p className="max-w-lg text-center text-sm text-text-muted">
               {locale === 'it'
-                ? 'Ambito circoscritto · Dati anonimizzati · Nessun obbligo di adozione'
-                : 'Bounded scope · Anonymised data · No obligation to adopt'}
+                ? 'Ambito circoscritto · Ambito dati concordato · Decisione di adozione dell’ospedale'
+                : 'Bounded scope · Agreed data scope · Hospital adoption decision'}
             </p>
           </div>
         </Reveal>

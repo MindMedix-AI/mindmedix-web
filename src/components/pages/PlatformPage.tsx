@@ -4,8 +4,9 @@ import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
 import Reveal from '@/components/motion/Reveal'
 import { ButtonLink, Container } from '@/components/ui'
-import PlatformCapabilities from '@/components/sections/PlatformCapabilities'
+import WhoMindMedixServes from '@/components/sections/WhoMindMedixServes'
 import IntegrationArchitecture from '@/components/sections/IntegrationArchitecture'
+import PlatformCapabilities from '@/components/sections/PlatformCapabilities'
 import HowItWorksFlow from '@/components/sections/HowItWorksFlow'
 import ProductExperience from '@/components/sections/ProductExperience'
 import HospitalUseCases from '@/components/sections/HospitalUseCases'
@@ -84,6 +85,7 @@ export default function PlatformPage() {
         </Container>
       </section>
 
+      <WhoMindMedixServes />
       <div id="platform-architecture">
         <IntegrationArchitecture />
       </div>

@@ -68,7 +68,7 @@ export default function FinalCta() {
                   {c.cta}
                 </ButtonLink>
                 <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-text-faint">
-                  {locale === 'it' ? 'Ambito circoscritto · Dati anonimizzati · Nessun obbligo' : 'Bounded scope · Anonymised data · No obligation'}
+                  {locale === 'it' ? 'Ambito circoscritto · Ambito dati concordato · Nessun obbligo' : 'Bounded scope · Agreed data scope · No obligation'}
                 </p>
               </div>
             </div>

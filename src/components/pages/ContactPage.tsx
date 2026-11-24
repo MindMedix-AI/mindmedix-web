@@ -1,13 +1,17 @@
 'use client'
 
 import { Suspense, useEffect, useState } from 'react'
+import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { Container, Field } from '@/components/ui'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
 import Reveal from '@/components/motion/Reveal'
+import { useLanguage } from '@/context/LanguageContext'
 
 function ContactForm({ initialInterest }: { initialInterest: string }) {
+  const { locale } = useLanguage()
+  const isIt = locale === 'it'
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -134,6 +138,15 @@ function ContactForm({ initialInterest }: { initialInterest: string }) {
                     />
                   </Field>
                   <input type="text" name="website" value={formData.website} onChange={handleChange} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
+                  <p className="text-xs leading-relaxed text-text-muted">
+                    {isIt
+                      ? 'Non includere informazioni sui pazienti, cartelle cliniche o dati personali sensibili in questo modulo. '
+                      : 'Please do not include patient information, clinical records, or sensitive personal data in this form. '}
+                    <Link href={`/${locale}/privacy`} className="text-accent-bright underline-offset-2 hover:underline">
+                      {isIt ? 'Informativa sulla privacy' : 'Privacy Policy'}
+                    </Link>
+                  </p>
 
                   {error ? (
                     <p role="alert" className="rounded-control border border-signal-critical/40 bg-signal-critical/10 px-4 py-3 text-sm text-signal-critical">
