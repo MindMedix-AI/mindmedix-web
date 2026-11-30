@@ -1,235 +1,266 @@
 'use client'
 
+import Image from 'next/image'
+import { Container, SectionHeader, ButtonLink } from '@/components/ui'
+import Reveal from '@/components/motion/Reveal'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
-import { translations, Locale } from '@/lib/translations'
-import Link from 'next/link'
+import { useLanguage } from '@/context/LanguageContext'
+
+const teamStyles = `
+  .mm-team-bg { animation: mm-team-bg 18s cubic-bezier(0.16,1,0.3,1) both; }
+  @keyframes mm-team-bg {
+    from { transform: scale(1.04) translate3d(0,0,0); }
+    to { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
+  }
+  .mm-team-portrait { animation: mm-team-portrait 0.9s cubic-bezier(0.16,1,0.3,1) both; }
+  @keyframes mm-team-portrait {
+    from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  .mm-team-card { transition: transform 300ms cubic-bezier(0.16,1,0.3,1), border-color 300ms ease, background-color 300ms ease; }
+  .mm-team-card:hover { transform: translateY(-4px); }
+  @media (prefers-reduced-motion: reduce) {
+    .mm-team-bg, .mm-team-portrait { animation: none; }
+    .mm-team-card { transition: none; }
+    .mm-team-card:hover { transform: none; }
+  }
+`
+
+function FocusIcon({ index }: { index: number }) {
+  const common = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, 'aria-hidden': true as const }
+  if (index === 0) {
+    return <svg {...common}><path d="M4 21V8l8-5 8 5v13" /><path d="M9 21v-6h6v6" /><path d="M8 11h.01M12 11h.01M16 11h.01" /></svg>
+  }
+  if (index === 1) {
+    return <svg {...common}><rect x="3" y="4" width="12" height="12" rx="2" /><path d="M9 20h9a3 3 0 0 0 3-3V8" /></svg>
+  }
+  if (index === 2) {
+    return <svg {...common}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M8 13h8M8 17h5" /></svg>
+  }
+  return <svg {...common}><circle cx="12" cy="8" r="3" /><path d="M5 21a7 7 0 0 1 14 0" /><path d="M16 11l2 2 3-3" /></svg>
+}
 
 export default function TeamPage({ params: { locale } }: { params: { locale: string } }) {
-  const t = translations[locale as Locale].about
   const isIt = locale === 'it'
-  
-  // Extract Sassi's initials
-  const sassiInitials = "SH"
-  
+
+  const c = isIt
+    ? {
+        heroEyebrow: 'Azienda e leadership',
+        heroTitle: 'Le persone dietro decisioni migliori sulla forza lavoro ospedaliera.',
+        heroLead: 'MindMedix AI riunisce leadership tecnologica, prospettiva clinica e competenze di analisi dati. Il nostro lavoro prende forma dalle operazioni ospedaliere e lascia le decisioni ai professionisti sanitari.',
+        heroNote: 'Founder & CEO · Consulente clinico · Data Analyst Engineer',
+        teamEyebrow: 'Il team',
+        teamTitle: 'Tre prospettive.',
+        teamLead: 'Leadership di prodotto, pratica clinica e analisi dei dati definiscono la direzione di MindMedix AI.',
+        team: [
+          { name: 'Sassi Hamdi', role: 'Founder & CEO', bio: 'Sassi è un architetto software e di sistemi, concentrato sulla costruzione di piattaforme tecnologiche data-intensive. Ha fondato MindMedix AI per sviluppare un livello indipendente di decision intelligence della forza lavoro per gli ospedali, collegando dati operativi, identificando pressione emergente e aiutando i dirigenti sanitari a esplorare scenari e prendere decisioni più consapevoli. Guida la visione di prodotto, l’architettura tecnica e lo sviluppo dell’azienda.', image: '/images/team/sassi-hamdi.webp', linkedin: 'https://www.linkedin.com/in/sassi-hamdi/' },
+          { name: 'Dott. Pietro Coletta', role: 'Consulente clinico', bio: 'Chirurgo in servizio presso Villa Igea ad Ancona, Pietro porta a MindMedix AI una prospettiva clinica diretta. Contribuisce con conoscenze sulle realtà operative ospedaliere, tra cui coordinamento della forza lavoro, esigenze di capacità variabili e pressioni affrontate dai professionisti sanitari. Il suo ruolo aiuta a orientare la rilevanza clinica della piattaforma e l’allineamento ai flussi ospedalieri reali.', image: '/images/team/pietro-coletta.webp', linkedin: 'https://www.linkedin.com/in/pietro-coletta-a9279960/' },
+          { name: 'Asma Taba', role: 'Data Analyst Engineer', bio: 'Asma lavora su analisi dei dati della forza lavoro sanitaria, modellazione dei dati e flussi di machine learning. Il suo lavoro comprende la preparazione e l’analisi di serie temporali operative, lo sviluppo di feature e il supporto alle pipeline analitiche alla base delle capacità predittive di MindMedix AI. Contribuisce a trasformare dati complessi sulla forza lavoro in input strutturati per analisi, previsione e valutazione.', image: '/images/team/asma-taba.webp', linkedin: 'https://www.linkedin.com/in/asma-taba/' },
+        ],
+        focusEyebrow: 'Direzione del prodotto',
+        focusTitle: 'Una missione di prodotto focalizzata.',
+        focusItems: [
+          { title: 'Contesto ospedaliero', body: 'Sviluppare attorno a domande operative reali e flussi concordati con gli ospedali.' },
+          { title: 'Sistemi esistenti', body: 'Agire come livello di intelligence indipendente senza sostituire i sistemi HR, di rostering o di gestione della forza lavoro.' },
+          { title: 'Chiarezza sulle evidenze', body: 'Comunicare maturità, ipotesi, stato di validazione e limitazioni.' },
+          { title: 'Supervisione umana', body: 'Fornire supporto analitico mantenendo ai professionisti ospedalieri l’autorità decisionale.' },
+        ],
+        scopeEyebrow: 'Ambito previsto',
+        scopeTitle: 'Operazioni della forza lavoro, non diagnosi clinica.',
+        scopeBody: 'Il prodotto è progettato per la forza lavoro ospedaliera e non per diagnosi o trattamento clinico. Questa descrizione riflette l’ambito previsto e non costituisce una determinazione formale di classificazione normativa. Il design iniziale non intende richiedere cartelle cliniche a livello di paziente.',
+        ctaEyebrow: 'Collaborazione',
+        ctaTitle: 'Discutere una partnership fondatrice di progettazione.',
+        ctaBody: 'Una conversazione iniziale può esplorare una sfida operativa, un ambito dati concordato e una valutazione ospedaliera focalizzata.',
+        cta: 'Contatta il team',
+      }
+    : {
+        heroEyebrow: 'Company and leadership',
+        heroTitle: 'The people behind better hospital workforce decisions.',
+        heroLead: 'MindMedix AI brings together technology leadership, frontline clinical perspective and data expertise. Our work is shaped by hospital operations and keeps decisions with hospital professionals.',
+        heroNote: 'Founder & CEO · Clinical Advisor · Data Analyst Engineer',
+        teamEyebrow: 'The team',
+        teamTitle: 'Three perspectives.',
+        teamLead: 'Product leadership, clinical practice and data analysis shape how MindMedix AI is being developed.',
+        team: [
+          { name: 'Sassi Hamdi', role: 'Founder & CEO', bio: 'Sassi is a software and systems architect focused on building data-intensive technology platforms. He founded MindMedix AI to develop an independent workforce decision-intelligence layer for hospitals, connecting operational data, identifying emerging workforce pressure, and helping healthcare leaders explore scenarios and make better-informed decisions. He leads the company’s product vision, technical architecture, and development.', image: '/images/team/sassi-hamdi.webp', linkedin: 'https://www.linkedin.com/in/sassi-hamdi/' },
+          { name: 'Dr. Pietro Coletta', role: 'Clinical Advisor', bio: 'A practicing surgeon at Villa Igea in Ancona, Pietro brings a frontline clinical perspective to MindMedix AI. He contributes insight into the operational realities of hospital work, including workforce coordination, changing capacity needs, and the pressures healthcare professionals face. His role helps guide the platform’s clinical relevance and alignment with real hospital workflows.', image: '/images/team/pietro-coletta.webp', linkedin: 'https://www.linkedin.com/in/pietro-coletta-a9279960/' },
+          { name: 'Asma Taba', role: 'Data Analyst Engineer', bio: 'Asma works across healthcare workforce data analysis, data modelling, and machine-learning workflows. Her work includes preparing and analysing operational time-series data, developing features, and supporting the analytical pipelines behind MindMedix AI’s predictive capabilities. She helps translate complex workforce data into structured inputs for analysis, forecasting, and evaluation.', image: '/images/team/asma-taba.webp', linkedin: 'https://www.linkedin.com/in/asma-taba/' },
+        ],
+        focusEyebrow: 'Product direction',
+        focusTitle: 'One focused product mission.',
+        focusItems: [
+          { title: 'Hospital context', body: 'Develop around real operational questions and agreed hospital workflows.' },
+          { title: 'Existing systems', body: 'Act as an independent intelligence layer rather than replace HR, rostering or workforce-management systems.' },
+          { title: 'Evidence clarity', body: 'Communicate maturity, assumptions, validation status and limitations clearly.' },
+          { title: 'Human oversight', body: 'Provide analytical support while hospital professionals retain decision authority.' },
+        ],
+        scopeEyebrow: 'Intended scope',
+        scopeTitle: 'Workforce operations, not clinical decision-making.',
+        scopeBody: 'The product is being developed for hospital workforce operations rather than clinical diagnosis or treatment. This describes the intended scope and does not constitute a formal regulatory classification. The initial design does not intend to require patient-level clinical records.',
+        ctaEyebrow: 'Institutional collaboration',
+        ctaTitle: 'Discuss a founding hospital design partnership.',
+        ctaBody: 'An initial conversation can explore an operational challenge, an agreed data scope and a focused hospital evaluation.',
+        cta: 'Contact the team',
+      }
+
+  const portraitPositions = [
+    'lg:left-[2%] lg:top-[12%] lg:w-[46%]',
+    'lg:right-[4%] lg:top-[2%] lg:w-[34%]',
+    'lg:right-[12%] lg:bottom-[2%] lg:w-[36%]',
+  ]
+
   return (
     <>
+      <style dangerouslySetInnerHTML={{ __html: teamStyles }} />
       <Nav />
-      <main className="pt-32 pb-24 px-6 bg-[#0a1929] min-h-screen">
-        <div className="max-w-5xl mx-auto space-y-16">
-          {/* Breadcrumbs & Title */}
-          <div className="space-y-6">
-            <nav className="flex items-center gap-2 text-sm text-slate-500">
-              <Link href={`/${locale}`} className="hover:text-[#2d8cff]">Home</Link>
-              <span>/</span>
-              <span className="text-slate-300">Team</span>
-            </nav>
-
-            <div className="text-center max-w-3xl mx-auto space-y-4">
-              <p className="text-sm font-medium text-[#2d8cff] tracking-widest uppercase">
-                {isIt ? 'Chi Siamo' : 'About Us'}
-              </p>
-              <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight">
-                {(t as any).teamBlock.title}
-              </h1>
-              <p className="text-slate-400 text-lg sm:text-xl">
-                {(t as any).teamBlock.subtitle}
-              </p>
-            </div>
+      <main id="main-content" tabIndex={-1}>
+        <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-void pt-32 pb-20 md:pb-28" aria-labelledby="team-hero-title">
+          <div aria-hidden="true" className="absolute inset-0">
+            <Image
+              src="/images/team/team-hero.webp"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="mm-team-bg object-cover opacity-70"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(90deg, rgba(10,11,10,0.94) 0%, rgba(10,11,10,0.82) 42%, rgba(10,11,10,0.54) 100%), radial-gradient(80% 70% at 12% 88%, rgba(45,140,255,0.06) 0%, rgba(45,140,255,0) 65%)',
+              }}
+            />
           </div>
 
-          {/* SECTION 1: UNIFIED TEAM PROFILES GRID */}
-          <section className="space-y-8">
-            {/* ROW 1: Sassi Hamdi Spotlight Card (Full-width / Broad style) */}
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8 hover:border-[#2d8cff]/20 transition-all group">
-              <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
-                <div className="w-32 h-32 md:w-40 md:h-40 rounded-2xl overflow-hidden shrink-0 border border-white/10 bg-[#2d8cff]/10 flex items-center justify-center relative shadow-xl shadow-black/20">
-                  <img 
-                    src="/images/founder.jpg" 
-                    alt="Sassi Hamdi"
-                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 z-20"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).style.opacity = '0';
-                    }}
-                  />
-                  <span className="text-[#2d8cff] text-3xl font-bold z-10">{sassiInitials}</span>
+          <Container className="relative">
+            <div className="grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr]">
+              <Reveal>
+                <div className="max-w-2xl">
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-signal-critical">{c.heroEyebrow}</p>
+                  <h1 id="team-hero-title" className="mt-6 font-sans text-display-lg text-balance text-text">
+                    {c.heroTitle}
+                  </h1>
+                  <p className="mt-8 max-w-xl text-lg font-light leading-relaxed text-text-muted md:text-xl">{c.heroLead}</p>
+                  <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.14em] text-text-faint">{c.heroNote}</p>
                 </div>
-                
-                <div className="space-y-4 text-center md:text-left flex-1">
-                  <div>
-                    <h2 className="text-2xl md:text-3xl font-bold text-white flex flex-col md:flex-row items-center justify-center md:justify-start gap-3">
-                      Sassi Hamdi
-                      <span className="px-2.5 py-0.5 rounded text-[10px] font-semibold bg-[#2d8cff]/10 text-[#2d8cff] border border-[#2d8cff]/20 uppercase tracking-widest">
-                        Founder
-                      </span>
-                    </h2>
-                    <p className="text-[#2d8cff] text-sm font-semibold uppercase tracking-wider mt-1.5">
-                      {t.founderBlock.founderRole}
-                    </p>
-                  </div>
-                  
-                  <p className="text-slate-300 text-base md:text-lg leading-relaxed max-w-3xl">
-                    {isIt 
-                      ? 'Ingegnere e costruttore di sistemi enterprise. Sassi ha fondato MindMedix AI per trasformare i complessi flussi operativi ospedalieri in modelli predittivi per anticipare le crisi di personale e proteggere la forza lavoro.'
-                      : 'Systems builder and enterprise architect. Sassi founded MindMedix AI to transform hospital operational complexities into highly accurate predictive intelligence, providing healthcare leaders the tools to preempt staffing crises and protect their workforce.'
-                    }
-                  </p>
+              </Reveal>
 
-                  <div className="pt-2 flex justify-center md:justify-start">
-                    <a 
-                      href="https://www.linkedin.com/in/sassi-hamdi/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-[#0077b5] transition-colors"
-                    >
-                      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                      </svg>
-                      <span className="font-medium">LinkedIn Profile</span>
-                    </a>
+              <div className="grid grid-cols-3 gap-3 lg:relative lg:block lg:h-[560px] lg:gap-0">
+                {c.team.map((member, i) => (
+                  <div
+                    key={member.name}
+                    className={`mm-team-portrait relative aspect-square overflow-hidden rounded-card border border-white/20 bg-void shadow-[0_30px_80px_-45px_rgba(0,0,0,0.9)] ${portraitPositions[i]}`}
+                    style={{ animationDelay: `${140 + i * 140}ms` }}
+                  >
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 33vw, 420px"
+                      className="object-cover object-top"
+                    />
                   </div>
-                </div>
+                ))}
               </div>
             </div>
+          </Container>
+        </section>
 
-            {/* ROW 2: Pietro Coletta and Asma Taba (Side-by-side Cards) */}
-            <div className="grid md:grid-cols-2 gap-8">
-              {(t as any).teamBlock.members.map((member: any, i: number) => {
-                const initials = member.name.split(' ').map((n: string) => n[0]).join('')
-                return (
-                  <div key={i} className="rounded-2xl border border-white/10 bg-white/5 p-6 flex flex-col sm:flex-row gap-6 hover:border-[#2d8cff]/20 transition-all group">
-                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden shrink-0 border border-white/10 bg-[#2d8cff]/10 flex items-center justify-center relative mx-auto sm:mx-0 shadow-lg shadow-black/10">
-                      <img 
-                        src={member.image} 
+        <section className="bg-paper py-24 md:py-32" aria-labelledby="team-people">
+          <Container>
+            <SectionHeader id="team-people" eyebrow={c.teamEyebrow} title={c.teamTitle} lead={c.teamLead} tone="light" />
+            <div className="mt-14 grid gap-6 md:grid-cols-3">
+              {c.team.map((member, i) => (
+                <Reveal key={member.name} delay={i * 80}>
+                  <article className="mm-team-card h-full overflow-hidden rounded-card border border-line-light bg-paper-warm">
+                    <div className="relative aspect-square w-full overflow-hidden bg-paper-soft">
+                      <Image
+                        src={member.image}
                         alt={member.name}
-                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 z-20"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).style.opacity = '0';
-                        }}
+                        fill
+                        loading="eager"
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover object-top"
                       />
-                      <span className="text-[#2d8cff] text-2xl font-bold z-10">{initials}</span>
                     </div>
-                    <div className="space-y-3 text-center sm:text-left flex-1">
-                      <div>
-                        <h3 className="text-xl font-bold text-white flex items-center justify-center sm:justify-start gap-2">
-                          {member.name}
-                          {member.role === 'Clinical Advisor' && (
-                            <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase tracking-wider">
-                              {isIt ? 'Clinico' : 'Clinical'}
-                            </span>
-                          )}
-                          {member.role === 'Data Analyst Engineer' && (
-                            <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-500/10 text-[#2d8cff] border border-[#2d8cff]/20 uppercase tracking-wider">
-                              Tech
-                            </span>
-                          )}
-                        </h3>
-                        <p className="text-[#2d8cff] text-xs font-semibold uppercase tracking-wider mt-1">{member.role}</p>
-                      </div>
-                      <p className="text-slate-400 text-sm leading-relaxed">{member.bio}</p>
-                      {member.linkedin && (
-                        <div className="pt-2 flex justify-center sm:justify-start">
-                          <a 
-                            href={member.linkedin}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-[#0077b5] transition-colors"
-                          >
-                            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                            </svg>
-                            <span className="font-medium">LinkedIn Profile</span>
-                          </a>
-                        </div>
-                      )}
+                    <div className="p-6">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent-600">{member.role}</p>
+                      <h3 className="mt-3 font-sans text-xl font-medium tracking-tight text-ink">{member.name}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-ink-soft/75">{member.bio}</p>
+                      <a
+                        href={member.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-accent-600 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      >
+                        LinkedIn
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                          <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                      </a>
                     </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </Container>
+        </section>
+
+        <section className="bg-void py-24 md:py-32" aria-labelledby="team-focus">
+          <Container>
+            <SectionHeader id="team-focus" eyebrow={c.focusEyebrow} title={c.focusTitle} />
+            <div className="mt-14 grid gap-4 md:grid-cols-2">
+              {c.focusItems.map((item, i) => (
+                <Reveal key={item.title} delay={i * 60}>
+                  <div className="mm-team-card h-full rounded-card border border-white/10 bg-void-surface p-6">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-control border border-white/15 text-accent-400">
+                      <FocusIcon index={i} />
+                    </div>
+                    <h3 className="mt-5 font-sans text-lg font-medium tracking-tight text-text">{item.title}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-text-muted">{item.body}</p>
                   </div>
-                )
-              })}
+                </Reveal>
+              ))}
             </div>
-          </section>
+          </Container>
+        </section>
 
-          <hr className="border-white/10" />
-
-          {/* SECTION 2: VISION & CORE FOCUS NARRATIVE */}
-          <section className="grid md:grid-cols-2 gap-12 items-start">
-            {/* Left Column: Sassi's Vision Letter */}
-            <div className="space-y-6">
-              <h3 className="text-2xl font-bold text-white flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#2d8cff]" />
-                {isIt ? 'Visione del Fondatore' : 'Founder\'s Vision'}
-              </h3>
-              <div className="prose prose-invert text-slate-300 space-y-4 leading-relaxed text-base">
-                <p className="italic border-l-2 border-[#2d8cff]/30 pl-4 text-slate-400 py-1">
-                  &quot;{t.founderBlock.text}&quot;
-                </p>
-                <p>
-                  {t.p2}
-                </p>
+        <section className="bg-paper py-24 md:py-32" aria-labelledby="team-scope">
+          <Container>
+            <Reveal>
+              <div className="max-w-4xl rounded-card border border-line-light bg-paper-warm p-8 md:p-12">
+                <SectionHeader id="team-scope" eyebrow={c.scopeEyebrow} title={c.scopeTitle} tone="light" />
+                <p className="mt-8 text-base leading-relaxed text-ink-soft/80">{c.scopeBody}</p>
               </div>
-            </div>
+            </Reveal>
+          </Container>
+        </section>
 
-            {/* Right Column: Privacy & Security Commitment */}
-            <div className="space-y-6">
-              <div className="p-8 rounded-2xl bg-gradient-to-br from-[#2d8cff]/10 to-transparent border border-[#2d8cff]/20 space-y-4">
-                <h3 className="text-xl font-bold text-white flex items-center gap-2.5">
-                  <svg className="w-5 h-5 text-[#2d8cff]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                  </svg>
-                  {isIt ? 'Il nostro impegno per la privacy' : 'Our commitment to privacy'}
-                </h3>
-                <p className="text-slate-400 text-sm leading-relaxed">
-                  {isIt 
-                    ? 'In qualità di ingegnere e fondatore, credo che l\'IA sanitaria debba essere costruita sul rispetto assoluto per i dati. MindMedix AI non tocca mai le cartelle cliniche. Lavoriamo solo con i flussi operativi per proteggere la forza lavoro e migliorare l\'efficienza, garantendo che ogni sistema sia conforme alle rigorose normative europee.'
-                    : 'As an engineer and founder, I believe healthcare AI must be built on absolute respect for data. MindMedix AI never touches patient records. We work only with operational flows to protect the workforce and improve efficiency, ensuring every system complies with rigorous European regulations.'
-                  }
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4 pt-2">
-                <div className="p-4 rounded-xl border border-white/5 bg-white/5">
-                  <p className="text-xs text-slate-500 uppercase tracking-widest">{t.location}</p>
-                  <p className="font-semibold text-white text-sm mt-1">{t.locationValue}</p>
-                </div>
-                <div className="p-4 rounded-xl border border-white/5 bg-white/5">
-                  <p className="text-xs text-slate-500 uppercase tracking-widest">{t.focus}</p>
-                  <p className="font-semibold text-white text-sm mt-1">{t.focusValue}</p>
+        <section className="bg-void py-24 md:py-32" aria-labelledby="team-cta">
+          <Container>
+            <Reveal>
+              <div
+                className="relative overflow-hidden rounded-card border border-white/15 px-6 py-20 text-center md:py-28"
+                style={{ backgroundImage: 'url(/images/team/team-hero.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+              >
+                <div aria-hidden="true" className="absolute inset-0" style={{ background: 'rgba(10,11,10,0.86)' }} />
+                <div className="relative">
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-signal-critical">{c.ctaEyebrow}</p>
+                  <h2 id="team-cta" className="mx-auto mt-8 max-w-3xl font-sans text-display-md text-balance text-text">{c.ctaTitle}</h2>
+                  <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-[#dfe5df]">{c.ctaBody}</p>
+                  <div className="mt-12">
+                    <ButtonLink href={`/${locale}/contact?interest=partnership`} size="lg" className="border-paper bg-paper text-ink hover:bg-paper-soft focus-visible:outline-white">{c.cta}</ButtonLink>
+                  </div>
                 </div>
               </div>
-            </div>
-          </section>
-
-          {/* SECTION 3: GRAND FINALE CALL TO ACTION (CTA) */}
-          <section className="pt-8">
-            <div className="p-8 md:p-12 rounded-3xl bg-gradient-to-r from-[#2d8cff]/10 via-[#2d8cff]/5 to-transparent border border-[#2d8cff]/20 text-center space-y-6 shadow-xl shadow-black/10">
-              <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                {isIt ? 'Pianifica una Consultazione Strategica' : 'Schedule a Strategic Consultation'}
-              </h3>
-              <p className="text-slate-400 max-w-xl mx-auto text-base sm:text-lg">
-                {isIt 
-                  ? 'Fissa una call introduttiva di 15 minuti con il nostro team per scoprire come possiamo integrare il motore predittivo nel vostro ospedale.'
-                  : 'Book a 15-minute introductory call with our team to explore how we can integrate our predictive intelligence engine into your hospital.'
-                }
-              </p>
-              <div className="pt-4">
-                <a 
-                  href="https://calendly.com/hamdysassy7/intro"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 px-8 py-4 bg-white text-[#0a1929] rounded-xl font-bold hover:bg-slate-100 transition-all text-lg shadow-xl shadow-white/5 hover:scale-[1.02] duration-200"
-                >
-                  {isIt ? 'Pianifica una call con il team' : 'Schedule a call with the team'}
-                  <svg className="w-5 h-5 text-[#0a1929]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </section>
-        </div>
+            </Reveal>
+          </Container>
+        </section>
       </main>
       <Footer />
     </>
   )
 }
-

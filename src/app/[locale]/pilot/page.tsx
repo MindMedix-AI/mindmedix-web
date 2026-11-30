@@ -4,10 +4,14 @@ import PilotPage from '@/components/pages/PilotPage'
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const isEn = params.locale === 'en'
   return {
-    title: (isEn ? 'Hospital Pilot Programme' : 'Programma Pilota Ospedaliero') + ' | MindMedix AI',
+    title: (isEn ? 'Founding Hospital Design Partner Programme' : 'Programma di partnership con gli ospedali fondatori') + ' | MindMedix AI',
     description: isEn
-      ? 'Founding hospital pilot programme of MindMedix AI: eight weeks, one ward, a forecast you can check.'
-      : 'Programma pilota ospedaliero fondatore di MindMedix AI: otto settimane, un reparto, una previsione che puoi verificare.',
+      ? 'Explore becoming a founding hospital design partner with MindMedix AI to shape workforce decision intelligence through structured collaboration and evaluation.'
+      : 'Esplora la possibilità di diventare ospedale partner fondatore di progettazione con MindMedix AI per plasmare la decision intelligence della forza lavoro attraverso collaborazione e valutazione strutturate.',
+  alternates: {
+    canonical: `/${params.locale}/pilot`,
+    languages: { en: `/en/pilot`, it: `/it/pilot`, 'x-default': `/en/pilot` },
+  },
   }
 }
 

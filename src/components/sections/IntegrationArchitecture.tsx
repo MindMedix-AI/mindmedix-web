@@ -13,16 +13,16 @@ export default function IntegrationArchitecture() {
 
   const sources = locale === 'it'
     ? [
-        { name: 'Risorse umane', sub: 'anagrafica, contratti' },
-        { name: 'Pianificazione turni', sub: 'roster, turni' },
-        { name: 'Presenze', sub: 'assenze, straordinari' },
-        { name: 'Finanza', sub: 'costi, budget' },
+        { name: 'Capacità forza lavoro', sub: 'copertura, ruoli, disponibilità aggregata' },
+        { name: 'Pianificazione turni', sub: 'pattern roster e turni' },
+        { name: 'Segnali di domanda', sub: 'carico reparto, vincoli operativi' },
+        { name: 'Indicatori operativi', sub: 'assenze e straordinari aggregati' },
       ]
     : [
-        { name: 'Human resources', sub: 'staff records, contracts' },
-        { name: 'Rostering', sub: 'shifts, schedules' },
-        { name: 'Attendance', sub: 'absences, overtime' },
-        { name: 'Finance', sub: 'costs, budgets' },
+        { name: 'Workforce capacity', sub: 'coverage, roles, aggregate availability' },
+        { name: 'Rostering patterns', sub: 'shift and roster patterns' },
+        { name: 'Demand signals', sub: 'ward-level demand, operational constraints' },
+        { name: 'Operational indicators', sub: 'aggregated absence and overtime indicators' },
       ]
 
   const workflows = locale === 'it'
@@ -38,36 +38,36 @@ export default function IntegrationArchitecture() {
       ]
 
   const layerLabel = locale === 'it' ? 'Livello di intelligenza MindMedix' : 'MindMedix intelligence layer'
-  const layerSub = locale === 'it' ? 'predittivo · pianificazione · coordinamento · misurazione' : 'predictive · planning · coordination · measurement'
+  const layerSub = locale === 'it' ? 'prevedi · spiega · simula · decidi · coordina · impara' : 'forecast · explain · simulate · decide · coordinate · learn'
 
   const trustPoints = locale === 'it'
     ? [
-        { title: 'Accanto ai sistemi esistenti', note: 'MindMedix è progettato per operare come livello di intelligence accanto ai sistemi HR, rostering e gestione della forza lavoro esistenti. L’ambito di integrazione viene confermato durante la valutazione iniziale.' },
-        { title: 'Ambito dati definito', note: 'I requisiti sui dati, i metodi di trasferimento e le salvaguardie vengono concordati con l’ospedale prima di qualsiasi pilot. Eventuali affermazioni su anonimizzazione o esclusione di dati clinici devono essere verificate nel contesto del progetto.' },
-        { title: 'Onboarding controllato', note: 'La valutazione iniziale parte da export strutturati o metodi di trasferimento concordati, soggetti ad approvazione IT e protezione dati.' },
+        { title: 'Accanto ai sistemi esistenti', note: 'MindMedix è progettato per operare come livello di intelligence accanto ai sistemi HR, rostering e gestione della forza lavoro esistenti. Non è destinato a sostituirli. L’ambito di integrazione viene confermato durante la valutazione iniziale.' },
+        { title: 'Ambito dati concordato', note: 'La direzione iniziale si concentra su capacità della forza lavoro aggregata e segnali di domanda operativa. Campi dati, livelli di aggregazione, identificabilità, trattamento e salvaguardie vengono valutati e concordati con l’ospedale prima di qualsiasi valutazione.' },
+        { title: 'Onboarding controllato', note: 'La valutazione iniziale parte da export strutturati o metodi di trasferimento concordati, soggetti ad approvazione IT e protezione dati. Nessun dato clinico a livello di paziente è richiesto come requisito iniziale del prodotto.' },
       ]
     : [
-        { title: 'Alongside existing systems', note: 'MindMedix is designed to operate as an intelligence layer alongside existing HR, rostering, and workforce management systems. Integration scope is confirmed during initial evaluation.' },
-        { title: 'Defined data scope', note: 'Data requirements, transfer methods, and safeguards are agreed with the hospital before any pilot. Any anonymisation or clinical-data exclusion claims should be verified for the project context.' },
-        { title: 'Controlled onboarding', note: 'Initial evaluation starts with structured exports or agreed transfer methods, subject to hospital IT and data protection approval.' },
+        { title: 'Alongside existing systems', note: 'MindMedix is designed to operate as an intelligence layer alongside existing HR, rostering, and workforce management systems. It is not intended to replace them. Integration scope is confirmed during initial evaluation.' },
+        { title: 'Agreed data scope', note: 'The initial product direction focuses on aggregated workforce capacity and operational demand information. Data fields, aggregation levels, identifiability, processing arrangements, and safeguards are assessed and agreed with the hospital before an evaluation.' },
+        { title: 'Controlled onboarding', note: 'Initial evaluation starts with structured exports or agreed transfer methods, subject to hospital IT and data protection approval. Patient-level clinical data is not an initial product requirement.' },
       ]
 
   const onboardingSteps = locale === 'it'
     ? [
-        { title: 'Sistemi sorgente esistenti', body: 'Identificare i sistemi HR, rostering, presenze e operativi rilevanti che contengono i dati di forza lavoro.' },
-        { title: 'Informazioni richieste sulla forza lavoro', body: 'Definire le informazioni operative minime necessarie per la valutazione, con revisione IT e protezione dati.' },
-        { title: 'Preparazione dati e mappatura campi', body: 'Allineare campi, definizioni e formati tra i sistemi sorgente e il modello di valutazione.' },
+        { title: 'Sistemi sorgente esistenti', body: 'Identificare i sistemi HR, rostering, presenze e operativi rilevanti che contengono informazioni sulla forza lavoro e sulla domanda operativa.' },
+        { title: 'Ambito dati concordato', body: 'Definire le informazioni operative minime necessarie, con focus su capacità aggregata della forza lavoro e segnali di domanda operativa, con revisione IT e protezione dati.' },
+        { title: 'Preparazione dati e mappatura campi', body: 'Allineare campi, definizioni e formati tra i sistemi sorgente e il modello operativo canonico concordato.' },
         { title: 'Metodo di export e trasferimento concordato', body: 'Concordare un metodo di trasferimento sicuro e appropriato prima di qualsiasi scambio di dati.' },
         { title: 'Revisione qualità dei dati', body: 'Verificare completezza, coerenza e limiti dei dati prima dell’analisi operativa.' },
-        { title: 'Valutazione operativa iniziale', body: 'Eseguire una valutazione delimitata rispetto al contesto operativo dell’ospedale.' },
+        { title: 'Valutazione operativa iniziale', body: 'Eseguire una valutazione delimitata rispetto al contesto operativo dell’ospedale, con ambito e criteri concordati.' },
       ]
     : [
-        { title: 'Existing source systems', body: 'Identify relevant HR, rostering, attendance, and operational systems that hold workforce data.' },
-        { title: 'Required workforce information', body: 'Define the minimum operational information needed for evaluation, with IT and data protection review.' },
-        { title: 'Data preparation and field mapping', body: 'Align fields, definitions, and formats between source systems and the evaluation model.' },
+        { title: 'Existing source systems', body: 'Identify relevant HR, rostering, attendance, and operational systems that hold workforce and operational demand information.' },
+        { title: 'Agreed data scope', body: 'Define the minimum operational information needed, focusing on aggregated workforce capacity and operational demand signals, with IT and data protection review.' },
+        { title: 'Data preparation and field mapping', body: 'Align fields, definitions, and formats between source systems and the agreed canonical workforce operations model.' },
         { title: 'Agreed export and transfer method', body: 'Agree a secure and appropriate transfer method before any data exchange.' },
         { title: 'Data-quality review', body: 'Check completeness, consistency, and limitations of the data before operational analysis.' },
-        { title: 'Initial operational evaluation', body: 'Run a bounded evaluation against the hospital’s operational context.' },
+        { title: 'Initial operational evaluation', body: 'Run a bounded evaluation against the hospital’s operational context, with agreed scope and criteria.' },
       ]
 
   return (

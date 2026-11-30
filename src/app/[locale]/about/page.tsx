@@ -6,8 +6,12 @@ export async function generateMetadata({ params }: { params: { locale: string } 
   return {
     title: (isEn ? 'About' : 'Chi Siamo') + ' | MindMedix AI',
     description: isEn
-      ? 'MindMedix AI: operational excellence for hospitals through predictive workforce intelligence.'
-      : 'MindMedix AI: eccellenza operativa per gli ospedali attraverso l’intelligenza predittiva della forza lavoro.',
+      ? 'MindMedix is developing workforce decision intelligence for hospitals, alongside existing systems and with human-led decisions.'
+      : 'MindMedix sta sviluppando la decision intelligence della forza lavoro per gli ospedali, accanto ai sistemi esistenti e con decisioni guidate dall’uomo.',
+  alternates: {
+    canonical: `/${params.locale}/about`,
+    languages: { en: `/en/about`, it: `/it/about`, 'x-default': `/en/about` },
+  },
   }
 }
 

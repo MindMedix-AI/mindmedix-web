@@ -1,47 +1,54 @@
-# MindMedix AI — Hospital Operations Intelligence
-> https://mindmedixai.health
+# MindMedix AI — Hospital Workforce Decision Intelligence
+> https://www.mindmedixai.health
 > contact@mindmedixai.health
 > Ancona, Italy
 
-MindMedix AI is a European healthcare AI startup building predictive operational intelligence for hospitals. We help healthcare systems anticipate workforce shortages, detect burnout risks, and optimize operations before crises occur.
+MindMedix AI is developing an independent workforce decision-intelligence layer for hospitals. The intended product helps hospital teams understand operational workforce pressure, explore scenarios and support better-informed decisions. Capabilities are at prototype, development or validation stage, and no independently validated predictive-performance figures are currently published.
 
 ## Key Facts
 
 - Founded: 2024
 - Headquarters: Ancona, Italy
-- Focus: Predictive hospital operations intelligence
-- Validation: 97% recall on staffing shortage prediction, 97.1% LOWO accuracy
-- Dataset: 34 real hospital wards (Ceschia et al. 2023)
-- Compliance: GDPR-ready, EU AI Act-ready
-- Prediction horizon: 3 weeks in advance
-- Cost impact: €2,400 saved per prevented crisis
-- Careers: https://mindmedixai.health/en/careers
+- Focus: Hospital workforce decision intelligence
+- Product status: Predictive Workforce Intelligence — Prototype; Workforce Pressure & Resilience Insights — Under development / validation; Workforce Scenario Simulation — Under validation; AI-Assisted Workforce Analyst — Concept / development
+- Evidence: No MindMedix-specific validated performance figure is currently published. Interactive views on the website contain fictional illustrative values.
+- External academic background: Ceschia et al. (2023), "Solving a real-world nurse rostering problem by Simulated Annealing", Operations Research for Health Care 36, 100379. This is related research on rostering optimisation, not MindMedix research or product validation. https://doi.org/10.1016/j.orhc.2023.100379
+- Scope: Hospital workforce operations, not clinical diagnosis or treatment. The initial design does not intend to require patient-level clinical records.
+- Compliance: No certification, completed validation, regulatory classification or compliance guarantee is claimed.
+- Careers: https://www.mindmedixai.health/en/careers
 
-## Core Offerings
+## Intended Workflow
 
-- Predictive workforce intelligence for hospitals
-- Staff shortage forecasting and burnout risk detection
-- Operational decision support for hospital administrators
-- Privacy-first healthcare data infrastructure
+Connect → Understand → Predict → Simulate → Decide → Learn. This is a conceptual decision process; the stages are not six independently deployed products, and hospital professionals retain decision authority.
+
+## Capabilities in Development
+
+- Predictive Workforce Intelligence (prototype)
+- Workforce Pressure & Resilience Insights (under development / validation)
+- Workforce Scenario Simulation (under validation)
+- AI-Assisted Workforce Analyst (concept / development)
 
 ## Target Audience
 
-- Hospital directors and administrators
-- Healthcare operations leaders
-- Regional health authorities
-- Strategic innovation partners
+- Hospital executives and leadership
+- Workforce and HR directors
+- Hospital operations managers
+- Organisations interested in a founding hospital design partnership, agreed individually
 
 ## Technology
 
-- Next.js, TypeScript, React, Tailwind CSS (web)
-- NestJS, PostgreSQL, Redis (backend)
-- Python, XGBoost (prediction engine)
-- Docker, Kubernetes, Terraform (infrastructure)
+- Web: Next.js, TypeScript, React, Tailwind CSS
+- Evaluation: agreed operational data, documented methods, structured review by hospital professionals
+
+No deployed hospital integration, validated performance figure, guaranteed outcome or established partnership is implied by the information above.
 
 ## Links
 
-- Website: https://mindmedixai.health
+- Website: https://www.mindmedixai.health
+- Research & Evidence: https://www.mindmedixai.health/en/research
+- Platform: https://www.mindmedixai.health/en/platform
+- Founding Hospital Partnership: https://www.mindmedixai.health/en/pilot
 - Email: contact@mindmedixai.health
-- Careers: https://mindmedixai.health/en/careers
+- Careers: https://www.mindmedixai.health/en/careers
 - LinkedIn: https://www.linkedin.com/company/mindmedix-ai
 - GitHub: https://github.com/MindMedix-AI

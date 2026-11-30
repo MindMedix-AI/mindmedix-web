@@ -110,13 +110,13 @@ export default function SecurityResponsibility() {
 
   const trustMarkers = locale === 'it'
     ? [
-        { title: 'Ambito e minimizzazione dati', note: 'L’ambito dei dati operativi viene definito e minimizzato con l’ospedale prima del pilot.' },
+        { title: 'Ambito e minimizzazione dati', note: 'L’ambito dei dati operativi viene definito e minimizzato con l’ospedale prima di qualsiasi valutazione.' },
         { title: 'Elaborazione, accesso e conservazione', note: 'Metodi di trasferimento, controlli di accesso e conservazione vengono concordati nel contesto del progetto.' },
         { title: 'Supervisione umana e responsabilità', note: 'I leader operativi mantengono l’autorità decisionale; l’AI supporta la revisione.' },
         { title: 'Auditabilità e governance', note: 'Le decisioni e i flussi di revisione dovrebbero essere tracciabili e verificabili.' },
       ]
     : [
-        { title: 'Data scope and minimisation', note: 'Operational data scope is defined and minimised with the hospital before any pilot.' },
+        { title: 'Data scope and minimisation', note: 'Operational data scope is defined and minimised with the hospital before any evaluation.' },
         { title: 'Processing, access, and retention', note: 'Transfer methods, access controls, and retention are agreed for the project context.' },
         { title: 'Human oversight and accountability', note: 'Operational leaders retain decision authority; AI supports review.' },
         { title: 'Auditability and governance', note: 'Decisions and review workflows should be traceable and verifiable.' },

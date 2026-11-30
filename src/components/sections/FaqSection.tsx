@@ -89,7 +89,7 @@ export default function FaqSection() {
                 </p>
                 <ul className="mt-4 space-y-3">
                   {[
-                    locale === 'it' ? 'Ambito dati concordato prima del pilot' : 'Data scope agreed before any pilot',
+                    locale === 'it' ? 'Ambito dati concordato prima di qualsiasi valutazione' : 'Data scope agreed before any evaluation',
                     locale === 'it' ? 'Revisione IT e protezione dati richiesta' : 'IT and data protection review required',
                     locale === 'it' ? 'Supervisione umana nelle decisioni operative' : 'Human oversight in operational decisions',
                   ].map((item) => (

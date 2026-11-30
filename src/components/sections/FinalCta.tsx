@@ -6,10 +6,24 @@ import { useLanguage } from '@/context/LanguageContext'
 import { homeEn } from '@/content/en/home'
 import { homeIt } from '@/content/it/home'
 
-export default function FinalCta() {
+type LocaleCopy = { en: string; it: string }
+
+type FinalCtaProps = {
+  eyebrow?: LocaleCopy
+  microcopy?: LocaleCopy
+}
+
+export default function FinalCta({ eyebrow, microcopy }: FinalCtaProps) {
   const { locale } = useLanguage()
   const content = locale === 'en' ? homeEn : homeIt
   const c = content.finalCta
+  const isIt = locale === 'it'
+  const label = eyebrow ? (isIt ? eyebrow.it : eyebrow.en) : c.label
+  const note = microcopy
+    ? (isIt ? microcopy.it : microcopy.en)
+    : (isIt
+      ? 'Ambito di valutazione concordato insieme · Requisiti dei dati verificati · Decisione guidata dall’ospedale'
+      : 'Evaluation scope agreed together · Data requirements reviewed · Hospital-led decision')
 
   return (
     <section className="bg-void py-24 md:py-32" aria-labelledby="final-cta-title">
@@ -58,17 +72,17 @@ export default function FinalCta() {
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-line-strong to-transparent" />
 
             <div className="relative px-6 py-20 text-center md:py-28">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-signal-critical">{c.label}</p>
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-signal-critical">{label}</p>
               <h2 id="final-cta-title" className="mx-auto mt-8 max-w-4xl font-sans text-display-md text-balance text-text">
                 {c.title}
               </h2>
               <p className="mx-auto mt-8 max-w-2xl text-lg text-text-muted">{c.body}</p>
               <div className="mt-12 flex flex-col items-center gap-4">
-                <ButtonLink href={`/${locale}/contact?interest=pilot`} size="lg">
+                <ButtonLink href={`/${locale}/contact?interest=partnership`} size="lg">
                   {c.cta}
                 </ButtonLink>
                 <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-text-faint">
-                  {locale === 'it' ? 'Ambito circoscritto · Ambito dati concordato · Nessun obbligo' : 'Bounded scope · Agreed data scope · No obligation'}
+                  {note}
                 </p>
               </div>
             </div>

@@ -13,10 +13,10 @@ export default function JobCard({ job, locale }: { job: Job; locale: Locale }) {
   return (
     <Link
       href={`/${locale}/careers/${job.slug}`}
-      className="group block rounded-2xl border border-white/10 bg-white/5 p-6 hover:border-[#2d8cff]/40 hover:bg-white/[0.07] transition-all"
+      className="group block rounded-2xl border border-white/10 bg-white/5 p-6 hover:border-line-strong hover:bg-white/[0.07] transition-all"
     >
       <div className="flex flex-wrap items-center gap-2 mb-3">
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-[#2d8cff]">
+        <span className="text-[11px] font-semibold uppercase tracking-widest text-text-muted">
           {job.department}
         </span>
         {job.remote === 'remote' && (
@@ -26,14 +26,14 @@ export default function JobCard({ job, locale }: { job: Job; locale: Locale }) {
         )}
       </div>
 
-      <h3 className="text-xl font-semibold text-white group-hover:text-[#5cadff] transition-colors mb-2">
+      <h3 className="text-xl font-semibold text-white group-hover:text-text transition-colors mb-2">
         {job.title}
       </h3>
-      <p className="text-sm text-slate-400 leading-relaxed mb-5">
+      <p className="text-sm text-text-muted leading-relaxed mb-5">
         {job.summary}
       </p>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-text-faint">
         <span>{job.location}</span>
         <span aria-hidden>·</span>
         <span>{employment}</span>
@@ -51,7 +51,7 @@ export default function JobCard({ job, locale }: { job: Job; locale: Locale }) {
         )}
       </div>
 
-      <span className="inline-flex items-center gap-1.5 mt-5 text-sm font-medium text-[#2d8cff]">
+      <span className="inline-flex items-center gap-1.5 mt-5 text-sm font-medium text-text">
         {t.viewRole}
         <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
       </span>

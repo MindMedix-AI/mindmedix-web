@@ -2,7 +2,7 @@ import { getPosts } from '@/lib/posts'
 
 export const dynamic = 'force-dynamic'
 
-const BASE_URL = 'https://mindmedixai.health'
+const BASE_URL = 'https://www.mindmedixai.health'
 
 export async function GET() {
   const enPosts = getPosts('en')

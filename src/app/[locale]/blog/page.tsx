@@ -11,7 +11,7 @@ const POSTS_PER_PAGE = 9
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   const isEn = locale === 'en'
   return {
-    title: isEn ? 'Blog — Insights on Healthcare AI & Operations' : 'Blog — Approfondimenti su AI Sanitaria e Operazioni Ospedaliere',
+    title: isEn ? 'Blog: Insights on Healthcare AI & Operations' : 'Blog: Approfondimenti su AI Sanitaria e Operazioni Ospedaliere',
     description: isEn
       ? 'Expert insights on predictive workforce intelligence, hospital operations optimization, AI in healthcare, and operational efficiency for European hospitals.'
       : 'Approfondimenti su intelligenza operativa predittiva, ottimizzazione delle operazioni ospedaliere, AI in sanità e efficienza operativa per ospedali europei.',
@@ -23,6 +23,11 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     },
     alternates: {
       canonical: `/${locale}/blog`,
+    languages: {
+      en: '/en/blog',
+      it: '/it/blog',
+      'x-default': '/en/blog',
+    },
       types: {
         'application/rss+xml': '/feed.xml',
       },

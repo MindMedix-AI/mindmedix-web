@@ -29,7 +29,6 @@ export default function MdxVideo({ src, caption }: { src: string; caption?: stri
       <video
         controls
         className="w-full rounded-xl border border-white/10"
-        poster="/images/blog/video-placeholder.jpg"
       >
         <source src={src} type="video/mp4" />
       </video>

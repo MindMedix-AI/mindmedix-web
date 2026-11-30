@@ -14,6 +14,11 @@ export async function generateMetadata({ params: { locale } }: { params: { local
       : 'Termini e condizioni ufficiali della piattaforma MindMedix AI per l\'intelligenza della forza lavoro ospedaliera.',
     alternates: {
       canonical: `/${locale}/terms`,
+    languages: {
+      en: '/en/terms',
+      it: '/it/terms',
+      'x-default': '/en/terms',
+    },
     },
   }
 }

@@ -8,7 +8,7 @@ const MAX_CV_BYTES = 4 * 1024 * 1024
 const ALLOWED_EXTENSIONS = ['pdf', 'doc', 'docx']
 
 const inputClass =
-  'w-full px-4 py-3 rounded-lg bg-[#0a1929] border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-[#2d8cff]/50 transition'
+  'w-full px-4 py-3 rounded-lg bg-void border border-white/10 text-white placeholder-text-faint focus:outline-none focus:border-white/30 transition'
 
 export default function CareerApplicationForm({
   locale,
@@ -87,13 +87,13 @@ export default function CareerApplicationForm({
   if (submitted) {
     return (
       <div className="rounded-2xl border border-white/10 bg-white/5 p-8 text-center">
-        <div className="w-16 h-16 rounded-full bg-[#2d8cff]/20 flex items-center justify-center mx-auto mb-6">
-          <svg className="w-8 h-8 text-[#2d8cff]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+        <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-6">
+          <svg className="w-8 h-8 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
         <h3 className="text-2xl font-semibold text-white mb-3">{t.successTitle}</h3>
-        <p className="text-slate-400 max-w-md mx-auto">{t.successDesc}</p>
+        <p className="text-text-muted max-w-md mx-auto">{t.successDesc}</p>
       </div>
     )
   }
@@ -105,14 +105,14 @@ export default function CareerApplicationForm({
       className="rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8 space-y-6"
     >
       <div>
-        <p className="text-xs font-medium text-[#2d8cff] uppercase tracking-wider mb-1">{t.applyFor}</p>
+        <p className="text-xs font-medium text-text-muted uppercase tracking-wider mb-1">{t.applyFor}</p>
         <h3 className="text-xl font-semibold text-white">{jobTitle || t.generalRole}</h3>
       </div>
 
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor={`${prefix}-name`} className="block text-sm font-medium text-slate-300 mb-2">
-            {t.name} <span className="text-[#2d8cff]">*</span>
+          <label htmlFor={`${prefix}-name`} className="block text-sm font-medium text-text-muted mb-2">
+            {t.name} <span className="text-text">*</span>
           </label>
           <input
             id={`${prefix}-name`}
@@ -127,8 +127,8 @@ export default function CareerApplicationForm({
         </div>
 
         <div>
-          <label htmlFor={`${prefix}-email`} className="block text-sm font-medium text-slate-300 mb-2">
-            {t.email} <span className="text-[#2d8cff]">*</span>
+          <label htmlFor={`${prefix}-email`} className="block text-sm font-medium text-text-muted mb-2">
+            {t.email} <span className="text-text">*</span>
           </label>
           <input
             id={`${prefix}-email`}
@@ -143,7 +143,7 @@ export default function CareerApplicationForm({
         </div>
 
         <div>
-          <label htmlFor={`${prefix}-phone`} className="block text-sm font-medium text-slate-300 mb-2">
+          <label htmlFor={`${prefix}-phone`} className="block text-sm font-medium text-text-muted mb-2">
             {t.phone}
           </label>
           <input
@@ -158,7 +158,7 @@ export default function CareerApplicationForm({
         </div>
 
         <div>
-          <label htmlFor={`${prefix}-location`} className="block text-sm font-medium text-slate-300 mb-2">
+          <label htmlFor={`${prefix}-location`} className="block text-sm font-medium text-text-muted mb-2">
             {t.location}
           </label>
           <input
@@ -173,7 +173,7 @@ export default function CareerApplicationForm({
         </div>
 
         <div>
-          <label htmlFor={`${prefix}-linkedin`} className="block text-sm font-medium text-slate-300 mb-2">
+          <label htmlFor={`${prefix}-linkedin`} className="block text-sm font-medium text-text-muted mb-2">
             {t.linkedin}
           </label>
           <input
@@ -188,7 +188,7 @@ export default function CareerApplicationForm({
         </div>
 
         <div>
-          <label htmlFor={`${prefix}-portfolio`} className="block text-sm font-medium text-slate-300 mb-2">
+          <label htmlFor={`${prefix}-portfolio`} className="block text-sm font-medium text-text-muted mb-2">
             {t.portfolio}
           </label>
           <input
@@ -203,7 +203,7 @@ export default function CareerApplicationForm({
         </div>
 
         <div>
-          <label htmlFor={`${prefix}-startDate`} className="block text-sm font-medium text-slate-300 mb-2">
+          <label htmlFor={`${prefix}-startDate`} className="block text-sm font-medium text-text-muted mb-2">
             {t.startDate}
           </label>
           <input
@@ -217,7 +217,7 @@ export default function CareerApplicationForm({
         </div>
 
         <div>
-          <label htmlFor={`${prefix}-workAuth`} className="block text-sm font-medium text-slate-300 mb-2">
+          <label htmlFor={`${prefix}-workAuth`} className="block text-sm font-medium text-text-muted mb-2">
             {t.workAuth}
           </label>
           <input
@@ -232,8 +232,8 @@ export default function CareerApplicationForm({
       </div>
 
       <div>
-        <label htmlFor={`${prefix}-cv`} className="block text-sm font-medium text-slate-300 mb-2">
-          {t.cv} <span className="text-[#2d8cff]">*</span>
+        <label htmlFor={`${prefix}-cv`} className="block text-sm font-medium text-text-muted mb-2">
+          {t.cv} <span className="text-text">*</span>
         </label>
         <input
           ref={fileInputRef}
@@ -243,18 +243,18 @@ export default function CareerApplicationForm({
           required
           accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
           onChange={handleFileChange}
-          className="block w-full text-sm text-slate-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-[#2d8cff]/10 file:text-[#2d8cff] hover:file:bg-[#2d8cff]/20 file:cursor-pointer transition"
+          className="block w-full text-sm text-text-muted file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-white/10 file:text-text hover:file:bg-white/20 file:cursor-pointer transition"
         />
-        <p className="text-xs text-slate-500 mt-2">{t.cvHint}</p>
+        <p className="text-xs text-text-faint mt-2">{t.cvHint}</p>
         {fileName && (
-          <p className="text-xs text-slate-400 mt-1">
-            {t.cvSelected}: <span className="text-slate-300">{fileName}</span>
+          <p className="text-xs text-text-muted mt-1">
+            {t.cvSelected}: <span className="text-text-muted">{fileName}</span>
           </p>
         )}
       </div>
 
       <div>
-        <label htmlFor={`${prefix}-coverLetter`} className="block text-sm font-medium text-slate-300 mb-2">
+        <label htmlFor={`${prefix}-coverLetter`} className="block text-sm font-medium text-text-muted mb-2">
           {t.coverLetter}
         </label>
         <textarea
@@ -279,11 +279,11 @@ export default function CareerApplicationForm({
           type="checkbox"
           required
           value="on"
-          className="mt-1 h-4 w-4 rounded border-white/20 bg-[#0a1929] text-[#2d8cff] focus:ring-[#2d8cff]"
+          className="mt-1 h-4 w-4 rounded border-white/20 bg-void accent-white focus:ring-white/40"
         />
-        <label htmlFor={`${prefix}-consent`} className="text-xs text-slate-400 leading-relaxed">
+        <label htmlFor={`${prefix}-consent`} className="text-xs text-text-muted leading-relaxed">
           {t.consent}
-          <Link href={`/${locale}/privacy`} className="text-[#2d8cff] hover:underline">
+          <Link href={`/${locale}/privacy`} className="text-text hover:underline">
             {t.consentLink}
           </Link>
           .
@@ -299,7 +299,7 @@ export default function CareerApplicationForm({
       <button
         type="submit"
         disabled={loading}
-        className="w-full px-6 py-4 text-base font-medium bg-[#2d8cff] text-white rounded-lg hover:bg-[#2472d9] transition disabled:opacity-70 disabled:cursor-not-allowed"
+        className="w-full px-6 py-4 text-base font-medium bg-paper text-ink rounded-lg hover:bg-paper-soft transition disabled:opacity-70 disabled:cursor-not-allowed"
       >
         {loading ? t.submitting : t.submit}
       </button>

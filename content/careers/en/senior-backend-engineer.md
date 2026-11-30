@@ -1,11 +1,11 @@
 ---
 title: Senior Backend Engineer
 department: Engineering
-location: Ancona, Italy (Hybrid)
+location: Flexible (agreed per role)
 employmentType: full-time
 remote: hybrid
 salaryRange: "€48k–€68k"
-summary: Design and operate the data services that turn hospital operational metadata into reliable, privacy-first predictions.
+summary: Design and operate the data services that turn agreed hospital operational data into structured inputs for analysis and human review.
 postedAt: 2026-10-27
 closingDate: 2026-12-31
 active: true
@@ -27,9 +27,9 @@ niceToHave:
   - Healthcare, clinical operations, or regulated-industry experience.
   - Experience deploying on Vercel, AWS, or similar serverless platforms.
 benefits:
-  - Hybrid work from our Ancona office with flexible hours.
+  - Flexible working arrangements agreed for each role.
   - Budget for courses, books, and conferences.
-  - Direct impact on a product used by hospital operations teams.
+  - Direct impact on a product being developed with hospital operational input.
   - Small, senior team with short decision paths.
 hiringProcess:
   - Introductory call (30 minutes).
@@ -38,4 +38,4 @@ hiringProcess:
   - Team and founder conversation, then offer.
 ---
 
-MindMedix AI builds predictive operational intelligence for European hospitals. We help healthcare teams anticipate staffing shortages and operational stress without touching patient data. Our engineering work is privacy-first by design: anonymized operational metadata only.
+MindMedix AI is developing an independent workforce decision-intelligence layer for hospitals. We work with agreed operational workforce data and the initial design does not require patient-level clinical records. Data scope, safeguards and handling arrangements are defined with the hospital before evaluation.

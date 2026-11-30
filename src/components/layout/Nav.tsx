@@ -68,7 +68,7 @@ export default function Nav() {
         security: 'Security & Privacy',
         faq: 'FAQ',
         contact: 'Contact',
-        requestPilot: 'Request a Hospital Pilot',
+        requestPilot: 'Founding Hospital Partnership',
         openMenu: 'Open menu',
         closeMenu: 'Close menu',
       }
@@ -76,7 +76,7 @@ export default function Nav() {
         platform: 'Piattaforma',
         solutions: 'Soluzioni',
         forHospitals: 'Per gli ospedali',
-        forAgencies: 'Per le agenzie di personale',
+        forAgencies: 'Agenzie per il lavoro',
         integrations: 'Integrazioni',
         research: 'Ricerca ed evidenze',
         company: 'Azienda',
@@ -84,7 +84,7 @@ export default function Nav() {
         security: 'Sicurezza e privacy',
         faq: 'FAQ',
         contact: 'Contatti',
-        requestPilot: 'Richiedi un Pilot Ospedaliero',
+        requestPilot: 'Partnership con gli ospedali fondatori',
         openMenu: 'Apri menu',
         closeMenu: 'Chiudi menu',
       }
@@ -124,138 +124,169 @@ export default function Nav() {
     : 'bg-paper/95 border-line-light text-ink'
 
   return (
-    <header
-      ref={navRef}
-      className={`fixed inset-x-0 top-0 z-50 transition duration-slow ease-out ${
-        scrolled ? 'border-b border-line-light bg-paper/80 backdrop-blur-md' : 'bg-transparent'
-      }`}
-    >
-      <nav
-        aria-label="Primary"
-        className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between px-6"
+    <>
+      <header
+        ref={navRef}
+        className={`fixed inset-x-0 top-0 z-50 transition duration-slow ease-out ${
+          scrolled ? 'border-b border-line-light bg-paper/80 backdrop-blur-md' : 'bg-transparent'
+        }`}
       >
-        <Link href={t('/')} className="flex items-center" aria-label="MindMedix AI — home">
-          <span className={`font-sans text-2xl font-300 tracking-tight ${dark ? 'text-paper' : 'text-ink'}`}>MindMedix AI</span>
-        </Link>
-
-        <div className="hidden lg:flex items-center gap-7">
-          {groups.map((g) => {
-            if (g.type === 'link') {
-              const active = pathname === g.href || pathname === t(g.href)
-              return (
-                <Link
-                  key={g.href}
-                  href={t(g.href)}
-                  className={`text-sm font-medium transition duration-fast ease-out ${
-                    active ? activeColor : linkColor
-                  }`}
-                >
-                  {g.label}
-                </Link>
-              )
-            }
-            const isOpen = openMenu === g.key
-            return (
-              <div
-                key={g.key}
-                className="relative"
-              >
-                <button
-                  type="button"
-                  aria-haspopup="menu"
-                  aria-expanded={isOpen}
-                  aria-controls={`nav-${g.key}`}
-                  onClick={() => toggle(g.key)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault()
-                      toggle(g.key)
-                    }
-                    if (e.key === 'Escape') setOpenMenu(null)
-                  }}
-                  className={`flex items-center gap-1 text-sm font-medium transition duration-fast ease-out ${linkColor}`}
-                >
-                  {g.label}
-                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                    <path d="M3 4.5l3 3 3-3" />
-                  </svg>
-                </button>
-                {isOpen && (
-                  <div
-                    id={`nav-${g.key}`}
-                    role="menu"
-                    className={`absolute left-0 top-full mt-3 min-w-[220px] rounded-card border p-2 shadow-lg backdrop-blur-md ${dropdownPanel}`}
-                  >
-                    {g.items.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={t(item.href)}
-                        role="menuitem"
-                        onClick={() => setOpenMenu(null)}
-                        className={`block rounded-control px-4 py-2.5 text-sm transition duration-fast ease-out ${
-                          dark ? 'text-paper/80 hover:bg-white/[0.06] hover:text-paper' : 'text-ink-soft/80 hover:bg-paper-warm hover:text-ink'
-                        }`}
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )
-          })}
-
-          <Link
-            href={t('/pilot')}
-            className={`rounded-pill px-6 py-2.5 text-sm font-medium transition duration-fast ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 ${
-              dark ? 'bg-paper text-ink hover:bg-paper-soft' : 'bg-ink text-paper hover:bg-ink-soft'
-            }`}
-          >
-            {labels.requestPilot}
+        <nav
+          aria-label="Primary"
+          className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between px-6"
+        >
+          <Link href={t('/')} className="flex items-center" aria-label="MindMedix AI home">
+            <span className={`font-sans text-2xl font-300 tracking-tight ${dark ? 'text-paper' : 'text-ink'}`}>MindMedix AI</span>
           </Link>
-        </div>
 
-        <div className="flex items-center gap-3 lg:hidden">
-          <div className={`flex items-center gap-1 rounded-pill border px-1.5 py-1 ${
-            dark ? 'border-white/20 bg-white/5' : 'border-line-light bg-paper-soft/60'
-          }`}>
-            <button
-              type="button"
-              onClick={() => setLocale('it')}
-              aria-pressed={locale === 'it'}
-              className={`rounded-pill px-3 py-1 text-sm font-medium transition duration-fast ease-out ${
-                locale === 'it' ? 'bg-paper text-ink' : dark ? 'text-paper/70' : 'text-ink-soft/70'
+          <div className="hidden lg:flex items-center gap-7">
+            {groups.map((g) => {
+              if (g.type === 'link') {
+                const active = pathname === g.href || pathname === t(g.href)
+                return (
+                  <Link
+                    key={g.href}
+                    href={t(g.href)}
+                    className={`text-sm font-medium transition duration-fast ease-out ${
+                      active ? activeColor : linkColor
+                    }`}
+                  >
+                    {g.label}
+                  </Link>
+                )
+              }
+              const isOpen = openMenu === g.key
+              return (
+                <div
+                  key={g.key}
+                  className="relative"
+                >
+                  <button
+                    type="button"
+                    aria-haspopup="menu"
+                    aria-expanded={isOpen}
+                    aria-controls={`nav-${g.key}`}
+                    onClick={() => toggle(g.key)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        toggle(g.key)
+                      }
+                      if (e.key === 'Escape') setOpenMenu(null)
+                    }}
+                    className={`flex items-center gap-1 text-sm font-medium transition duration-fast ease-out ${linkColor}`}
+                  >
+                    {g.label}
+                    <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                      <path d="M3 4.5l3 3 3-3" />
+                    </svg>
+                  </button>
+                  {isOpen && (
+                    <div
+                      id={`nav-${g.key}`}
+                      role="menu"
+                      className={`absolute left-0 top-full mt-3 min-w-[220px] rounded-card border p-2 shadow-lg backdrop-blur-md ${dropdownPanel}`}
+                    >
+                      {g.items.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={t(item.href)}
+                          role="menuitem"
+                          onClick={() => setOpenMenu(null)}
+                          className={`block rounded-control px-4 py-2.5 text-sm transition duration-fast ease-out ${
+                            dark ? 'text-paper/80 hover:bg-white/[0.06] hover:text-paper' : 'text-ink-soft/80 hover:bg-paper-warm hover:text-ink'
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+
+            <div
+              role="group"
+              aria-label={isEn ? 'Language' : 'Lingua'}
+              className={`flex items-center gap-1 rounded-pill border px-1 py-1 ${
+                dark ? 'border-white/20 bg-white/5' : 'border-line-light bg-paper-soft/60'
               }`}
             >
-              IT
-            </button>
-            <button
-              type="button"
-              onClick={() => setLocale('en')}
-              aria-pressed={locale === 'en'}
-              className={`rounded-pill px-3 py-1 text-sm font-medium transition duration-fast ease-out ${
-                locale === 'en' ? 'bg-paper text-ink' : dark ? 'text-paper/70' : 'text-ink-soft/70'
+              <button
+                type="button"
+                onClick={() => setLocale('it')}
+                aria-pressed={locale === 'it'}
+                className={`rounded-pill px-2.5 py-1 text-xs font-medium transition duration-fast ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                  locale === 'it' ? 'bg-paper text-ink' : dark ? 'text-paper/70 hover:text-paper' : 'text-ink-soft/70 hover:text-ink'
+                }`}
+              >
+                IT
+              </button>
+              <button
+                type="button"
+                onClick={() => setLocale('en')}
+                aria-pressed={locale === 'en'}
+                className={`rounded-pill px-2.5 py-1 text-xs font-medium transition duration-fast ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                  locale === 'en' ? 'bg-paper text-ink' : dark ? 'text-paper/70 hover:text-paper' : 'text-ink-soft/70 hover:text-ink'
+                }`}
+              >
+                EN
+              </button>
+            </div>
+
+            <Link
+              href={t('/pilot')}
+              className={`rounded-pill px-6 py-2.5 text-sm font-medium transition duration-fast ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 ${
+                dark ? 'bg-paper text-ink hover:bg-paper-soft' : 'bg-ink text-paper hover:bg-ink-soft'
               }`}
             >
-              EN
+              {labels.requestPilot}
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-3 lg:hidden">
+            <div className={`flex items-center gap-1 rounded-pill border px-1.5 py-1 ${
+              dark ? 'border-white/20 bg-white/5' : 'border-line-light bg-paper-soft/60'
+            }`}>
+              <button
+                type="button"
+                onClick={() => setLocale('it')}
+                aria-pressed={locale === 'it'}
+                className={`rounded-pill px-3 py-1 text-sm font-medium transition duration-fast ease-out ${
+                  locale === 'it' ? 'bg-paper text-ink' : dark ? 'text-paper/70' : 'text-ink-soft/70'
+                }`}
+              >
+                IT
+              </button>
+              <button
+                type="button"
+                onClick={() => setLocale('en')}
+                aria-pressed={locale === 'en'}
+                className={`rounded-pill px-3 py-1 text-sm font-medium transition duration-fast ease-out ${
+                  locale === 'en' ? 'bg-paper text-ink' : dark ? 'text-paper/70' : 'text-ink-soft/70'
+                }`}
+              >
+                EN
+              </button>
+            </div>
+            <button
+              type="button"
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-full border ${
+                dark ? 'border-white/30 text-paper' : 'border-line-light text-ink'
+              }`}
+              onClick={() => setMobileOpen(true)}
+              aria-label={labels.openMenu}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
             </button>
           </div>
-          <button
-            type="button"
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border ${
-              dark ? 'border-white/30 text-paper' : 'border-line-light text-ink'
-            }`}
-            onClick={() => setMobileOpen(true)}
-            aria-label={labels.openMenu}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-          </button>
-        </div>
-      </nav>
+        </nav>
+      </header>
 
       {mobileOpen && (
         <div id="mobile-menu" className="fixed inset-0 z-[60] bg-void lg:hidden" data-open="true">
@@ -349,6 +380,6 @@ export default function Nav() {
           </nav>
         </div>
       )}
-    </header>
+    </>
   )
 }

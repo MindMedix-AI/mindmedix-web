@@ -89,8 +89,8 @@ export default function ProductExperience() {
               </p>
               <p className="mt-4 text-base leading-relaxed text-text-muted">
                 {locale === 'it'
-                  ? 'I valori mostrati sono dimostrativi. Il comportamento dell’interfaccia riflette la maturità della capacità indicata in questa pagina; non implica performance predittive validate o disponibilità operativa live.'
-                  : 'Values shown are demonstrative. Interface behaviour reflects the capability maturity indicated on this page; no validated predictive performance or live operational availability is implied.'}
+                  ? 'Concetto di interfaccia illustrativo. I valori sono sintetici e non rappresentano funzionalità distribuite, previsioni verificate o risultati di clienti.'
+                  : 'Illustrative interface concept. Values are synthetic and do not represent deployed functionality, verified predictions, or customer outcomes.'}
               </p>
             </div>
           </div>

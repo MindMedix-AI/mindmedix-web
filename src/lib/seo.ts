@@ -35,12 +35,13 @@ interface SeoInput {
 
 export function buildMetadata(input: SeoInput): Metadata {
   const { title, description, path = '', canonical, locale = 'en-US', type = 'website', publishedTime, authors, tags, robots } = input
-  const canonicalUrl = canonical ?? `${SITE.url}/${locale === 'en-US' ? 'en' : 'it'}${path}`
+  const isEn = locale.startsWith('en')
+  const canonicalUrl = canonical ?? `${SITE.url}/${isEn ? 'en' : 'it'}${path}`
   const languages: Record<string, string> = {
     'en-US': `/en${path}`,
     'it-IT': `/it${path}`,
     'en-GB': `/en${path}`,
-    'x-default': `/it${path}`,
+    'x-default': `/en${path}`,
   }
 
   const metadata: Metadata = {
@@ -65,7 +66,7 @@ export function buildMetadata(input: SeoInput): Metadata {
           url: `${SITE.url}${OG_IMAGE}`,
           width: 1200,
           height: 630,
-          alt: `${SITE.name} — Hospital Workforce Intelligence`,
+          alt: `${SITE.name}: workforce decision intelligence for hospitals`,
         },
       ],
     },
@@ -93,7 +94,7 @@ export function buildMetadata(input: SeoInput): Metadata {
 
 export function buildJsonLdBase(locale: string) {
   const orgId = `${SITE.url}/#organization`
-  const personId = `${SITE.url}/en/team/#person`
+  const personId = `${SITE.url}/en/team`
 
   return [
     {
@@ -104,13 +105,8 @@ export function buildJsonLdBase(locale: string) {
       url: SITE.url,
       logo: `${SITE.url}/logo.png`,
       description:
-        'Hospital Workforce Intelligence and Orchestration Platform for European hospitals. Predictive workforce intelligence, resilience monitoring, scenario optimization and staffing coordination.',
+        'MindMedix is developing workforce decision intelligence for hospitals, alongside existing systems.',
       foundingDate: '2024',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Ancona',
-        addressCountry: 'IT',
-      },
       contactPoint: {
         '@type': 'ContactPoint',
         email: SITE.email,
@@ -124,7 +120,7 @@ export function buildJsonLdBase(locale: string) {
       '@id': `${SITE.url}/#website`,
       url: SITE.url,
       name: SITE.name,
-      description: 'Hospital Workforce Intelligence and Orchestration Platform',
+      description: 'Workforce decision intelligence for hospitals',
       publisher: { '@id': orgId },
       inLanguage: ['en', 'it'],
     },

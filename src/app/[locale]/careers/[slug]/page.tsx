@@ -10,7 +10,7 @@ import CareerApplicationForm from '@/components/CareerApplicationForm'
 import { getJobSlugs, getOpenJob } from '@/lib/careers'
 import { translations, type Locale } from '@/lib/translations'
 
-const BASE_URL = 'https://mindmedixai.health'
+const BASE_URL = 'https://www.mindmedixai.health'
 
 export async function generateStaticParams() {
   return getJobSlugs()
@@ -25,14 +25,23 @@ export async function generateMetadata({
   const job = getOpenJob(slug, typedLocale)
   if (!job) return {}
 
+  const otherLocale = typedLocale === 'en' ? 'it' : 'en'
+  const hasTranslation = getJobSlugs().some((entry) => entry.slug === slug && entry.locale === otherLocale)
+  const languages: Record<string, string> = { [typedLocale]: `/${typedLocale}/careers/${slug}` }
+  if (hasTranslation) {
+    languages[otherLocale] = `/${otherLocale}/careers/${slug}`
+    languages['x-default'] = `/en/careers/${slug}`
+  }
+
   return {
     title: `${job.title} | ${typedLocale === 'it' ? 'Carriere' : 'Careers'}`,
     description: job.summary,
     alternates: {
       canonical: `/${typedLocale}/careers/${job.slug}`,
+      languages,
     },
     openGraph: {
-      title: `${job.title} — MindMedix AI`,
+      title: `${job.title} | MindMedix AI`,
       description: job.summary,
       type: 'website',
       images: [{ url: `${BASE_URL}/mindmedix_ai_cover.jpeg`, width: 1200, height: 630 }],
@@ -113,14 +122,6 @@ export default function JobPage({
       sameAs: BASE_URL,
       logo: `${BASE_URL}/logo.png`,
     },
-    jobLocation: {
-      '@type': 'Place',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Ancona',
-        addressCountry: 'IT',
-      },
-    },
     directApply: true,
     url: `${BASE_URL}/${typedLocale}/careers/${job.slug}`,
   }
@@ -137,19 +138,19 @@ export default function JobPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Nav />
-      <main id="main-content" className="pt-32 pb-24 px-6 bg-[#0a1929] min-h-screen" tabIndex={-1}>
+      <main id="main-content" className="pt-32 pb-24 px-6 bg-void min-h-screen" tabIndex={-1}>
         <div className="max-w-6xl mx-auto">
-          <nav className="flex items-center gap-2 text-sm text-slate-500 mb-10" aria-label="Breadcrumb">
-            <Link href={`/${typedLocale}`} className="hover:text-[#2d8cff]">Home</Link>
+          <nav className="flex items-center gap-2 text-sm text-text-faint mb-10" aria-label="Breadcrumb">
+            <Link href={`/${typedLocale}`} className="hover:text-text">Home</Link>
             <span aria-hidden>/</span>
-            <Link href={`/${typedLocale}/careers`} className="hover:text-[#2d8cff]">{t.label}</Link>
+            <Link href={`/${typedLocale}/careers`} className="hover:text-text">{t.label}</Link>
             <span aria-hidden>/</span>
-            <span className="text-slate-300 line-clamp-1">{job.title}</span>
+            <span className="text-text-muted line-clamp-1">{job.title}</span>
           </nav>
 
           <Link
             href={`/${typedLocale}/careers`}
-            className="inline-flex items-center gap-2 text-sm text-[#2d8cff] hover:text-[#5cadff] transition mb-8"
+            className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-text transition mb-8"
           >
             ← {t.job.back}
           </Link>
@@ -157,25 +158,25 @@ export default function JobPage({
           <div className="grid lg:grid-cols-[1fr_340px] gap-12 items-start">
             <article>
               <header className="mb-10">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#2d8cff] mb-3">
+                <p className="text-xs font-semibold uppercase tracking-widest text-text-muted mb-3">
                   {job.department}
                 </p>
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight mb-4 text-balance">
                   {job.title}
                 </h1>
-                <p className="text-lg text-slate-400 leading-relaxed mb-6">{job.summary}</p>
+                <p className="text-lg text-text-muted leading-relaxed mb-6">{job.summary}</p>
 
                 <div className="flex flex-wrap gap-2">
                   {metaChips.map(chip => (
                     <span
                       key={chip}
-                      className="text-xs px-3 py-1.5 rounded-full bg-white/5 text-slate-400 border border-white/10"
+                      className="text-xs px-3 py-1.5 rounded-full bg-white/5 text-text-muted border border-white/10"
                     >
                       {chip}
                     </span>
                   ))}
                   {job.salaryRange && (
-                    <span className="text-xs px-3 py-1.5 rounded-full bg-[#2d8cff]/10 text-[#5cadff] border border-[#2d8cff]/20">
+                    <span className="text-xs px-3 py-1.5 rounded-full bg-white/10 text-text border border-line">
                       {job.salaryRange}
                     </span>
                   )}
@@ -183,7 +184,7 @@ export default function JobPage({
               </header>
 
               {job.content.trim() && (
-                <div className="prose prose-invert prose-sm max-w-none prose-p:text-slate-300 prose-p:leading-relaxed prose-a:text-[#2d8cff] prose-strong:text-white mb-10">
+                <div className="prose prose-invert prose-sm max-w-none prose-p:text-text-muted prose-p:leading-relaxed prose-a:text-text prose-strong:text-white mb-10">
                   <MDXRemote
                     source={job.content}
                     options={{
@@ -203,8 +204,8 @@ export default function JobPage({
                     <h2 className="text-xl font-semibold text-white mb-4">{t.job.responsibilities}</h2>
                     <ul className="space-y-3">
                       {job.responsibilities!.map(item => (
-                        <li key={item} className="flex items-start gap-3 text-slate-300">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#2d8cff] shrink-0 mt-2" aria-hidden />
+                        <li key={item} className="flex items-start gap-3 text-text-muted">
+                          <span className="w-1.5 h-1.5 rounded-full bg-paper shrink-0 mt-2" aria-hidden />
                           <span className="leading-relaxed">{item}</span>
                         </li>
                       ))}
@@ -217,8 +218,8 @@ export default function JobPage({
                     <h2 className="text-xl font-semibold text-white mb-4">{t.job.requirements}</h2>
                     <ul className="space-y-3">
                       {job.requirements!.map(item => (
-                        <li key={item} className="flex items-start gap-3 text-slate-300">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#2d8cff] shrink-0 mt-2" aria-hidden />
+                        <li key={item} className="flex items-start gap-3 text-text-muted">
+                          <span className="w-1.5 h-1.5 rounded-full bg-paper shrink-0 mt-2" aria-hidden />
                           <span className="leading-relaxed">{item}</span>
                         </li>
                       ))}
@@ -231,8 +232,8 @@ export default function JobPage({
                     <h2 className="text-xl font-semibold text-white mb-4">{t.job.niceToHave}</h2>
                     <ul className="space-y-3">
                       {job.niceToHave!.map(item => (
-                        <li key={item} className="flex items-start gap-3 text-slate-300">
-                          <span className="w-1.5 h-1.5 rounded-full bg-slate-500 shrink-0 mt-2" aria-hidden />
+                        <li key={item} className="flex items-start gap-3 text-text-muted">
+                          <span className="w-1.5 h-1.5 rounded-full bg-white/40 shrink-0 mt-2" aria-hidden />
                           <span className="leading-relaxed">{item}</span>
                         </li>
                       ))}
@@ -245,8 +246,8 @@ export default function JobPage({
                     <h2 className="text-xl font-semibold text-white mb-4">{t.job.benefits}</h2>
                     <ul className="grid sm:grid-cols-2 gap-3">
                       {job.benefits!.map(item => (
-                        <li key={item} className="flex items-start gap-3 text-slate-300">
-                          <svg className="w-5 h-5 text-[#2d8cff] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+                        <li key={item} className="flex items-start gap-3 text-text-muted">
+                          <svg className="w-5 h-5 text-text-muted shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                           </svg>
                           <span className="text-sm leading-relaxed">{item}</span>
@@ -261,8 +262,8 @@ export default function JobPage({
                     <h2 className="text-xl font-semibold text-white mb-4">{t.job.process}</h2>
                     <ol className="space-y-3">
                       {job.hiringProcess!.map((item, index) => (
-                        <li key={item} className="flex items-start gap-3 text-slate-300">
-                          <span className="w-6 h-6 rounded-full bg-[#2d8cff]/15 text-[#2d8cff] text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
+                        <li key={item} className="flex items-start gap-3 text-text-muted">
+                          <span className="w-6 h-6 rounded-full bg-white/10 text-text-muted text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
                             {index + 1}
                           </span>
                           <span className="leading-relaxed">{item}</span>
@@ -277,10 +278,10 @@ export default function JobPage({
             <aside className="lg:sticky lg:top-28 space-y-4">
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
                 <h2 className="text-lg font-semibold text-white mb-2">{t.job.applyTitle}</h2>
-                <p className="text-sm text-slate-400 leading-relaxed mb-5">{t.job.applyIntro}</p>
+                <p className="text-sm text-text-muted leading-relaxed mb-5">{t.job.applyIntro}</p>
                 <a
                   href="#apply"
-                  className="block text-center px-5 py-3 text-sm font-medium bg-[#2d8cff] text-white rounded-lg hover:bg-[#2472d9] transition"
+                  className="block text-center px-5 py-3 text-sm font-medium bg-paper text-ink rounded-lg hover:bg-paper-soft transition"
                 >
                   {t.job.applyCta}
                 </a>
@@ -289,25 +290,25 @@ export default function JobPage({
               <dl className="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-4 text-sm">
                 {job.salaryRange && (
                   <div>
-                    <dt className="text-slate-500 mb-1">{t.meta.salary}</dt>
-                    <dd className="text-slate-200">{job.salaryRange}</dd>
+                    <dt className="text-text-faint mb-1">{t.meta.salary}</dt>
+                    <dd className="text-text">{job.salaryRange}</dd>
                   </div>
                 )}
                 {posted && (
                   <div>
-                    <dt className="text-slate-500 mb-1">{t.meta.posted}</dt>
-                    <dd className="text-slate-200">{posted}</dd>
+                    <dt className="text-text-faint mb-1">{t.meta.posted}</dt>
+                    <dd className="text-text">{posted}</dd>
                   </div>
                 )}
                 {closing && (
                   <div>
-                    <dt className="text-slate-500 mb-1">{t.meta.closing}</dt>
-                    <dd className="text-slate-200">{closing}</dd>
+                    <dt className="text-text-faint mb-1">{t.meta.closing}</dt>
+                    <dd className="text-text">{closing}</dd>
                   </div>
                 )}
                 <div>
-                  <dt className="text-slate-500 mb-1">{typedLocale === 'it' ? 'Sede' : 'Location'}</dt>
-                  <dd className="text-slate-200">{job.location}</dd>
+                  <dt className="text-text-faint mb-1">{typedLocale === 'it' ? 'Sede' : 'Location'}</dt>
+                  <dd className="text-text">{job.location}</dd>
                 </div>
               </dl>
             </aside>

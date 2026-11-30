@@ -42,7 +42,7 @@ export default function HeroEditorial() {
               {c.ctas[0].label}
             </a>
             <a
-              href={`/${locale}/contact?interest=pilot`}
+              href={`/${locale}/contact?interest=partnership`}
               className="inline-flex items-center rounded-pill border border-line-stronger bg-transparent px-10 py-5 text-base font-medium text-ink transition duration-slow ease-out hover:bg-ink/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3"
             >
               {c.ctas[1].label}

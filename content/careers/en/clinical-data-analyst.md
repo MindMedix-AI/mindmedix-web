@@ -1,7 +1,7 @@
 ---
 title: Clinical Data Analyst
 department: Data & Clinical
-location: Ancona, Italy (Hybrid)
+location: Flexible (agreed per role)
 employmentType: full-time
 remote: hybrid
 salaryRange: "€38k–€52k"
@@ -11,7 +11,7 @@ closingDate: 2026-12-31
 active: true
 responsibilities:
   - Map hospital ward workflows and operational metrics with clinical stakeholders.
-  - Clean, validate, and document anonymized operational datasets.
+  - Clean, validate, and document agreed, minimised operational datasets with appropriate safeguards.
   - Build analyses and dashboards that help hospital leaders act earlier.
   - Define data quality checks and escalation rules with engineering.
   - Support pilot onboarding and translate feedback into product requirements.
@@ -26,9 +26,9 @@ niceToHave:
   - Experience with BI tools and dashboard design.
   - Familiarity with GDPR and healthcare data governance.
 benefits:
-  - Hybrid work from our Ancona office with flexible hours.
+  - Flexible working arrangements agreed for each role.
   - Budget for courses, books, and conferences.
-  - Direct impact on a product used by hospital operations teams.
+  - Direct impact on a product being developed with hospital operational input.
   - Small, senior team with short decision paths.
 hiringProcess:
   - Introductory call (30 minutes).
@@ -37,4 +37,4 @@ hiringProcess:
   - Team and founder conversation, then offer.
 ---
 
-MindMedix AI builds predictive operational intelligence for European hospitals. We help healthcare teams anticipate staffing shortages and operational stress without touching patient data. Our engineering work is privacy-first by design: anonymized operational metadata only.
+MindMedix AI is developing an independent workforce decision-intelligence layer for hospitals. We work with agreed operational workforce data and the initial design does not require patient-level clinical records. Data scope, safeguards and handling arrangements are defined with the hospital before evaluation.

@@ -1,11 +1,11 @@
 ---
 title: Machine Learning Engineer
 department: Engineering
-location: Ancona, Italy (Hybrid)
+location: Flexible (agreed per role)
 employmentType: full-time
 remote: hybrid
 salaryRange: "€52k–€72k"
-summary: Take predictive models from notebooks to dependable production services that hospital teams can trust.
+summary: Take candidate models from notebooks to dependable, evaluated services intended for hospital review.
 postedAt: 2026-10-27
 closingDate: 2026-12-31
 active: true
@@ -27,9 +27,9 @@ niceToHave:
   - Experience with privacy-preserving or federated analytics.
   - Italian language skills.
 benefits:
-  - Hybrid work from our Ancona office with flexible hours.
+  - Flexible working arrangements agreed for each role.
   - Budget for courses, books, and conferences.
-  - Direct impact on a product used by hospital operations teams.
+  - Direct impact on a product being developed with hospital operational input.
   - Small, senior team with short decision paths.
 hiringProcess:
   - Introductory call (30 minutes).
@@ -38,4 +38,4 @@ hiringProcess:
   - Team and founder conversation, then offer.
 ---
 
-MindMedix AI builds predictive operational intelligence for European hospitals. We help healthcare teams anticipate staffing shortages and operational stress without touching patient data. Our engineering work is privacy-first by design: anonymized operational metadata only.
+MindMedix AI is developing an independent workforce decision-intelligence layer for hospitals. We work with agreed operational workforce data and the initial design does not require patient-level clinical records. Data scope, safeguards and handling arrangements are defined with the hospital before evaluation.

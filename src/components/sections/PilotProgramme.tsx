@@ -52,16 +52,16 @@ export default function PilotProgramme() {
 
   const benefits = locale === 'it'
     ? [
-        { title: 'Ambito delimitato', note: 'Valutazione su un singolo reparto con obiettivi e confini concordati' },
-        { title: 'Decisione ospedaliera', note: 'L’ospedale valuta i risultati e decide se adottare, estendere o fermarsi' },
-        { title: 'Otto settimane', note: 'Finestra temporale definita per la valutazione operativa iniziale' },
-        { title: 'Ambito dati concordato', note: 'Requisiti, trasferimento e salvaguardie dei dati definiti prima del pilot' },
+        { title: 'Ambito concordato', note: 'Obiettivi, confini e criteri di valutazione definiti insieme all’ospedale' },
+        { title: 'Dati e governance concordati', note: 'Requisiti dei dati, trasferimento e salvaguardie definiti prima di qualsiasi trattamento' },
+        { title: 'Durata in base al contesto', note: 'Tempistiche e ambito dipendono dal contesto e dalla readiness dell’ospedale' },
+        { title: 'Decisione dell’ospedale', note: 'L’ospedale mantiene la decisione di adottare, estendere o fermarsi' },
       ]
     : [
-        { title: 'Bounded scope', note: 'Single-ward evaluation with agreed objectives and boundaries' },
-        { title: 'Hospital-led decision', note: 'The hospital reviews results and decides whether to adopt, extend, or stop' },
-        { title: 'Eight weeks', note: 'A defined window for initial operational evaluation' },
-        { title: 'Agreed data scope', note: 'Data requirements, transfer, and safeguards defined before the pilot' },
+        { title: 'Scope agreed together', note: 'Objectives, boundaries, and evaluation criteria defined with the hospital' },
+        { title: 'Agreed data and governance', note: 'Data requirements, transfer, and safeguards defined before any processing' },
+        { title: 'Context-dependent duration', note: 'Timeline and scope depend on the hospital’s context and readiness' },
+        { title: 'Hospital-led decision', note: 'The hospital retains the decision to adopt, extend, or stop' },
       ]
 
   return (

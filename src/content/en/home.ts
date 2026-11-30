@@ -15,27 +15,29 @@ export const homeEn = {
     security: 'Security & AI',
     evidence: 'Research',
     founder: 'Founder',
-    pilot: 'Pilot programme',
+    pilot: 'Founding Partnership',
     faq: 'FAQ',
     contact: 'Contact',
-    requestPilot: 'Request a Hospital Pilot',
+    requestPilot: 'Founding Hospital Partnership',
     explorePlatform: 'Explore the Platform',
   },
   hero: {
     kicker: null as string | null,
     headline: 'Anticipate workforce pressure. Make better staffing decisions.',
     subheadline:
-      'MindMedix connects hospital workforce data to predictive intelligence, operational planning and coordinated staffing workflows — alongside your existing systems.',
+      'MindMedix is building a hospital workforce decision-intelligence layer that brings together workforce capacity and operational demand signals to forecast staffing gaps, explain emerging pressure and support human-led operational planning alongside existing systems.',
     ctas: [
       { label: 'Explore the Platform', href: '/platform' },
-      { label: 'Request a Hospital Pilot', href: '/contact?interest=pilot' },
+      { label: 'Explore the Founding Partnership', href: '/contact?interest=partnership' },
     ],
     assurance: 'Operational workforce intelligence for European hospitals — not a clinical decision system.',
     pillars: [
-      { title: 'Predict', body: 'Forecast capacity before pressure becomes a shift.' },
-      { title: 'Plan', body: 'Turn data into operational scenarios.' },
-      { title: 'Coordinate', body: 'Align internal and approved staffing capacity.' },
-      { title: 'Measure', body: 'Track outcomes, not intentions.' },
+      { title: 'Forecast', body: 'Anticipate capacity gaps.' },
+      { title: 'Explain', body: 'Understand contributing factors.' },
+      { title: 'Simulate', body: 'Compare staffing scenarios.' },
+      { title: 'Decide', body: 'Retain human authority.' },
+      { title: 'Coordinate', body: 'Support approved capacity.' },
+      { title: 'Learn', body: 'Review outcomes over time.' },
     ],
   },
   problem: {
@@ -94,14 +96,14 @@ export const homeEn = {
   },
   howItWorks: {
     label: 'How MindMedix Works',
-    title: 'From data to decision in six steps.',
+    title: 'From operational signal to human-led decision.',
     steps: [
-      { key: 'Connect', name: 'Connect', body: 'Ingest an agreed, defined operational workforce dataset from existing HR and rostering systems, with scope confirmed during evaluation.' },
-      { key: 'Analyse', name: 'Analyse', body: 'Assess organisational patterns and capacity across the operation using the agreed operational dataset.' },
-      { key: 'Forecast', name: 'Forecast', body: 'Model future workforce pressure by ward, shift and scenario for operational review.' },
-      { key: 'Evaluate', name: 'Evaluate', body: 'Compare scenarios against operational constraints and risk tolerance.' },
-      { key: 'Coordinate', name: 'Coordinate', body: 'Plan staffing workflows across internal and approved agency capacity, with human review.' },
-      { key: 'Measure', name: 'Measure', body: 'Track operational outcomes against the agreed baseline.' },
+      { key: 'Forecast', name: 'Forecast', body: 'Anticipate workforce capacity gaps across wards, shifts, and relevant skill groups using agreed operational demand and available workforce information.' },
+      { key: 'Explain', name: 'Explain', body: 'Identify and communicate the operational factors contributing to a projected capacity gap.' },
+      { key: 'Simulate', name: 'Simulate', body: 'Compare possible staffing scenarios against coverage requirements, available capacity, and operational constraints.' },
+      { key: 'Decide', name: 'Decide', body: 'Enable authorised hospital teams to review trade-offs and retain decision authority.' },
+      { key: 'Coordinate', name: 'Coordinate', body: 'Support structured coordination of internal capacity and approved external staffing options, subject to product maturity.' },
+      { key: 'Learn', name: 'Learn', body: 'Compare operational outcomes against plans and agreed baselines to inform subsequent planning and evaluation.' },
     ],
   },
   product: {
@@ -138,9 +140,9 @@ export const homeEn = {
   integration: {
     label: 'Integration Architecture',
     title: 'An intelligence layer, not a replacement system.',
-    copy: 'MindMedix sits alongside existing hospital HR, rostering, attendance and finance systems. Workforce data is ingested as an agreed operational dataset; planning, coordination and measurement layers sit on top.',
+    copy: 'MindMedix sits alongside existing hospital HR, rostering, and workforce management systems. The initial product direction focuses on aggregated workforce capacity and operational demand information; fields, aggregation levels, identifiability, processing arrangements, and safeguards are agreed with each hospital before evaluation.',
     notes: [
-      'Data scope, including any clinical-data exclusion, is defined with the hospital during evaluation.',
+      'Data scope is defined with the hospital during evaluation; patient-level clinical data is not an initial product requirement.',
       'Existing systems remain the source of record.',
       'Integration is designed to be data-first, not system-replacement.',
     ],
@@ -149,7 +151,7 @@ export const homeEn = {
     label: 'Security, Privacy & Responsible AI',
     title: 'Operational intelligence, governed by design.',
     items: [
-      { title: 'Data scope and minimisation', body: 'Operational workforce data scope is defined and minimised with the hospital before evaluation or pilot.' },
+      { title: 'Data scope and minimisation', body: 'Operational workforce data scope is defined and minimised with the hospital before any evaluation.' },
       { title: 'Processing, access, and retention', body: 'Transfer methods, access controls, and retention arrangements are agreed for the project context and reviewed with hospital stakeholders.' },
       { title: 'Human oversight and accountability', body: 'Operational leaders retain decision authority. MindMedix supports review; it does not independently make staffing decisions.' },
       { title: 'Auditability and governance', body: 'Review workflows, decisions, and governance principles should be traceable and verifiable, with formal assessment where required.' },
@@ -174,16 +176,16 @@ export const homeEn = {
     affiliation: 'MindMedix AI',
   },
   pilot: {
-    label: 'Founding Hospital Pilot Programme',
-    title: 'Eight weeks. One ward. An evaluation you can review.',
+    label: 'Founding Hospital Design Partner Programme',
+    title: 'Shape workforce decision intelligence with MindMedix.',
     steps: [
-      { key: '1', title: 'Initial readiness assessment', body: 'Confirm the participating ward, stakeholders, operational objectives, and evaluation readiness.' },
-      { key: '2', title: 'Agreed data scope and baseline', body: 'Define the minimum operational data scope, transfer method, safeguards, and baseline with hospital stakeholders.' },
-      { key: '3', title: 'Operational evaluation', body: 'Run the agreed evaluation within the defined single-ward scope and operational context.' },
-      { key: '4', title: 'Hospital stakeholder review', body: 'Review findings, workflow fit, limitations, and governance considerations with the hospital team.' },
-      { key: '5', title: 'Results, limitations, and decision', body: 'Document results and limitations; the hospital decides whether to adopt, extend, or stop.' },
+      { key: '1', title: 'Explore partnership fit', body: 'Discuss your operational context, priorities, and whether a founding design partnership is a good mutual fit.' },
+      { key: '2', title: 'Agree scope, data, and governance', body: 'Define the operational focus, data requirements, safeguards, and governance review needed before any evaluation activity.' },
+      { key: '3', title: 'Collaborate on workflows and evaluation', body: 'Contribute operational expertise, review relevant workflows, and shape jointly agreed evaluation objectives and success criteria.' },
+      { key: '4', title: 'Review feedback and findings', body: 'Assess workflow fit, limitations, and findings with hospital stakeholders through structured feedback and review.' },
+      { key: '5', title: 'Decide next steps together', body: 'Review outcomes and determine next steps together; the hospital retains the decision to continue, extend, or stop.' },
     ],
-    cta: 'Request a Hospital Pilot',
+    cta: 'Discuss a Founding Partnership',
   },
   faq: {
     label: 'FAQ',
@@ -191,23 +193,23 @@ export const homeEn = {
     items: [
       {
         q: 'What is MindMedix AI?',
-        a: 'MindMedix AI is a hospital workforce intelligence platform designed to support predictive workforce intelligence, operational planning, and coordinated staffing workflows alongside existing hospital systems.',
+        a: 'MindMedix AI is building a hospital workforce decision-intelligence layer to help hospitals anticipate workforce capacity gaps, understand operational pressure, evaluate staffing scenarios, and support human-led operational decisions alongside existing systems.',
       },
       {
         q: 'What data is required for an initial evaluation?',
-        a: 'The required data scope is defined with the hospital during initial evaluation. It typically focuses on operational workforce information, with IT and data protection review before any pilot.',
+        a: 'The initial product direction focuses on aggregated workforce capacity and operational demand information. Data fields, aggregation levels, identifiability, processing arrangements, and safeguards are assessed and agreed with each hospital before an evaluation.',
       },
       {
         q: 'How does it work alongside existing systems?',
-        a: 'MindMedix is designed as an intelligence layer alongside existing HR, rostering, and workforce management systems. Integration scope and transfer method are confirmed during evaluation.',
+        a: 'MindMedix is designed as an intelligence layer alongside existing HR, rostering, and workforce management systems. It is not intended to replace those systems. Integration scope and transfer method are confirmed during evaluation.',
       },
       {
         q: 'How are security, privacy, and governance reviewed?',
-        a: 'Data scope, transfer method, access controls, retention, and governance requirements are reviewed with the hospital’s IT and data protection stakeholders before any pilot. Any compliance positioning should be confirmed through formal assessment.',
+        a: 'Data scope, transfer method, access controls, retention, and governance requirements are reviewed with the hospital’s IT and data protection stakeholders before any evaluation. Any compliance positioning should be confirmed through formal assessment.',
       },
       {
-        q: 'What does the pilot programme involve?',
-        a: 'The founding hospital pilot programme is structured as a bounded evaluation with agreed scope, data, baseline, and review points. At the end, the hospital decides whether to adopt, extend, or stop.',
+        q: 'What does a hospital evaluation involve?',
+        a: 'A hospital evaluation is structured around agreed scope, data, governance, baseline, and review points. Evaluation scope and duration depend on the hospital context and readiness. The hospital retains the decision to adopt, extend, or stop.',
       },
       {
         q: 'What is the current product maturity?',
@@ -216,10 +218,10 @@ export const homeEn = {
     ],
   },
   finalCta: {
-    label: 'Ready when you are',
-    title: 'Anticipate workforce pressure. Make better staffing decisions.',
-    body: 'Join the founding hospital pilot programme and put foresight at the centre of operational planning.',
-    cta: 'Request a Hospital Pilot',
+    label: 'Institutional engagement',
+    title: 'Explore workforce decision intelligence for your hospital.',
+    body: 'Discuss how workforce decision intelligence could support your hospital’s operational planning. Evaluation scope, data requirements, and governance are agreed with your team.',
+    cta: 'Discuss a Founding Partnership',
   },
 }
 

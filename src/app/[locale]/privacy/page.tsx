@@ -14,6 +14,11 @@ export async function generateMetadata({ params: { locale } }: { params: { local
       : 'Informativa sulla privacy e protezione dei dati di MindMedix AI. La gestione dei dati è progettata tenendo conto dei principi del GDPR per le operazioni sanitarie.',
     alternates: {
       canonical: `/${locale}/privacy`,
+    languages: {
+      en: '/en/privacy',
+      it: '/it/privacy',
+      'x-default': '/en/privacy',
+    },
     },
   }
 }

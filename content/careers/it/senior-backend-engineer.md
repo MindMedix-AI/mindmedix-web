@@ -1,11 +1,11 @@
 ---
 title: Senior Backend Engineer
 department: Ingegneria
-location: Ancona, Italia (Ibrido)
+location: Flessibile (concordata per ruolo)
 employmentType: full-time
 remote: hybrid
 salaryRange: "€48k–€68k"
-summary: Progetta e gestisci i servizi dati che trasformano i metadati operativi ospedalieri in previsioni affidabili e privacy-first.
+summary: Progetta e gestisci i servizi dati che trasformano i dati operativi ospedalieri concordati in input strutturati per l’analisi e la revisione umana.
 postedAt: 2026-10-27
 closingDate: 2026-12-31
 active: true
@@ -23,13 +23,13 @@ requirements:
   - Comunicazione scritta chiara in inglese; l'italiano è un plus.
 niceToHave:
   - Esperienza con PostgreSQL, Redis e architetture basate su code.
-  - Familiarità con il trattamento dei dati conforme al GDPR e alla minimizzazione.
+  - Familiarità con il trattamento dei dati ispirato ai principi GDPR e alla minimizzazione.
   - Esperienza in ambito sanitario, operazioni cliniche o settori regolamentati.
   - Esperienza di deploy su Vercel, AWS o piattaforme serverless simili.
 benefits:
-  - Lavoro ibrido dalla sede di Ancona con orari flessibili.
+  - Modalità di lavoro flessibili concordate per ciascun ruolo.
   - Budget per corsi, libri e conferenze.
-  - Impatto diretto su un prodotto usato dai team operativi ospedalieri.
+  - Impatto diretto su un prodotto in sviluppo con il contributo dei team operativi ospedalieri.
   - Team piccolo e senior con percorsi decisionali brevi.
 hiringProcess:
   - Call introduttiva (30 minuti).
@@ -38,4 +38,4 @@ hiringProcess:
   - Colloquio con il team e il fondatore, poi offerta.
 ---
 
-MindMedix AI costruisce intelligenza operativa predittiva per gli ospedali europei. Aiutiamo i team sanitari ad anticipare carenze di personale e stress operativo senza trattare dati dei pazienti. Il nostro lavoro di ingegneria è privacy-first per design: solo metadati operativi anonimizzati.
+MindMedix AI sta sviluppando un livello indipendente di decision intelligence della forza lavoro per gli ospedali. Lavoriamo con dati operativi concordati sulla forza lavoro e il design iniziale non intende richiedere cartelle cliniche a livello di paziente. Ambito dei dati, salvaguardie e modalità di trattamento vengono definiti con l’ospedale prima della valutazione.

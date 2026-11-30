@@ -8,6 +8,10 @@ export async function generateMetadata({ params }: { params: { locale: string } 
     description: isEn
       ? 'Research and evidence methodology, validation transparency and limitations of the MindMedix AI workforce intelligence platform.'
       : 'Metodologia di ricerca e trasparenza delle prove della piattaforma MindMedix AI di intelligenza della forza lavoro.',
+  alternates: {
+    canonical: `/${params.locale}/research`,
+    languages: { en: `/en/research`, it: `/it/research`, 'x-default': `/en/research` },
+  },
   }
 }
 

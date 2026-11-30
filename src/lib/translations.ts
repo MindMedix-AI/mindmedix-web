@@ -12,11 +12,11 @@ export const translations = {
       blog: 'Blog',
       careers: 'Carriere',
       contact: 'Contatti',
-      requestPilot: 'Richiedi Pilot',
+      requestPilot: 'Partnership con gli ospedali fondatori',
       liveDemo: 'Demo Live',
     },
     demo: {
-      title: 'MindMedix AI — Demo Live',
+      title: 'MindMedix AI: Demo Live',
       description: 'Esplora il motore predittivo di MindMedix AI. Visualizza i livelli di rischio per reparto, prova il modello in tempo reale e valuta segnali di pressione operativa per la pianificazione.',
     },
     hero: {
@@ -28,14 +28,14 @@ export const translations = {
       ctaPilot: 'Pianifica Consultazione Strategica',
       ctaPartners: 'Infrastruttura e Metodologia →',
       ctaDemo: 'Prova la Demo Live →',
-      location: 'Sede Legale: Ancona, Italia · Healthcare Operations AI',
+      location: 'Ambito',
     },
     proofBar: {
       stats: [
-        { value: '97%', label: 'Crisis recall', sublabel: '28 di 29 crisi rilevate in anticipo · F1 0.97' },
-        { value: '0.97', label: 'Macro F1 Score', sublabel: 'LOWO cross-validation · 170 campioni' },
-        { value: '34', label: 'Reparti reali', sublabel: 'Dataset Ceschia et al. 2023' },
-        { value: '3 wks', label: 'Anticipo operativo', sublabel: 'Tempo per agire preventivamente' },
+        { value: 'N/A', label: 'Stato evidenze', sublabel: 'Nessuna cifra di prestazione validata pubblicata' },
+        { value: 'N/A', label: 'Approccio di valutazione', sublabel: 'Metodologia in documentazione' },
+        { value: 'N/A', label: 'Reparti reali', sublabel: 'Dataset Ceschia et al. 2023' },
+        { value: '3 wks', label: 'Anticipo operativo', sublabel: 'Ambito di valutazione concordato' },
       ],
     },
     whoWeServe: {
@@ -56,7 +56,7 @@ export const translations = {
         { title: 'Deficit infermieristico strutturale', description: 'La carenza strutturale di infermieri ha raggiunto livelli critici, mettendo a rischio la continuità assistenziale.' },
         { title: 'Impatto finanziario elevato', description: 'Il costo dello straordinario di emergenza non programmato grava pesantemente sui bilanci ospedalieri.' },
         { title: 'Burnout e tensioni contrattuali', description: 'Stress cronico e tensioni contrattuali riportati tra il personale, con un impatto operativo sull\'integrità delle cure.' },
-        { title: 'Assenza di Intelligence Predittiva', description: 'La maggior parte degli ospedali opera in modalità reattiva, scoprendo le crisi quando sono già in corso — con costi umani ed economici altissimi.' },
+        { title: 'Assenza di Intelligence Predittiva', description: 'La maggior parte degli ospedali opera in modalità reattiva, scoprendo le crisi quando sono già in corso, con costi umani ed economici significativi.' },
       ],
       sources: 'Fonti: analisi istituzionali sulla forza lavoro sanitaria e letteratura di validazione (Ceschia et al., 2023).',
     },
@@ -68,26 +68,26 @@ export const translations = {
         { title: 'Modelli Predittivi', description: 'Analizziamo pattern operativi storici per supportare l’identificazione precoce della pressione sulla forza lavoro, nell’ambito di validazione concordato.' },
         { title: 'Intelligence Decisionale (Semafori)', description: 'Nessun dato complesso. Un sistema intuitivo a semaforo indica dove intervenire, permettendo decisioni board-level rapide e basate sui fatti.' },
         { title: 'Ottimizzazione Costi Operativi', description: 'Riduciamo la dipendenza da agenzie e straordinari di emergenza attraverso la prevenzione.' },
-        { title: 'Architettura Privacy-First', description: 'Ambito di dati operativi concordato con l’ospedale. Nessuna cartella clinica richiesta nel design iniziale. Salvaguardie e requisiti di governance rivisti prima del pilot.' },
+        { title: 'Architettura Privacy-First', description: 'Ambito di dati operativi concordato con l’ospedale. Nessuna cartella clinica richiesta nel design iniziale. Salvaguardie e requisiti di governance rivisti prima di qualsiasi valutazione.' },
       ],
       dashboardTitle: 'Intelligence Operativa - Preview',
       dashboardMetrics: ['Continuità Assistenziale', 'Resilienza Forza Lavoro', 'Protezione Budget'],
       realStatCards: [
-        { value: '97%', label: 'Recall Crisi', sublabel: '28 di 29 crisi rilevate in anticipo · F1 0.97' },
-        { value: '0.97', label: 'F1 Macro', sublabel: 'LOWO cross-validation · 170 campioni' },
-        { value: '3 Settimane', label: 'Anticipo Operativo', sublabel: 'Tempo per agire preventivamente' },
-        { value: '34', label: 'Reparti', sublabel: 'Dataset Ceschia et al. 2023' },
+        { value: 'N/A', label: 'Stato evidenze', sublabel: 'Nessuna cifra di prestazione validata pubblicata' },
+        { value: 'N/A', label: 'Approccio di valutazione', sublabel: 'Metodologia in documentazione' },
+        { value: 'In valutazione', label: 'Anticipo Operativo', sublabel: 'Ambito di valutazione concordato' },
+        { value: 'N/A', label: 'Reparti', sublabel: 'Dataset Ceschia et al. 2023' },
       ],
     },
     howItWorks: {
       label: 'Piattaforma',
       title: 'Come funziona',
-      intro: 'Una pipeline trasparente dai tuoi dati a decisioni operative migliori—sicura, conforme e centrata sull\'uomo.',
+      intro: 'Una pipeline trasparente dai tuoi dati a decisioni operative migliori, in modo sicuro, conforme e centrata sull\'uomo.',
       steps: [
         { title: 'Export CSV dal vostro Zucchetti o TeamSystem', description: 'Nessuna integrazione IT complessa. Nella fase pilot: un semplice export CSV settimanale dal vostro sistema HR esistente. Zero API, zero installazioni.' },
-        { title: 'Il modello gira in 48 ore', description: 'XGBoost addestrato su 34 reparti reali di ospedali italiani analizza i pattern storici. Validato con Leave-One-Ward-Out: simula il deployment su un ospedale mai visto prima.' },
+        { title: 'Metodologia in sviluppo', description: 'Gli approcci analitici vengono valutati su dati concordati con l’ospedale; non vengono dichiarate prestazioni validate.' },
         { title: 'Report PDF automatico per reparto', description: 'Ogni settimana: livello di rischio per ogni reparto, segnali che hanno attivato l\'alert, personale interno disponibile, impatto finanziario. Pronto per essere portato in riunione.' },
-        { title: 'Human-in-the-loop — sempre', description: 'L\'AI segnala. Il direttore decide. Nessuna modifica autonoma ai turni. Nessun accesso a cartelle cliniche. Solo supporto decisionale operativo.' },
+        { title: 'Human-in-the-loop: sempre', description: 'L\'AI segnala. Il direttore decide. Nessuna modifica autonoma ai turni. Nessun accesso a cartelle cliniche. Solo supporto decisionale operativo.' },
       ],
       securityTitle: 'Sicurezza enterprise',
       securityDesc: 'Progettato in Europa. Privacy first. Progettato tenendo conto dei principi GDPR. Non dispositivo medico. AI etica.',
@@ -96,7 +96,7 @@ export const translations = {
     value: {
       label: 'Impatto',
       title: 'Perché gli ospedali scelgono MindMedix AI',
-      intro: 'Risultati misurabili — validati su dati reali.',
+      intro: 'Risultati e limitazioni documentati.',
       values: [
         { title: 'Ridurre i Costi degli Straordinari', description: 'Il personale proattivo riduce gli straordinari di emergenza e le spese per agenzie.' },
         { title: 'Prevenire le Crisi di Personale', description: 'Rilevamento anticipato di carenze e burnout prima che impattino le cure.' },
@@ -128,32 +128,17 @@ export const translations = {
         founderRole: 'Founder & CEO',
       },
       teamBlock: {
-        title: 'Team & Advisory Board',
-        subtitle: 'Competenze cliniche ed ingegneristiche per la stabilità operativa degli ospedali.',
-        members: [
-          {
-            name: 'Dr. Pietro Coletta',
-            role: 'Clinical Advisor',
-            image: '/images/doctor.jpeg',
-            linkedin: 'https://www.linkedin.com/in/pietro-coletta-a9279960/',
-            bio: 'Chirurgo attivo presso Villa Igea (Ancona) con una profonda conoscenza delle dinamiche degli ospedali privati. Pietro vanta un\'esperienza clinica diretta nella gestione del burnout e delle carenze di personale, guidando la validazione medica dei modelli predittivi e supportando l\'accesso ai network ospedalieri nella regione Marche.'
-          },
-          {
-            name: 'Asma Taba',
-            role: 'Data Analyst Engineer',
-            image: '/images/asma.jpeg',
-            linkedin: 'https://www.linkedin.com/in/asma-taba/',
-            bio: 'Specialista in modellazione dei dati della forza lavoro sanitaria e ottimizzazione di pipeline ML. Asma si occupa di advanced feature engineering su serie temporali complesse ad alta frequenza per potenziare e ottimizzare il motore predittivo.'
-          }
-        ]
+        title: 'Azienda',
+        subtitle: 'Informazioni verificate sulla leadership e sulla direzione del prodotto.',
+        members: []
       },
       p1: 'MindMedix AI è una piattaforma di workforce intelligence per ospedali europei. Aiutiamo i team ospedalieri ad anticipare la pressione sul personale e il rischio operativo, utilizzando dati operativi della forza lavoro concordati nell’ambito del progetto.',
       p2: 'Sotto la guida di Sassi Hamdi, il nostro team unisce eccellenza tecnica in sistemi AI enterprise con il rigoroso rispetto delle normative europee sulla privacy.',
       p3: 'La nostra visione è un sistema sanitario dove la tecnologia anticipa le crisi operative, permettendo ai direttori sanitari di agire prima che il burnout impatti la qualità delle cure.',
       location: 'Sede Legale',
-      locationValue: 'Ancona, Italia',
+      locationValue: 'Operazioni ospedaliere',
       stage: 'Stato',
-      stageValue: 'Validato su 34 reparti reali · Pilot Disponibili',
+      stageValue: 'Prodotto in sviluppo · Partner fondatori invitati',
       founded: 'Fondato',
       foundedValue: '2024',
       focus: 'Settore',
@@ -185,11 +170,11 @@ export const translations = {
         },
         {
           question: 'Utilizzate dati dei pazienti?',
-          answer: 'Il design iniziale del prodotto è pensato per lavorare con dati operativi della forza lavoro concordati e non richiede cartelle cliniche a livello di paziente. Ambito dati, salvaguardie e modalità di trattamento vengono definiti con l’ospedale prima di qualsiasi pilot e rivisti rispetto ai requisiti GDPR applicabili.'
+          answer: 'Il design iniziale del prodotto è pensato per lavorare con dati operativi della forza lavoro concordati e non richiede cartelle cliniche a livello di paziente. Ambito dati, salvaguardie e modalità di trattamento vengono definiti con l’ospedale prima di qualsiasi valutazione e rivisti rispetto ai requisiti GDPR applicabili.'
         },
         {
           question: 'Dove ha sede MindMedix AI?',
-          answer: 'MindMedix AI ha sede legale e operativa ad Ancona, Italia, e opera nel contesto del sistema sanitario europeo.'
+          answer: 'MindMedix AI opera nel contesto del sistema sanitario europeo.'
         },
         {
           question: 'Come posso contattare Sassi Hamdi o il team?',
@@ -217,7 +202,7 @@ export const translations = {
         organizationPlaceholder: 'Ospedale, istituzione o azienda',
         interest: 'Area di interesse',
         interestOptions: {
-          pilot: 'Programma pilota ospedaliero',
+          pilot: 'Programma di partnership con gli ospedali fondatori',
           partnership: 'Partnership strategica',
           investment: 'Investimento / Finanziamento',
           paper: 'Richiesta Paper di Validazione',
@@ -241,25 +226,25 @@ export const translations = {
       heroSecondary: 'Candidatura spontanea',
       cultureLabel: 'Come lavoriamo',
       cultureTitle: 'Impatto reale, rigore e privacy',
-      cultureIntro: 'Non costruiamo tecnologia fine a sé stessa. Ogni ruolo contribuisce a dare ai team ospedalieri il tempo per agire prima che una crisi operativa colpisca.',
+      cultureIntro: 'Non costruiamo tecnologia fine a sé stessa. Ogni ruolo contribuisce a dare ai team ospedalieri il tempo per agire per affrontare la pressione operativa.',
       culture: [
         { title: 'Problemi reali', description: 'Lavoriamo su carenze di personale e stress operativo che hanno un impatto diretto sulle persone e sui budget sanitari.' },
         { title: 'Senior by default', description: 'Team compatto, decisioni rapide e responsabilità chiare. Ognuno possiede il proprio ambito dall\'inizio alla fine.' },
-        { title: 'Privacy-first', description: 'Ambito dati operativi concordato e minimizzazione dei dati. I requisiti vengono definiti con l’ospedale prima del pilot.' },
+        { title: 'Privacy-first', description: 'Ambito dati operativi concordato e minimizzazione dei dati. I requisiti vengono definiti con l’ospedale prima di qualsiasi valutazione.' },
         { title: 'Velocità con rigore', description: 'Iteriamo in fretta, ma con test, revisioni e documentazione. La qualità non è negoziabile in sanità.' },
       ],
       benefitsLabel: 'Cosa offriamo',
       benefitsTitle: 'Condizioni pensate per lavorare bene',
       benefits: [
-        'Lavoro ibrido dalla sede di Ancona con orari flessibili.',
+        'Modalità di lavoro flessibili concordate per ciascun ruolo.',
         'Budget annuale per corsi, libri e conferenze.',
         'Attrezzatura e strumenti di lavoro adeguati al ruolo.',
         'Percorsi decisionali brevi e accesso diretto al fondatore.',
-        'Un prodotto con impatto reale sulle operazioni ospedaliere.',
+        'Un prodotto in sviluppo per le operazioni ospedaliere.',
       ],
       rolesLabel: 'Posizioni aperte',
       rolesTitle: 'Ruoli in ingegneria e dati',
-      rolesIntro: 'Cerchiamo persone che vogliano costruire con noi. Tutte le posizioni sono ibride da Ancona, salvo diversa indicazione.',
+      rolesIntro: 'Cerchiamo persone che vogliano costruire con noi. Le modalità di lavoro vengono concordate per ciascun ruolo.',
       noRoles: 'Nessuna posizione aperta al momento',
       noRolesDesc: 'Stiamo crescendo, ma non c\'è un ruolo aperto adatto in questo momento. Invia comunque una candidatura spontanea: leggiamo tutto.',
       viewRole: 'Vedi il ruolo',
@@ -327,7 +312,7 @@ export const translations = {
     footer: {
       links: { challenge: 'Sfida', solution: 'Soluzione', platform: 'Piattaforma', impact: 'Impatto', blog: 'Blog', careers: 'Carriere', contact: 'Contatti', privacy: 'Privacy', terms: 'Termini', founder: 'Team' },
       copyright: '© {year} MindMedix AI. Tutti i diritti riservati.',
-      authorityLine: 'MindMedix AI è una piattaforma di workforce intelligence per ospedali europei, fondata da Sassi Hamdi. Sede Legale: Ancona, Italia.',
+      authorityLine: 'MindMedix AI è una piattaforma di workforce intelligence per ospedali europei, fondata da Sassi Hamdi. ',
       founderLink: 'Guidato da Sassi Hamdi, Founder & CEO'
     },
     legal: {
@@ -349,29 +334,29 @@ export const translations = {
       blog: 'Blog',
       careers: 'Careers',
       contact: 'Contact',
-      requestPilot: 'Request Pilot',
+      requestPilot: 'Founding Hospital Partnership',
       liveDemo: 'Live Demo',
     },
     demo: {
-      title: 'MindMedix AI — Live Demo',
+      title: 'MindMedix AI: Live Demo',
       description: 'Explore the MindMedix AI prediction engine. View per-ward risk levels, try the model in real time, and see how workforce pressure signals can support earlier planning review.',
     },
     hero: {
       label: 'Institutional Workforce Intelligence',
       headline: 'Predictive Operational Crisis Management for European Hospitals.',
       headlineHighlight: '',
-      subheadline: 'Advanced workforce intelligence for healthcare leaders. Validated on 34 real Italian hospital wards (Ceschia et al., 2023) with a macro F1 of 0.97 for operational crises. Operational AI, not clinical decision support.',
+      subheadline: 'Advanced workforce intelligence for healthcare leaders. MindMedix is developing workforce decision intelligence for hospitals. Operational AI, not clinical decision support.',
       authority: 'Validated Dataset · Italian Hospitals · No Clinical AI · Enterprise Privacy Standard',
       ctaPilot: 'Schedule Strategic Consultation',
       ctaPartners: 'Infrastructure & Methodology →',
       ctaDemo: 'Try Live Demo →',
-      location: 'HQ: Ancona, Italy · Healthcare Operations AI',
+      location: 'Focus',
     },
     proofBar: {
       stats: [
-        { value: '97%', label: 'Crisis recall', sublabel: '28 of 29 crises caught in advance · F1 0.97' },
-        { value: '0.97', label: 'Macro F1 Score', sublabel: 'LOWO cross-validation · 170 samples' },
-        { value: '34', label: 'Real Hospital Wards', sublabel: 'Dataset Ceschia et al. 2023' },
+        { value: 'N/A', label: 'Stato evidenze', sublabel: 'No validated performance figure published' },
+        { value: 'N/A', label: 'Approccio di valutazione', sublabel: 'Methodology under documentation' },
+        { value: 'N/A', label: 'Real Hospital Wards', sublabel: 'Dataset Ceschia et al. 2023' },
         { value: '3 wks', label: 'Operational Anticipation', sublabel: 'Forecast lead time' },
       ],
     },
@@ -393,16 +378,16 @@ export const translations = {
         { title: 'Nursing Deficit: Structural Shortage', description: 'The structural shortage of nursing staff has reached critical levels, risking continuity of care.' },
         { title: 'Elevated Financial Impact', description: 'Unplanned emergency overtime carries a heavy cost for hospital budgets.' },
         { title: 'Burnout & Contractual Tension', description: 'Chronic stress and contractual tension reported among staff, with an operational impact on care delivery.' },
-        { title: 'Lack of Predictive Intelligence', description: 'Most hospitals operate reactively, discovering crises while they are already underway — with high human and economic costs.' },
+        { title: 'Lack of Predictive Intelligence', description: 'Most hospitals operate reactively, discovering crises while they are already underway, with significant human and economic costs.' },
       ],
-      sources: 'Sources: institutional healthcare workforce analyses and validation literature (Ceschia et al., 2023).',
+      sources: 'Sources: institutional healthcare workforce analyses and related academic background (Ceschia et al., 2023).',
     },
     solution: {
       label: 'Institutional Solution',
       title: 'A Strategic Intelligence Layer for Operational Continuity',
       intro: 'MindMedix AI integrates a predictive intelligence layer atop your existing HR systems, providing hospital directors the tools to protect their workforce and optimize costs.',
       features: [
-        { title: 'Predictive Modeling', description: 'We analyze historical patterns from 34 validated hospital wards to detect shortages 3 weeks before they happen.' },
+        { title: 'Modelling approach', description: 'We evaluate analytical methods on agreed, documented operational data to identify potential pressure for human review.' },
         { title: 'Decision Intelligence (Traffic Lights)', description: 'No complex data dumps. An intuitive traffic light system indicates where to intervene, enabling rapid, fact-based board-level decisions.' },
         { title: 'Operational Cost Optimization', description: 'We reduce reliance on external agencies and emergency overtime through prevention.' },
         { title: 'Privacy-First Architecture', description: 'Operational metadata only. No clinical data. Compliance and ethical standards under legal review.' },
@@ -410,21 +395,21 @@ export const translations = {
       dashboardTitle: 'Operational Intelligence - Preview',
       dashboardMetrics: ['Assistance Continuity', 'Workforce Resilience', 'Budget Protection'],
       realStatCards: [
-        { value: '97%', label: 'Crisis Recall', sublabel: '28 of 29 crises caught in advance · F1 0.97' },
-        { value: '0.97', label: 'F1 Score', sublabel: 'Leave-One-Ward-Out validation · 170 samples' },
-        { value: '3 Weeks', label: 'Operational Advance', sublabel: 'Time to act preemptively' },
-        { value: '34', label: 'Hospital Wards', sublabel: 'Ceschia et al. 2023' },
+        { value: 'N/A', label: 'Evidence status', sublabel: 'No validated performance figure published' },
+        { value: 'N/A', label: 'Evaluation approach', sublabel: 'Methodology under documentation' },
+        { value: 'Under evaluation', label: 'Operational Advance', sublabel: 'Time to act preemptively' },
+        { value: 'N/A', label: 'Hospital Wards', sublabel: 'Ceschia et al. 2023' },
       ],
     },
     howItWorks: {
       label: 'Platform',
       title: 'How it works',
-      intro: 'A transparent pipeline from your data to better operational decisions—secure, compliant, and human-centered.',
+      intro: 'A transparent pipeline from your data to better operational decisions, securely, with appropriate governance and human review.',
       steps: [
         { title: 'CSV Export from Zucchetti or TeamSystem', description: 'No complex IT integration. In the pilot phase: a simple weekly CSV export from your existing HR system. Zero APIs, zero installations.' },
-        { title: 'Model runs in 48 hours', description: 'XGBoost trained on 34 real Italian hospital wards analyzes historical patterns. Validated with Leave-One-Ward-Out: simulates deployment on a never-before-seen hospital.' },
+        { title: 'Evaluation runs', description: 'Candidate models are assessed with documented methods and agreed baselines. The evaluation approach is under documentation and is not a validated deployment claim.' },
         { title: 'Automatic PDF Report per ward', description: 'Every week: risk level for each ward, signals that triggered the alert, available internal staff, financial impact. Ready for the meeting.' },
-        { title: 'Human-in-the-loop — always', description: 'The AI flags. The director decides. No autonomous shift changes. No access to medical records. Operational decision support only.' },
+        { title: 'Human-in-the-loop: always', description: 'The AI flags. The director decides. No autonomous shift changes. No access to medical records. Operational decision support only.' },
       ],
       securityTitle: 'Enterprise-grade security',
       securityDesc: 'Built in Europe. Privacy-first. Designed with GDPR principles in mind. Not a medical device. Ethical AI.',
@@ -433,7 +418,7 @@ export const translations = {
     value: {
       label: 'Impact',
       title: 'Why hospitals choose MindMedix AI',
-      intro: 'Measurable results — validated on real data.',
+      intro: 'Documented results and limitations.',
       values: [
         { title: 'Reduce Overtime Costs', description: 'Proactive staffing reduces emergency overtime and agency spend.' },
         { title: 'Prevent Staffing Crises', description: 'Early detection of shortages and burnout before they impact care.' },
@@ -465,32 +450,17 @@ export const translations = {
         founderRole: 'Founder & CEO',
       },
       teamBlock: {
-        title: 'Team & Advisory Board',
-        subtitle: 'Uniting clinical expertise and data engineering to protect the healthcare workforce.',
-        members: [
-          {
-            name: 'Dr. Pietro Coletta',
-            role: 'Clinical Advisor',
-            image: '/images/doctor.jpeg',
-            linkedin: 'https://www.linkedin.com/in/pietro-coletta-a9279960/',
-            bio: 'Practicing surgeon at Villa Igea (Ancona) with deep expertise in private hospital operations. Pietro brings first-hand clinical experience with staffing crises and burnout, driving the medical validation and regional hospital network integration of our predictive models.'
-          },
-          {
-            name: 'Asma Taba',
-            role: 'Data Analyst Engineer',
-            image: '/images/asma.jpeg',
-            linkedin: 'https://www.linkedin.com/in/asma-taba/',
-            bio: 'Specialist in healthcare workforce data modeling and machine learning pipeline design. Asma conducts advanced feature engineering on high-frequency healthcare time-series data to optimize and power our predictive operational intelligence engine.'
-          }
-        ]
+        title: 'Company',
+        subtitle: 'Verified leadership and product direction.',
+        members: []
       },
       p1: 'MindMedix AI is a workforce intelligence platform for European hospitals. We help healthcare teams anticipate staffing pressure and operational risk earlier, using agreed operational workforce data within a defined project scope.',
       p2: 'Under the leadership of Sassi Hamdi, our team combines technical excellence in enterprise AI systems with a strict commitment to European privacy regulations.',
       p3: 'Our vision is a healthcare system where technology anticipates operational crises, allowing hospital directors to act before burnout impacts the quality of care.',
       location: 'Official Headquarters',
-      locationValue: 'Ancona, Italy',
+      locationValue: 'Hospital operations',
       stage: 'Status',
-      stageValue: 'Validated on 34 Italian wards · Pilots Available',
+      stageValue: 'Product in development · Founding partners invited',
       founded: 'Founded',
       foundedValue: '2024',
       focus: 'Sector',
@@ -502,7 +472,7 @@ export const translations = {
       items: [
         {
           question: 'What is MindMedix AI?',
-          answer: 'MindMedix AI is a workforce intelligence platform designed specifically for European hospitals. It uses predictive algorithms to anticipate staffing shortages and burnout risks, enabling proactive human resource management.'
+          answer: 'MindMedix AI is a workforce intelligence platform designed specifically for European hospitals. It is designed to support operational review of agreed workforce data while hospital professionals retain decisions.'
         },
         {
           question: 'Who founded MindMedix AI?',
@@ -526,7 +496,7 @@ export const translations = {
         },
         {
           question: 'Where is MindMedix AI based?',
-          answer: 'MindMedix AI is headquartered in Ancona, Italy, operating within the European healthcare system context.'
+          answer: 'MindMedix AI operates within the European healthcare system context.'
         },
         {
           question: 'How can I contact Sassi Hamdi or the team?',
@@ -554,7 +524,7 @@ export const translations = {
         organizationPlaceholder: 'Hospital, institution, or company',
         interest: 'I am interested in',
         interestOptions: {
-          pilot: 'Hospital pilot program',
+          pilot: 'Founding Hospital Design Partner Programme',
           partnership: 'Strategic partnership',
           investment: 'Investment / Funding',
           paper: 'Validation Paper Request',
@@ -578,27 +548,27 @@ export const translations = {
       heroSecondary: 'Send a general application',
       cultureLabel: 'How we work',
       cultureTitle: 'Real impact, rigor, and privacy',
-      cultureIntro: 'We do not build technology for its own sake. Every role helps hospital teams act before an operational crisis hits.',
+      cultureIntro: 'We do not build technology for its own sake. Every role helps hospital teams act to address operational pressure.',
       culture: [
         { title: 'Real problems', description: 'We work on staffing shortages and operational stress that directly affect people and healthcare budgets.' },
         { title: 'Senior by default', description: 'A compact team, fast decisions, and clear ownership. Everyone owns their area end to end.' },
-        { title: 'Privacy-first', description: 'Anonymized operational metadata only. Data minimization is a design requirement, not an afterthought.' },
+        { title: 'Privacy-first', description: 'Agreed operational data scope and minimisation are defined with the hospital.' },
         { title: 'Speed with rigor', description: 'We iterate quickly, but with tests, reviews, and documentation. Quality is non-negotiable in healthcare.' },
       ],
       benefitsLabel: 'What we offer',
       benefitsTitle: 'Conditions designed for good work',
       benefits: [
-        'Hybrid work from our Ancona office with flexible hours.',
+        'Flexible working arrangements agreed per role.',
         'Annual budget for courses, books, and conferences.',
         'Equipment and tools appropriate to the role.',
         'Short decision paths and direct access to the founder.',
-        'A product with real impact on hospital operations.',
+        'A product being developed for hospital operations.',
       ],
       rolesLabel: 'Open roles',
       rolesTitle: 'Engineering and data roles',
-      rolesIntro: 'We are looking for people who want to build with us. All roles are hybrid from Ancona unless stated otherwise.',
+      rolesIntro: 'We are looking for people who want to build with us. Working arrangements are agreed for each role.',
       noRoles: 'No open roles right now',
-      noRolesDesc: 'We are growing, but there is no matching open role at the moment. Send a general application anyway — we read every one.',
+      noRolesDesc: 'We are growing, but there is no matching open role at the moment. Send a general application anyway. We read every one.',
       viewRole: 'View role',
       generalTitle: 'Do not see the right role?',
       generalDesc: 'Send a general application with your CV and tell us what you would like to build with us.',
@@ -664,7 +634,7 @@ export const translations = {
     footer: {
       links: { challenge: 'Challenge', solution: 'Solution', platform: 'Platform', impact: 'Impact', blog: 'Blog', careers: 'Careers', contact: 'Contact', privacy: 'Privacy', terms: 'Terms', founder: 'Team' },
       copyright: '© {year} MindMedix AI. All rights reserved.',
-      authorityLine: 'MindMedix AI is a workforce intelligence platform for European hospitals, founded by Sassi Hamdi. HQ: Ancona, Italy.',
+      authorityLine: 'MindMedix AI is a workforce intelligence platform for European hospitals, founded by Sassi Hamdi. ',
       founderLink: 'Led by Sassi Hamdi, Founder & CEO'
     },
     legal: {

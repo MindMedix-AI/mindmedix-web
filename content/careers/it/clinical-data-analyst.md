@@ -1,7 +1,7 @@
 ---
 title: Clinical Data Analyst
 department: Dati e Clinica
-location: Ancona, Italia (Ibrido)
+location: Flessibile (concordata per ruolo)
 employmentType: full-time
 remote: hybrid
 salaryRange: "€38k–€52k"
@@ -11,7 +11,7 @@ closingDate: 2026-12-31
 active: true
 responsibilities:
   - Mappare i flussi di reparto e le metriche operative con gli stakeholder clinici.
-  - Pulire, validare e documentare dataset operativi anonimizzati.
+  - Pulire, validare e documentare dataset operativi concordati e minimizzati, con salvaguardie appropriate.
   - Costruire analisi e dashboard che aiutano i leader ospedalieri ad agire prima.
   - Definire controlli di qualità del dato e regole di escalation con l'engineering.
   - Supportare l'onboarding dei pilot e tradurre il feedback in requisiti di prodotto.
@@ -26,9 +26,9 @@ niceToHave:
   - Esperienza con strumenti BI e progettazione di dashboard.
   - Familiarità con GDPR e governance dei dati sanitari.
 benefits:
-  - Lavoro ibrido dalla sede di Ancona con orari flessibili.
+  - Modalità di lavoro flessibili concordate per ciascun ruolo.
   - Budget per corsi, libri e conferenze.
-  - Impatto diretto su un prodotto usato dai team operativi ospedalieri.
+  - Impatto diretto su un prodotto in sviluppo con il contributo dei team operativi ospedalieri.
   - Team piccolo e senior con percorsi decisionali brevi.
 hiringProcess:
   - Call introduttiva (30 minuti).
@@ -37,4 +37,4 @@ hiringProcess:
   - Colloquio con il team e il fondatore, poi offerta.
 ---
 
-MindMedix AI costruisce intelligenza operativa predittiva per gli ospedali europei. Aiutiamo i team sanitari ad anticipare carenze di personale e stress operativo senza trattare dati dei pazienti. Il nostro lavoro di ingegneria è privacy-first per design: solo metadati operativi anonimizzati.
+MindMedix AI sta sviluppando un livello indipendente di decision intelligence della forza lavoro per gli ospedali. Lavoriamo con dati operativi concordati sulla forza lavoro e il design iniziale non intende richiedere cartelle cliniche a livello di paziente. Ambito dei dati, salvaguardie e modalità di trattamento vengono definiti con l’ospedale prima della valutazione.

@@ -1,8 +1,6 @@
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { put } from '@vercel/blob'
-import fs from 'fs/promises'
-import path from 'path'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -74,39 +72,28 @@ async function storeContact(data: {
   organization?: string
   interest?: string
   message?: string
-}): Promise<{ id: string; storage: 'blob' | 'local' | 'none' }> {
+}): Promise<{ id: string; stored: boolean }> {
   const id = crypto.randomUUID()
   const now = new Date().toISOString()
   const pathname = `contacts/${now.slice(0, 10)}/${id}.json`
   const record = { id, name: data.name, email: data.email, organization: data.organization, interest: data.interest, message: data.message, submittedAt: now }
 
-  const hasBlobStore = Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID)
-  if (hasBlobStore) {
-    try {
-      await put(pathname, JSON.stringify(record), {
-        access: 'private',
-        addRandomSuffix: false,
-        contentType: 'application/json',
-        token: process.env.BLOB_READ_WRITE_TOKEN,
-      })
-      return { id, storage: 'blob' }
-    } catch (err) {
-      console.error('Blob storage failed, attempting local fallback:', err)
-    }
+  if (!process.env.BLOB_READ_WRITE_TOKEN && !process.env.BLOB_STORE_ID) {
+    return { id, stored: false }
   }
 
-  if (!process.env.VERCEL) {
-    try {
-      const dir = path.join(process.cwd(), 'data', 'contacts')
-      await fs.mkdir(dir, { recursive: true })
-      await fs.writeFile(path.join(dir, `${id}.json`), JSON.stringify(record, null, 2))
-      return { id, storage: 'local' }
-    } catch (err) {
-      console.error('Local storage fallback failed:', err)
-    }
+  try {
+    await put(pathname, JSON.stringify(record), {
+      access: 'private',
+      addRandomSuffix: false,
+      contentType: 'application/json',
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+    })
+    return { id, stored: true }
+  } catch (err) {
+    console.error('Blob storage failed:', err)
+    return { id, stored: false }
   }
-
-  return { id, storage: 'none' }
 }
 
 export async function POST(request: Request) {
@@ -122,9 +109,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
     }
 
-    // 🛡️ Honeypot check: If the hidden 'website' field is filled, it's a bot.
     if (website) {
-      console.warn('Bot submission detected via honeypot.')
       return NextResponse.json({ success: true, id: 'bot_blocked' })
     }
 
@@ -134,14 +119,14 @@ export async function POST(request: Request) {
 
     const stored = await storeContact({ name, email, organization, interest, message })
     const interestLabels: Record<string, string> = {
-      pilot: 'Hospital pilot program',
-      partnership: 'Strategic partnership',
+      pilot: 'Hospital evaluation programme',
+      partnership: 'Founding Hospital Design Partner Programme',
       investment: 'Investment / Funding',
       paper: 'Validation Paper Request',
       other: 'General inquiry',
     }
 
-    let emailSent = false
+    let emailDelivered = false
     let emailError: unknown = null
 
     if (resend) {
@@ -155,7 +140,7 @@ export async function POST(request: Request) {
         <p><strong>Message:</strong></p>
         <p>${escapeHtml(message || '—').replace(/\n/g, '<br>')}</p>
         <hr>
-        <p><small>Sent from mindmedixai.health · Stored via ${stored.storage === 'blob' ? 'Vercel Blob' : stored.storage === 'local' ? 'local filesystem (development)' : 'no durable store configured'}</small></p>
+        <p><small>Sent from mindmedixai.health · ${stored.stored ? 'Stored in private blob storage' : 'No durable store configured'}</small></p>
       `
 
       const { error } = await resend.emails.send({
@@ -166,22 +151,22 @@ export async function POST(request: Request) {
         html,
       })
 
-      emailSent = !error
+      emailDelivered = !error
       emailError = error
     }
 
-    if (!emailSent && stored.storage === 'none') {
+    if (!stored.stored && !emailDelivered) {
       return NextResponse.json(
-        { error: 'We could not store or deliver your message. Please email contact@mindmedixai.health directly.' },
+        { error: 'We could not receive your message. Please email contact@mindmedixai.health directly.' },
         { status: 503 }
       )
     }
 
     if (emailError) {
-      console.error('Resend email error (contact was stored):', emailError)
+      console.error('Resend email error:', emailError)
     }
 
-    return NextResponse.json({ success: true, id: stored.id })
+    return NextResponse.json({ success: true, id: stored.id, stored: stored.stored, emailDelivered })
   } catch (err) {
     console.error('Contact API error:', err)
     return NextResponse.json({ error: 'Failed to process submission' }, { status: 500 })

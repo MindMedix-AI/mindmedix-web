@@ -4,10 +4,14 @@ import StaffingPage from '@/components/pages/StaffingPage'
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const isEn = params.locale === 'en'
   return {
-    title: (isEn ? 'Staffing Agencies' : 'Agenzie di Staffing') + ' | MindMedix AI',
+    title: (isEn ? 'For Staffing Agencies' : 'Per le agenzie per il lavoro') + ' | MindMedix AI',
     description: isEn
-      ? 'How MindMedix coordinates hospital staffing with approved external staffing agencies.'
-      : 'Come MindMedix coordina il staffing ospedaliero con agenzie esterne approvate.',
+      ? 'Explore agency collaboration with MindMedix: structured coordination workflows between hospitals and approved staffing partners, with clear responsibilities, governance, and product maturity.'
+      : 'Esplora la collaborazione con MindMedix: flussi di coordinamento strutturati tra ospedali e agenzie per il lavoro approvate, con responsabilità, governance e maturità del prodotto chiare.',
+  alternates: {
+    canonical: `/${params.locale}/staffing`,
+    languages: { en: `/en/staffing`, it: `/it/staffing`, 'x-default': `/en/staffing` },
+  },
   }
 }
 

@@ -1,10 +1,35 @@
+import { statSync } from 'node:fs'
+import { join } from 'node:path'
 import { MetadataRoute } from 'next'
 import { getAllSlugs } from '@/lib/posts'
 import { getJobSlugs } from '@/lib/careers'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.mindmedixai.health'
-  const now = new Date()
+  const sourceFiles: Record<string, string> = {
+    '': 'src/app/[locale]/page.tsx',
+    '/platform': 'src/components/pages/PlatformPage.tsx',
+    '/hospitals': 'src/components/pages/HospitalsPage.tsx',
+    '/integrations': 'src/components/pages/IntegrationsPage.tsx',
+    '/pilot': 'src/components/pages/PilotPage.tsx',
+    '/research': 'src/components/pages/ResearchPage.tsx',
+    '/security': 'src/components/pages/SecurityPage.tsx',
+    '/staffing': 'src/components/pages/StaffingPage.tsx',
+    '/contact': 'src/components/pages/ContactPage.tsx',
+    '/about': 'src/components/pages/AboutPage.tsx',
+    '/careers': 'src/app/[locale]/careers/page.tsx',
+    '/blog': 'src/app/[locale]/blog/page.tsx',
+    '/team': 'src/app/[locale]/team/page.tsx',
+    '/privacy': 'src/app/[locale]/privacy/page.tsx',
+    '/terms': 'src/app/[locale]/terms/page.tsx',
+  }
+  const lastModifiedFor = (path: string): Date => {
+    try {
+      return statSync(join(process.cwd(), sourceFiles[path] ?? 'src/app/[locale]/layout.tsx')).mtime
+    } catch {
+      return new Date(0)
+    }
+  }
   const locales = ['en', 'it'] as const
 
   const pages: Array<{ path: string; priority: number; changeFreq: MetadataRoute.Sitemap[number]['changeFrequency'] }> = [
@@ -17,10 +42,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/security', priority: 0.8, changeFreq: 'monthly' },
     { path: '/staffing', priority: 0.7, changeFreq: 'monthly' },
     { path: '/contact', priority: 0.8, changeFreq: 'monthly' },
-    { path: '/demo', priority: 0.7, changeFreq: 'monthly' },
     { path: '/about', priority: 0.7, changeFreq: 'monthly' },
     { path: '/careers', priority: 0.8, changeFreq: 'weekly' },
-    { path: '/blog', priority: 0.8, changeFreq: 'weekly' },
+    { path: '/blog', priority: 0.3, changeFreq: 'monthly' },
     { path: '/team', priority: 0.6, changeFreq: 'monthly' },
     { path: '/privacy', priority: 0.3, changeFreq: 'yearly' },
     { path: '/terms', priority: 0.3, changeFreq: 'yearly' },
@@ -36,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternateLanguages['x-default'] = `${baseUrl}/en${page.path}`
       entries.push({
         url,
-        lastModified: now,
+        lastModified: lastModifiedFor(page.path),
         changeFrequency: page.changeFreq,
         priority: page.priority,
         alternates: { languages: alternateLanguages },
@@ -55,7 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
     entries.push({
       url: `${baseUrl}/${locale}/blog/${slug}`,
-      lastModified: now,
+      lastModified: lastModifiedFor('/blog'),
       changeFrequency: 'monthly',
       priority: 0.7,
       alternates: { languages },
@@ -73,7 +97,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
     entries.push({
       url: `${baseUrl}/${locale}/careers/${slug}`,
-      lastModified: now,
+      lastModified: lastModifiedFor('/careers'),
       changeFrequency: 'weekly',
       priority: 0.7,
       alternates: { languages },

@@ -33,15 +33,6 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  async redirects() {
-    return [
-      {
-        source: '/:locale/team',
-        destination: '/:locale/about#team',
-        permanent: true,
-      },
-    ]
-  },
   experimental: {
     outputFileTracingIncludes: {
       '/*': ['./content/**/*'],

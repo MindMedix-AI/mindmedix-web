@@ -24,14 +24,14 @@ const plexMono = IBM_Plex_Mono({
 
 const titles: Record<string, { title: string; description: string }> = {
   en: {
-    title: 'Hospital Workforce Intelligence for European Hospitals | MindMedix AI',
+    title: 'Workforce Decision Intelligence for Hospitals | MindMedix AI',
     description:
-      'MindMedix AI connects hospital workforce data to predictive intelligence, operational planning and coordinated staffing workflows alongside existing systems. Operational intelligence for European hospitals.',
+      'MindMedix is developing an independent workforce decision-intelligence layer for hospitals, working alongside existing systems with human-led decisions.',
   },
   it: {
-    title: 'Intelligenza Operativa per Ospedali Europei | MindMedix AI',
+    title: 'Intelligenza decisionale per la forza lavoro ospedaliera | MindMedix AI',
     description:
-      'MindMedix AI collega i dati di forza lavoro ospedaliera all’intelligence predittiva, alla pianificazione operativa e ai workflow coordinati di staffing accanto ai sistemi esistenti. Intelligenza operativa per ospedali europei.',
+      'MindMedix sta sviluppando un livello indipendente di decision intelligence della forza lavoro per gli ospedali, accanto ai sistemi esistenti e con decisioni guidate dall’uomo.',
   },
 }
 

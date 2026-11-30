@@ -82,7 +82,7 @@ const USECASE_VISUALS = [
           const w = 60 - i * 8
           return <rect key={i} x={216} y={50 + i*18} width={w} height="10" rx="2" fill="rgba(45,140,255,0.25)" stroke="rgba(45,140,255,0.4)" strokeWidth="0.5" />
         })}
-        <text x="248" y="124" textAnchor="middle" fill="#2d8cff" fontSize="9" fontFamily="IBM Plex Mono, monospace" fontWeight="600">94%</text>
+        <text x="248" y="124" textAnchor="middle" fill="#2d8cff" fontSize="9" fontFamily="IBM Plex Mono, monospace" fontWeight="600">HIGH</text>
       </g>
       <text x="160" y="172" textAnchor="middle" fill="rgba(154,160,154,0.6)" fontSize="8" fontFamily="IBM Plex Mono, monospace">
         wards · occupancy heat

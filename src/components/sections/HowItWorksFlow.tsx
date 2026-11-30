@@ -136,12 +136,19 @@ export default function HowItWorksFlow() {
 
         {/* connecting summary line */}
         <Reveal delay={600}>
-          <div className="mt-16 flex items-center justify-center gap-3">
-            <span className="h-px w-12 bg-line" />
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-text-faint">
-              {locale === 'it' ? 'Dati → Intelligenza → Decisione → Misurazione' : 'Data → Intelligence → Decision → Measurement'}
+          <div className="mt-16 flex flex-col items-center justify-center gap-3 text-center">
+            <div className="flex items-center gap-3">
+              <span className="h-px w-12 bg-line" />
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-text-faint">
+                {locale === 'it' ? 'Prevedi → Spiega → Simula → Decidi → Coordina → Impara' : 'Forecast → Explain → Simulate → Decide → Coordinate → Learn'}
+              </p>
+              <span className="h-px w-12 bg-line" />
+            </div>
+            <p className="max-w-2xl text-sm leading-relaxed text-text-muted">
+              {locale === 'it'
+                ? 'Il flusso è supportato da una base dati operativa della forza lavoro concordata: fonti ospedaliere, ambito dati concordato, modello canonico e controlli di qualità supportano l’intero ciclo di decision intelligence.'
+                : 'The workflow is powered by an agreed workforce data foundation: hospital sources, agreed data scope, a canonical workforce operations model, and data quality checks support the entire decision-intelligence loop.'}
             </p>
-            <span className="h-px w-12 bg-line" />
           </div>
         </Reveal>
       </Container>

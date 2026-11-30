@@ -31,8 +31,26 @@ const CAPACITY = [
 ]
 
 const SCENARIOS = [
-  { label: 'Baseline', overtime: '1.9×', agency: 'High', risk: 3 },
-  { label: 'Planned', overtime: '1.25×', agency: 'Low', risk: 1 },
+  {
+    label: 'Baseline',
+    labelIt: 'Scenario base',
+    coverage: 'Capacity pressure',
+    coverageIt: 'Pressione sulla capacità',
+    overtime: 'Higher dependence',
+    overtimeIt: 'Maggiore dipendenza',
+    agency: 'Greater reliance',
+    agencyIt: 'Maggiore ricorso',
+  },
+  {
+    label: 'Alternative',
+    labelIt: 'Scenario alternativo',
+    coverage: 'More stable coverage',
+    coverageIt: 'Copertura più stabile',
+    overtime: 'Lower projected dependence',
+    overtimeIt: 'Minore dipendenza prevista',
+    agency: 'Reduced projected reliance',
+    agencyIt: 'Minore ricorso previsto',
+  },
 ]
 
 export default function WorkforceDashboard({ compact = false, active = 0 }: { compact?: boolean; active?: number }) {
@@ -234,14 +252,12 @@ export default function WorkforceDashboard({ compact = false, active = 0 }: { co
           <div className="mt-3 space-y-2">
             {SCENARIOS.map((s) => (
               <div key={s.label} className="rounded-control border border-line bg-void-surface p-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-text">{s.label}</span>
-                  <span className="font-mono text-[10px] text-text-faint">{s.overtime} OT</span>
-                </div>
-                <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.1em] text-text-faint">
-                  <span>{locale === 'it' ? 'Agenzia' : 'Agency'}: {s.agency}</span>
-                  <span>{locale === 'it' ? 'Rischio' : 'Risk'}: {s.risk}/5</span>
-                </div>
+                <p className="text-xs font-medium text-text">{locale === 'it' ? s.labelIt : s.label}</p>
+                <dl className="mt-2 space-y-1 font-mono text-[10px] uppercase tracking-[0.1em] text-text-faint">
+                  <div className="flex justify-between gap-2"><dt>{locale === 'it' ? 'Copertura' : 'Coverage'}</dt><dd className="text-right text-text-muted normal-case tracking-normal">{locale === 'it' ? s.coverageIt : s.coverage}</dd></div>
+                  <div className="flex justify-between gap-2"><dt>{locale === 'it' ? 'Straordinari' : 'Overtime'}</dt><dd className="text-right text-text-muted normal-case tracking-normal">{locale === 'it' ? s.overtimeIt : s.overtime}</dd></div>
+                  <div className="flex justify-between gap-2"><dt>{locale === 'it' ? 'Staffing esterno' : 'External staffing'}</dt><dd className="text-right text-text-muted normal-case tracking-normal">{locale === 'it' ? s.agencyIt : s.agency}</dd></div>
+                </dl>
               </div>
             ))}
           </div>
@@ -254,14 +270,14 @@ export default function WorkforceDashboard({ compact = false, active = 0 }: { co
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2">
             {[
-              { k: locale === 'it' ? 'Reparti monitorati' : 'Wards monitored', v: '12' },
-              { k: locale === 'it' ? 'Carenze previste' : 'Shortages forecast', v: '3' },
-              { k: locale === 'it' ? 'Capacità disponibile' : 'Capacity available', v: '94%' },
-              { k: locale === 'it' ? 'Pressione aggregata' : 'Aggregate pressure', v: 'Med' },
+              { k: locale === 'it' ? 'Ambito reparti' : 'Ward scope', v: locale === 'it' ? 'Reparti prioritari' : 'Priority wards' },
+              { k: locale === 'it' ? 'Segnali di carenza' : 'Gap signals', v: locale === 'it' ? 'Da rivedere' : 'Under review' },
+              { k: locale === 'it' ? 'Capacità disponibile' : 'Available capacity', v: locale === 'it' ? 'Sotto pressione' : 'Constrained' },
+              { k: locale === 'it' ? 'Revisione' : 'Review', v: locale === 'it' ? 'Guidata dall’uomo' : 'Human-led' },
             ].map((k) => (
               <div key={k.k} className="rounded-control border border-line bg-void-surface p-2.5">
                 <p className="font-mono text-[10px] text-text-faint">{k.k}</p>
-                <p className="mt-1 font-sans text-lg font-light tracking-tight text-text">{k.v}</p>
+                <p className="mt-1 font-sans text-sm font-light tracking-tight text-text">{k.v}</p>
               </div>
             ))}
           </div>

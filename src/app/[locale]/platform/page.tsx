@@ -8,6 +8,10 @@ export async function generateMetadata({ params }: { params: { locale: string } 
     description: isEn
       ? 'MindMedix AI platform: predictive workforce intelligence, workforce resilience monitoring, scenario optimization and staffing coordination for European hospitals.'
       : 'Piattaforma MindMedix AI: intelligenza predittiva della forza lavoro, monitoraggio della resilienza operativa, ottimizzazione di scenari e coordinamento del staffing per ospedali europei.',
+  alternates: {
+    canonical: `/${params.locale}/platform`,
+    languages: { en: `/en/platform`, it: `/it/platform`, 'x-default': `/en/platform` },
+  },
   }
 }
 

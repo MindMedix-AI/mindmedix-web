@@ -1,19 +1,18 @@
 import Nav from '@/components/layout/Nav'
-import Footer from '@/components/layout/Footer'
+import HomeFooter from '@/components/home/HomeFooter'
 import HeroCinematic from '@/components/hero/HeroCinematic'
-import InstitutionalProblem from '@/components/sections/InstitutionalProblem'
-import PlatformCapabilities from '@/components/sections/PlatformCapabilities'
-import HowItWorksFlow from '@/components/sections/HowItWorksFlow'
-import ProductExperience from '@/components/sections/ProductExperience'
-import HospitalUseCases from '@/components/sections/HospitalUseCases'
-import AgencyCollaboration from '@/components/sections/AgencyCollaboration'
-import IntegrationArchitecture from '@/components/sections/IntegrationArchitecture'
-import SecurityResponsibility from '@/components/sections/SecurityResponsibility'
-import ResearchEvidence from '@/components/sections/ResearchEvidence'
-import FounderMessage from '@/components/sections/FounderMessage'
-import PilotProgramme from '@/components/sections/PilotProgramme'
-import FaqSection from '@/components/sections/FaqSection'
-import FinalCta from '@/components/sections/FinalCta'
+import HomeProblem from '@/components/home/HomeProblem'
+import HomeDecisionLoop from '@/components/home/HomeDecisionLoop'
+import HomeCapabilities from '@/components/home/HomeCapabilities'
+import HomeProductPreview from '@/components/home/HomeProductPreview'
+import HomeIntegrationTeaser from '@/components/home/HomeIntegrationTeaser'
+import HomeAiOperations from '@/components/home/HomeAiOperations'
+import HomeIntegrationsDeployment from '@/components/home/HomeIntegrationsDeployment'
+import HomeTrust from '@/components/home/HomeTrust'
+import HomeEvidence from '@/components/home/HomeEvidence'
+import HomeEngagement from '@/components/home/HomeEngagement'
+import HomeFaq from '@/components/home/HomeFaq'
+import HomeFinalCta from '@/components/home/HomeFinalCta'
 
 export default function Home() {
   return (
@@ -21,21 +20,20 @@ export default function Home() {
       <Nav />
       <main id="main-content" tabIndex={-1}>
         <HeroCinematic />
-        <InstitutionalProblem />
-        <PlatformCapabilities />
-        <HowItWorksFlow />
-        <ProductExperience />
-        <HospitalUseCases />
-        <AgencyCollaboration />
-        <IntegrationArchitecture />
-        <SecurityResponsibility />
-        <ResearchEvidence />
-        <FounderMessage />
-        <PilotProgramme />
-        <FaqSection />
-        <FinalCta />
+        <HomeProblem />
+        <HomeDecisionLoop />
+        <HomeCapabilities />
+        <HomeProductPreview />
+        <HomeIntegrationTeaser />
+        <HomeAiOperations />
+        <HomeIntegrationsDeployment />
+        <HomeTrust />
+        <HomeEvidence />
+        <HomeEngagement />
+        <HomeFaq />
+        <HomeFinalCta />
       </main>
-      <Footer />
+      <HomeFooter />
     </>
   )
 }

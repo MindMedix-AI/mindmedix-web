@@ -1,96 +1,87 @@
 # MindMedix AI — Complete Company Profile
 
-> **Website:** https://mindmedixai.health
-> **Email:** contact@mindmedixai.health  
+> **Website:** https://www.mindmedixai.health
+> **Email:** contact@mindmedixai.health
 > **Location:** Ancona, Italy
 > **Founded:** 2024
-> **Founder:** Sassi Hamdi
+> **Founder:** Sassi Hamdi, Founder & CEO
 
 ---
 
 ## What MindMedix AI Does
 
-MindMedix AI delivers predictive operational intelligence for European hospitals. We help healthcare systems anticipate workforce challenges, optimize resources, and improve decision-making through responsible AI.
+MindMedix AI is developing an independent workforce decision-intelligence layer for hospitals. It is intended to help hospital teams understand operational workforce pressure, explore potential scenarios and support better-informed workforce decisions. Hospital professionals retain decision authority.
 
-Our platform forecasts staffing shortages, operational stress, and burnout risks **3 weeks in advance**, giving hospital administrators actionable time to intervene.
+The product is in structured development. Capabilities are at prototype, development or validation stage and are not presented as verified deployments or validated clinical or hospital results.
 
-## Validation
+## Product Maturity
 
-| Metric | Value |
-|--------|-------|
-| Crisis detection recall | 97% |
-| Overall accuracy (LOWO CV) | 97.1% |
-| Validation dataset | 34 real hospital wards |
-| Average savings per prevented crisis | €2,400 |
-| Prediction horizon | 3 weeks |
+| Capability | Status |
+|------------|--------|
+| Predictive Workforce Intelligence | Prototype |
+| Workforce Pressure & Resilience Insights | Under development / validation |
+| Workforce Scenario Simulation | Under validation |
+| AI-Assisted Workforce Analyst | Concept / development |
 
-## Target Audience
+## Evidence and Validation Status
 
-- Hospital directors and administrators
-- Healthcare operations leaders
-- HR directors in healthcare systems
-- Regional health authorities (Italy, Europe)
-- Strategic innovation partners
-- Investors in healthcare AI
+- MindMedix is not currently publishing independently validated predictive-performance figures, guaranteed outcomes, recall, F1 or accuracy figures.
+- Interactive views on the website contain fictional illustrative values. They demonstrate an intended interface and are not real hospital measurements, research results or validated model outputs.
+- Ceschia et al. (2023), "Solving a real-world nurse rostering problem by Simulated Annealing", Operations Research for Health Care 36, 100379, is presented as related academic background in rostering optimisation. It is not MindMedix research, does not represent a research collaboration, and does not validate any MindMedix capability. https://doi.org/10.1016/j.orhc.2023.100379
+- A proposed hospital evaluation approach is described on the Research & Evidence page. It is an approach to be agreed with each hospital, not a completed universal validation protocol.
 
-## Key Problems Solved
+Read the full position at https://www.mindmedixai.health/en/research.
 
-1. **Structural nursing shortage**: 175,000 unfilled positions in Italy alone
-2. **Emergency overtime costs**: €2.4B annual impact from unplanned overtime
-3. **Burnout crisis**: 59% of staff report chronic stress
-4. **Reactive operations**: Most hospitals discover crises only when they occur
+## Intended Workflow
 
-## How It Works
+Connect → Understand → Predict → Simulate → Decide → Learn. A conceptual decision process: agreed data is connected, operational pressure is understood, potential risks are estimated, scenarios are compared, evidence is presented for human review, and outcomes are reviewed against agreed baselines. The stages are not six independently deployed products.
 
-1. **Data ingestion**: Anonymized shift schedules, absenteeism, patient acuity
-2. **Feature engineering**: 30+ operational risk indicators
-3. **Prediction model**: XGBoost multiclass classifier trained on 34 hospital wards
-4. **Alert system**: 3-week-ahead risk flags per ward (green/yellow/red)
-5. **Dashboard**: Board-level operational intelligence interface
+## Scope
+
+Hospital workforce operations, not clinical diagnosis or treatment. This describes the intended scope and does not constitute a formal regulatory classification. The initial design is workforce-focused and does not intend to require patient-level clinical records.
+
+## Data and Governance Position
+
+- Work is intended to use agreed operational workforce data with documented sources, definitions, quality requirements and safeguards.
+- Aggregation is considered where appropriate but does not automatically imply anonymisation.
+- No certification, completed validation, regulatory classification, data-residency guarantee or compliance certification is claimed.
+
+## Areas to Explore With Hospitals
+
+- Anticipating workforce pressure across wards and shifts
+- Understanding operational demand versus available capacity
+- Comparing staffing scenarios against explicit constraints
+- Supporting structured coordination and human-led review
 
 ## Engineering Principles
 
 - Security by Design
-- Privacy by Design (GDPR Art. 89)
+- Privacy by Design
 - Responsible AI
-- Accessibility (WCAG 2.1 AA)
-- Reliability
-- Maintainability
-
-## Compliance & Standards
-
-- GDPR ready
-- EU AI Act ready
-- ISO 27001 readiness (in progress)
-- Not a medical device (no clinical decision support)
-- Zero patient data — only anonymized operational metadata
+- Accessibility
+- Documented limitations and human oversight
 
 ## Technology Stack
 
 | Layer | Technology |
 |-------|-----------|
 | Web frontend | Next.js, TypeScript, React, Tailwind CSS |
-| Backend | NestJS, PostgreSQL, Redis |
-| AI/ML | Python, XGBoost, scikit-learn |
-| Infrastructure | Docker, Kubernetes, Terraform |
-| CI/CD | GitHub Actions, CodeQL |
-| Monitoring | Grafana, Prometheus |
+| Evaluation approach | Documented methods, agreed operational data, structured review |
+| Contact delivery | Resend (when configured) |
+| CI/CD | GitHub Actions |
 
-## Repository Architecture (GitHub)
+## Repository
 
-- **mindmedix-web** (Public): Marketing site, customer dashboard, hospital portal
-- **mindmedix-platform** (Private): Backend APIs, auth, hospital integrations
-- **mindmedix-ai-engine** (Private): Prediction models, inference, evaluation
-- **mindmedix-datasets** (Private): Dataset schemas, synthetic generators
-- **mindmedix-infrastructure** (Private): Docker, K8s, Terraform, monitoring
-- **mindmedix-docs** (Private): Architecture, ADRs, runbooks, compliance
-- **sdk-typescript** (Public): TypeScript SDK for MindMedix AI APIs
-- **sdk-python** (Public): Python SDK for MindMedix AI APIs
+- **mindmedix-web**: this website.
+
+No other repository, integration, deployment, partnership or customer relationship is claimed here.
 
 ## Contact
 
-- Website: https://mindmedixai.health
-- Careers: https://mindmedixai.health/en/careers
+- Website: https://www.mindmedixai.health
+- Research & Evidence: https://www.mindmedixai.health/en/research
+- Careers: https://www.mindmedixai.health/en/careers
+- Founding Hospital Partnership: https://www.mindmedixai.health/en/pilot
 - Email: contact@mindmedixai.health
 - LinkedIn: https://www.linkedin.com/company/mindmedix-ai
 - GitHub: https://github.com/MindMedix-AI

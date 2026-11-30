@@ -27,6 +27,82 @@ function ContactForm({ initialInterest }: { initialInterest: string }) {
   const searchParams = useSearchParams()
   const request = searchParams.get('request')
 
+  const copy = isIt
+    ? {
+        eyebrow: 'Contatto',
+        title: 'Parlaci del tuo ospedale.',
+        intro:
+          'Condividi il contesto operativo che vuoi supportare con il livello di intelligence. Il team risponde con ambito, aspettative e prossimi passi.',
+        directTitle: 'Canale diretto',
+        directBody: 'Per domande operative urgenti, scrivi direttamente al team:',
+        nextTitle: 'Cosa succede dopo',
+        nextSteps: [
+          '1. Esaminiamo il tuo contesto operativo (ambito dati concordato, nessuna cartella clinica richiesta nel design iniziale).',
+          '2. Valutiamo l’idoneità a una partnership fondatrice di progettazione e l’ambito di valutazione.',
+          '3. Concordiamo insieme ambito, governance, tempistiche e criteri di successo.',
+        ],
+        receivedEyebrow: 'Richiesta ricevuta',
+        receivedTitle: 'Grazie. Leggiamo ogni richiesta con attenzione.',
+        receivedBody:
+          'Il team di valutazione esamina ogni richiesta in base alla capacità attuale.',
+        name: 'Nome e cognome',
+        email: 'Email di lavoro',
+        organization: 'Organizzazione',
+        interest: 'Interesse',
+        message: 'Messaggio',
+        messagePlaceholder: 'Descrivi il contesto operativo, i reparti di interesse o le domande di valutazione.',
+        interests: {
+          pilot: 'Programma di valutazione ospedaliera',
+          partnership: 'Programma di partnership con gli ospedali fondatori',
+          investment: 'Investimento / funding',
+          paper: 'Richiesta paper di validazione',
+          other: 'Richiesta generale',
+        },
+        warning:
+          'Non includere informazioni sui pazienti, cartelle cliniche, identificativi dei dipendenti o altri dati personali sensibili in questo modulo.',
+        privacy: 'Informativa sulla privacy',
+        send: 'Invia messaggio',
+        sending: 'Invio in corso…',
+        error: 'Non è stato possibile ricevere il messaggio in questo momento. Scrivi direttamente a contact@mindmedixai.health.',
+      }
+    : {
+        eyebrow: 'Contact',
+        title: 'Tell us about your hospital.',
+        intro:
+          'Share the operational context you want the intelligence layer to support. The team responds with scope, expectations, and next steps.',
+        directTitle: 'Direct channel',
+        directBody: 'For time-sensitive operational questions, write to the team directly:',
+        nextTitle: 'What happens next',
+        nextSteps: [
+          '1. We review your operational context (agreed data scope; no clinical records required in the initial design).',
+          '2. We assess fit for a founding design partnership and evaluation scope.',
+          '3. We agree together on scope, governance, timeline, and success criteria.',
+        ],
+        receivedEyebrow: 'Request received',
+        receivedTitle: 'Thank you. We read every request carefully.',
+        receivedBody:
+          'The evaluation team reviews each request against current capacity.',
+        name: 'Full name',
+        email: 'Work email',
+        organization: 'Organisation',
+        interest: 'Interest',
+        message: 'Message',
+        messagePlaceholder: 'Describe the operational context, wards of interest, or evaluation questions.',
+        interests: {
+          pilot: 'Hospital evaluation programme',
+          partnership: 'Founding Hospital Design Partner Programme',
+          investment: 'Investment / funding',
+          paper: 'Validation paper request',
+          other: 'General inquiry',
+        },
+        warning:
+          'Please do not include patient information, clinical records, employee identifiers or other sensitive personal data in this form.',
+        privacy: 'Privacy Policy',
+        send: 'Send message',
+        sending: 'Sending…',
+        error: 'We could not receive your message right now. Please email contact@mindmedixai.health directly.',
+      }
+
   useEffect(() => {
     if (request === 'paper') {
       setFormData((prev) => ({ ...prev, interest: 'paper' }))
@@ -47,7 +123,7 @@ function ContactForm({ initialInterest }: { initialInterest: string }) {
       if (!res.ok) throw new Error(data.error || 'Failed to send')
       setSubmitted(true)
     } catch {
-      setError('We could not send your message right now. Please try again in a few moments.')
+      setError(copy.error)
     } finally {
       setLoading(false)
     }
@@ -64,28 +140,25 @@ function ContactForm({ initialInterest }: { initialInterest: string }) {
       <Container>
         <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-signal-critical">Contact</p>
-            <h2 id="contact-title" className="mt-6 font-sans text-display-md text-balance text-text">
-              Tell us about your hospital.
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-text-muted">
-              Share the operational context you want the intelligence layer to support. The pilot team responds with
-              scope, expectations and next steps.
-            </p>
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-signal-critical">{copy.eyebrow}</p>
+            <h1 id="contact-title" className="mt-6 font-sans text-display-md text-balance text-text">
+              {copy.title}
+            </h1>
+            <p className="mt-6 text-lg leading-relaxed text-text-muted">{copy.intro}</p>
             <div className="mt-10 space-y-6">
               <div className="rounded-card border border-line bg-void-surface p-8">
-                <h3 className="font-sans text-lg font-light tracking-tight text-text">Direct channel</h3>
-                <p className="mt-3 text-sm text-text-muted">For time-sensitive operational questions, write to the team directly:</p>
+                <h3 className="font-sans text-lg font-light tracking-tight text-text">{copy.directTitle}</h3>
+                <p className="mt-3 text-sm text-text-muted">{copy.directBody}</p>
                 <a href="mailto:contact@mindmedixai.health" className="mt-3 inline-block text-base text-accent-bright hover:text-accent">
                   contact@mindmedixai.health
                 </a>
               </div>
               <div className="rounded-card border border-line bg-void-surface p-8">
-                <h3 className="font-sans text-lg font-light tracking-tight text-text">What happens next</h3>
+                <h3 className="font-sans text-lg font-light tracking-tight text-text">{copy.nextTitle}</h3>
                 <ol className="mt-4 space-y-2 text-sm text-text-muted">
-                  <li>1. We review your operational context (no clinical data required).</li>
-                  <li>2. We map it against current pilot capacity.</li>
-                  <li>3. We propose scope, timeline and success measures.</li>
+                  {copy.nextSteps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
                 </ol>
               </div>
             </div>
@@ -100,51 +173,47 @@ function ContactForm({ initialInterest }: { initialInterest: string }) {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <p className="mt-8 font-mono text-xs uppercase tracking-[0.14em] text-signal-stable">Request received</p>
-                  <h2 id="contact-thanks" className="mt-6 font-sans text-display-md text-balance text-text">
-                    Thank you — we read every request carefully.
-                  </h2>
-                  <p className="mt-6 text-lg text-text-muted">
-                    The founding hospital pilot team reviews each request against current pilot capacity. We will reply
-                    within two working days.
-                  </p>
+                  <p className="mt-8 font-mono text-xs uppercase tracking-[0.14em] text-signal-stable">{copy.receivedEyebrow}</p>
+                  <h1 id="contact-thanks" className="mt-6 font-sans text-display-md text-balance text-text">
+                    {copy.receivedTitle}
+                  </h1>
+                  <p className="mt-6 text-lg text-text-muted">{copy.receivedBody}</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="grid gap-6">
-                  <Field label="Full name" name="name" required value={formData.name} onChange={handleChange} autoComplete="name" />
-                  <Field label="Work email" name="email" type="email" required value={formData.email} onChange={handleChange} autoComplete="email" />
-                  <Field label="Organisation" name="organization" value={formData.organization} onChange={handleChange} autoComplete="organization" />
-                  <Field label="Interest" name="interest" value={formData.interest} onChange={handleChange}>
+                  <Field label={copy.name} name="name" required value={formData.name} onChange={handleChange} autoComplete="name" />
+                  <Field label={copy.email} name="email" type="email" required value={formData.email} onChange={handleChange} autoComplete="email" />
+                  <Field label={copy.organization} name="organization" value={formData.organization} onChange={handleChange} autoComplete="organization" />
+                  <Field label={copy.interest} name="interest" value={formData.interest} onChange={handleChange}>
                     <select
                       name="interest"
                       value={formData.interest}
                       onChange={handleChange}
                       className="w-full rounded-control border border-line-strong bg-void px-4 py-3 text-base text-text focus:border-accent focus:outline-none"
                     >
-                      <option value="pilot">Hospital pilot programme</option>
-                      <option value="partnership">Strategic partnership</option>
-                      <option value="investment">Investment / funding</option>
-                      <option value="paper">Validation paper request</option>
-                      <option value="other">General inquiry</option>
+                      <option value="pilot">{copy.interests.pilot}</option>
+                      <option value="partnership">{copy.interests.partnership}</option>
+                      <option value="investment">{copy.interests.investment}</option>
+                      <option value="paper">{copy.interests.paper}</option>
+                      <option value="other">{copy.interests.other}</option>
                     </select>
                   </Field>
-                  <Field label="Message" name="message" value={formData.message} onChange={handleChange}>
+                  <Field label={copy.message} name="message" value={formData.message} onChange={handleChange}>
                     <textarea
                       name="message"
                       rows={5}
                       value={formData.message}
                       onChange={handleChange}
+                      placeholder={copy.messagePlaceholder}
                       className="w-full rounded-control border border-line-strong bg-void px-4 py-3 text-base text-text placeholder-text-faint focus:border-accent focus:outline-none"
                     />
                   </Field>
                   <input type="text" name="website" value={formData.website} onChange={handleChange} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
                   <p className="text-xs leading-relaxed text-text-muted">
-                    {isIt
-                      ? 'Non includere informazioni sui pazienti, cartelle cliniche o dati personali sensibili in questo modulo. '
-                      : 'Please do not include patient information, clinical records, or sensitive personal data in this form. '}
+                    {copy.warning}{' '}
                     <Link href={`/${locale}/privacy`} className="text-accent-bright underline-offset-2 hover:underline">
-                      {isIt ? 'Informativa sulla privacy' : 'Privacy Policy'}
+                      {copy.privacy}
                     </Link>
                   </p>
 
@@ -159,7 +228,7 @@ function ContactForm({ initialInterest }: { initialInterest: string }) {
                     disabled={loading}
                     className="inline-flex w-full items-center justify-center rounded-pill bg-paper px-8 py-4 text-base font-medium text-ink transition duration-slow ease-out hover:bg-paper-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 disabled:opacity-60"
                   >
-                    {loading ? 'Sending…' : 'Send message'}
+                    {loading ? copy.sending : copy.send}
                   </button>
                 </form>
               )}

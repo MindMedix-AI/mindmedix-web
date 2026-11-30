@@ -4,37 +4,70 @@ import Link from 'next/link'
 import { useLanguage } from '@/context/LanguageContext'
 import { site } from '@/content/site'
 
-const columns = [
-  {
-    title: 'Platform',
-    links: [
-      { href: '/platform', label: 'Overview' },
-      { href: '/hospitals', label: 'Hospitals' },
-      { href: '/staffing', label: 'Staffing agencies' },
-      { href: '/integrations', label: 'Integrations' },
-    ],
-  },
-  {
-    title: 'Company',
-    links: [
-      { href: '/about', label: 'About' },
-      { href: '/pilot', label: 'Pilot programme' },
-      { href: '/contact', label: 'Contact' },
-    ],
-  },
-  {
-    title: 'Resources',
-    links: [
-      { href: '/research', label: 'Research & evidence' },
-      { href: '/security', label: 'Security & compliance' },
-      { href: '/blog', label: 'Insights' },
-    ],
-  },
-]
-
 export default function Footer() {
   const { locale } = useLanguage()
+  const isIt = locale === 'it'
   const t = (path: string) => `/${locale}${path}`
+
+  const columns = isIt
+    ? [
+        {
+          title: 'Piattaforma',
+          links: [
+            { href: '/platform', label: 'Panoramica' },
+            { href: '/hospitals', label: 'Ospedali' },
+            { href: '/staffing', label: 'Agenzie per il lavoro' },
+            { href: '/integrations', label: 'Integrazioni' },
+          ],
+        },
+        {
+          title: 'Azienda',
+          links: [
+            { href: '/about', label: 'Chi siamo' },
+            { href: '/team', label: 'Leadership' },
+            { href: '/pilot', label: 'Partnership con gli ospedali fondatori' },
+            { href: '/careers', label: 'Lavora con noi' },
+            { href: '/contact', label: 'Contatto' },
+          ],
+        },
+        {
+          title: 'Risorse',
+          links: [
+            { href: '/research', label: 'Ricerca ed evidenze' },
+            { href: '/security', label: 'Sicurezza e privacy' },
+            { href: '/blog', label: 'Approfondimenti' },
+          ],
+        },
+      ]
+    : [
+        {
+          title: 'Platform',
+          links: [
+            { href: '/platform', label: 'Overview' },
+            { href: '/hospitals', label: 'Hospitals' },
+            { href: '/staffing', label: 'Staffing agencies' },
+            { href: '/integrations', label: 'Integrations' },
+          ],
+        },
+        {
+          title: 'Company',
+          links: [
+            { href: '/about', label: 'About' },
+            { href: '/team', label: 'Leadership' },
+            { href: '/pilot', label: 'Founding Hospital Partnership' },
+            { href: '/careers', label: 'Careers' },
+            { href: '/contact', label: 'Contact' },
+          ],
+        },
+        {
+          title: 'Resources',
+          links: [
+            { href: '/research', label: 'Research & evidence' },
+            { href: '/security', label: 'Security & privacy' },
+            { href: '/blog', label: 'Insights' },
+          ],
+        },
+      ]
 
   return (
     <footer className="bg-void">
@@ -44,7 +77,9 @@ export default function Footer() {
             <div>
               <p className="font-sans text-3xl font-300 tracking-tight text-paper">MindMedix AI</p>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-text-muted">
-                Hospital workforce intelligence &amp; orchestration platform for European hospitals.
+                {isIt
+                  ? 'Intelligenza decisionale per la gestione della forza lavoro ospedaliera.'
+                  : 'Workforce decision intelligence for hospitals.'}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
@@ -69,12 +104,12 @@ export default function Footer() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-6 px-6 py-10 md:flex-row md:items-center">
           <p className="text-sm text-text-faint">
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
+            © {new Date().getFullYear()} {site.name}. {isIt ? 'Tutti i diritti riservati.' : 'All rights reserved.'}
           </p>
           <div className="flex gap-8">
-            <Link href={t('/privacy')} className="text-sm text-text-muted hover:text-text">Privacy</Link>
-            <Link href={t('/terms')} className="text-sm text-text-muted hover:text-text">Terms</Link>
-            <Link href={t('/security')} className="text-sm text-text-muted hover:text-text">Security</Link>
+            <Link href={t('/privacy')} className="text-sm text-text-muted hover:text-text">{isIt ? 'Privacy' : 'Privacy'}</Link>
+            <Link href={t('/terms')} className="text-sm text-text-muted hover:text-text">{isIt ? 'Termini' : 'Terms'}</Link>
+            <Link href={t('/security')} className="text-sm text-text-muted hover:text-text">{isIt ? 'Sicurezza' : 'Security'}</Link>
           </div>
         </div>
       </div>

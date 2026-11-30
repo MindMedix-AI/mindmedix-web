@@ -184,12 +184,14 @@ export function Field({
 }
 
 export function SectionHeader({
+  id,
   eyebrow,
   title,
   lead,
   align = 'left',
   tone = 'dark',
 }: {
+  id?: string
   eyebrow?: string
   title: string
   lead?: string
@@ -202,7 +204,7 @@ export function SectionHeader({
   return (
     <div className={`max-w-3xl ${align === 'center' ? 'mx-auto text-center' : ''}`}>
       {eyebrow ? <Eyebrow className={`mb-4 ${eyebrowColor}`}>{eyebrow}</Eyebrow> : null}
-      <h2 className={`font-sans text-display-md text-balance ${titleColor}`}>{title}</h2>
+      <h2 id={id} className={`font-sans text-display-md text-balance ${titleColor}`}>{title}</h2>
       {lead ? <p className={`mt-6 text-lg leading-relaxed ${leadColor}`}>{lead}</p> : null}
     </div>
   )
