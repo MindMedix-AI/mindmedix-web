@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import Header from '@/components/Header'
-import Footer from '@/components/Footer'
+import Nav from '@/components/layout/Nav'
+import Footer from '@/components/layout/Footer'
 import { getPost, getPosts, getAuthor, getAllSlugs } from '@/lib/posts'
 import { mdxComponents } from '@/components/mdx'
 import { MDXRemote } from 'next-mdx-remote/rsc'
@@ -23,7 +23,14 @@ export async function generateMetadata({
   if (!post) return {}
 
   const description = post.description
-  const image = post.image || 'https://mindmedixai.health/mindmedix_ai_cover.jpeg'
+  const image = post.image || 'https://www.mindmedixai.health/mindmedix_ai_cover.jpeg'
+  const otherLocale = locale === 'en' ? 'it' : 'en'
+  const hasTranslation = getAllSlugs().some((entry) => entry.slug === slug && entry.locale === otherLocale)
+  const languages: Record<string, string> = { [locale]: `/${locale}/blog/${slug}` }
+  if (hasTranslation) {
+    languages[otherLocale] = `/${otherLocale}/blog/${slug}`
+    languages['x-default'] = `/en/blog/${slug}`
+  }
 
   return {
     title: post.title,
@@ -45,6 +52,7 @@ export async function generateMetadata({
     },
     alternates: {
       canonical: `/${locale}/blog/${slug}`,
+      languages,
       types: {
         'application/rss+xml': '/feed.xml',
       },
@@ -80,7 +88,7 @@ export default async function BlogPostPage({
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.description,
-    image: post.image || 'https://mindmedixai.health/mindmedix_ai_cover.jpeg',
+    image: post.image || 'https://www.mindmedixai.health/mindmedix_ai_cover.jpeg',
     datePublished: post.date,
     author: post.author
       ? {
@@ -91,9 +99,9 @@ export default async function BlogPostPage({
     publisher: {
       '@type': 'Organization',
       name: 'MindMedix AI',
-      logo: { '@type': 'ImageObject', url: 'https://mindmedixai.health/logo.png' },
+      logo: { '@type': 'ImageObject', url: 'https://www.mindmedixai.health/logo.png' },
     },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': `https://mindmedixai.health/${locale}/blog/${slug}` },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `https://www.mindmedixai.health/${locale}/blog/${slug}` },
   }
 
   return (
@@ -102,7 +110,7 @@ export default async function BlogPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Header />
+      <Nav />
       <main id="main-content" tabIndex={-1}>
         <article>
           <section className="pt-32 pb-12 px-6">

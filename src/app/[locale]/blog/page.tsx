@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Header from '@/components/Header'
-import Footer from '@/components/Footer'
+import Nav from '@/components/layout/Nav'
+import Footer from '@/components/layout/Footer'
 import BlogCard from '@/components/BlogCard'
 import BlogSidebar from '@/components/BlogSidebar'
 import { getPosts, getAllAuthors } from '@/lib/posts'
@@ -11,7 +11,7 @@ const POSTS_PER_PAGE = 9
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   const isEn = locale === 'en'
   return {
-    title: isEn ? 'Blog — Insights on Healthcare AI & Operations' : 'Blog — Approfondimenti su AI Sanitaria e Operazioni Ospedaliere',
+    title: isEn ? 'Blog: Insights on Healthcare AI & Operations' : 'Blog: Approfondimenti su AI Sanitaria e Operazioni Ospedaliere',
     description: isEn
       ? 'Expert insights on predictive workforce intelligence, hospital operations optimization, AI in healthcare, and operational efficiency for European hospitals.'
       : 'Approfondimenti su intelligenza operativa predittiva, ottimizzazione delle operazioni ospedaliere, AI in sanità e efficienza operativa per ospedali europei.',
@@ -23,6 +23,11 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     },
     alternates: {
       canonical: `/${locale}/blog`,
+    languages: {
+      en: '/en/blog',
+      it: '/it/blog',
+      'x-default': '/en/blog',
+    },
       types: {
         'application/rss+xml': '/feed.xml',
       },
@@ -57,7 +62,7 @@ export default function BlogPage({
 
   return (
     <>
-      <Header />
+      <Nav />
       <main id="main-content" tabIndex={-1}>
         <section className="pt-32 pb-16 px-6">
           <div className="max-w-7xl mx-auto">

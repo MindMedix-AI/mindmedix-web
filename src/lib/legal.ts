@@ -7,7 +7,7 @@ export const privacyContent: Record<Locale, { title: string; lastUpdated: string
     sections: [
       {
         title: '1. Titolare del trattamento',
-        content: 'MindMedix AI (di seguito "noi", "nostro" o "MindMedix") è un\'iniziativa di intelligenza artificiale sanitaria con sede ad Ancona, Italia. Siamo responsabili del trattamento dei dati personali raccolti attraverso questo sito web e i nostri servizi.',
+        content: 'MindMedix AI (di seguito "noi", "nostro" o "MindMedix") è un\'iniziativa di intelligenza artificiale sanitaria Siamo responsabili del trattamento dei dati personali raccolti attraverso questo sito web e i nostri servizi.',
       },
       {
         title: '2. Dati che raccogliamo',
@@ -34,8 +34,12 @@ export const privacyContent: Record<Locale, { title: string; lastUpdated: string
         content: 'Utilizziamo cookie essenziali per il funzionamento del sito e cookie analytics per comprendere come viene utilizzato. Puoi gestire le preferenze sui cookie tramite le impostazioni del tuo browser.',
       },
       {
-        title: '8. Contatti',
-        content: 'Per domande su questa informativa o sul trattamento dei dati: contact@mindmedixai.health. MindMedix AI, Ancona, Italia.',
+        title: '8. Dati dei candidati e recruitment',
+        content: 'Quando invii una candidatura attraverso la pagina Carriere raccogliamo i dati che fornisci volontariamente: nome, email, telefono, località, link professionali (LinkedIn, portfolio), disponibilità, permesso di lavoro, lettera di presentazione e curriculum vitae. La base giuridica è il consenso e l\'esecuzione di misure precontrattuali. I curricula sono archiviati in modo privato su Vercel Blob e le notifiche interne sono inviate tramite Resend. Conserviamo le candidature per un massimo di 6 mesi dalla ricezione, salvo consenso a una conservazione più lunga o obblighi legali. Non richiediamo dati sanitari o altre categorie particolari di dati. Per accesso, rettifica, cancellazione o revoca del consenso: privacy@mindmedixai.health.',
+      },
+      {
+        title: '9. Contatti',
+        content: 'Per domande su questa informativa o sul trattamento dei dati: contact@mindmedixai.health. MindMedix AI.',
       },
     ],
   },
@@ -45,7 +49,7 @@ export const privacyContent: Record<Locale, { title: string; lastUpdated: string
     sections: [
       {
         title: '1. Data Controller',
-        content: 'MindMedix AI ("we", "our", or "MindMedix") is a healthcare AI initiative based in Ancona, Italy. We are responsible for the processing of personal data collected through this website and our services.',
+        content: 'MindMedix AI ("we", "our", or "MindMedix") is a healthcare AI initiative. We are responsible for the processing of personal data collected through this website and our services.',
       },
       {
         title: '2. Data We Collect',
@@ -72,8 +76,12 @@ export const privacyContent: Record<Locale, { title: string; lastUpdated: string
         content: 'We use essential cookies for site functionality and analytics cookies to understand how the site is used. You can manage cookie preferences through your browser settings.',
       },
       {
-        title: '8. Contact',
-        content: 'For questions about this policy or data processing: contact@mindmedixai.health. MindMedix AI, Ancona, Italy.',
+        title: '8. Candidate and Recruitment Data',
+        content: 'When you submit an application through the Careers page, we collect the data you provide voluntarily: name, email, phone, location, professional links (LinkedIn, portfolio), availability, work authorization, cover letter, and CV. The legal basis is consent and the performance of pre-contractual measures. CVs are stored privately on Vercel Blob and internal notifications are sent via Resend. We retain applications for a maximum of 6 months from receipt, unless you consent to longer retention or legal obligations require otherwise. We do not request health data or other special categories of data. For access, rectification, erasure, or withdrawal of consent: privacy@mindmedixai.health.',
+      },
+      {
+        title: '9. Contact',
+        content: 'For questions about this policy or data processing: contact@mindmedixai.health. MindMedix AI.',
       },
     ],
   },
@@ -86,7 +94,7 @@ export const termsContent: Record<Locale, { title: string; lastUpdated: string; 
     sections: [
       {
         title: '1. Accettazione',
-        content: 'L\'accesso e l\'utilizzo del sito web mindmedixai.health (il "Sito") e dei relativi servizi sono regolati dai presenti Termini e Condizioni ("Termini"). Utilizzando il Sito, accetti questi Termini. Se non accetti, non utilizzare il Sito.',
+        content: 'L\'accesso e l\'utilizzo del sito web www.mindmedixai.health (il "Sito") e dei relativi servizi sono regolati dai presenti Termini e Condizioni ("Termini"). Utilizzando il Sito, accetti questi Termini. Se non accetti, non utilizzare il Sito.',
       },
       {
         title: '2. Servizi',
@@ -114,11 +122,11 @@ export const termsContent: Record<Locale, { title: string; lastUpdated: string; 
       },
       {
         title: '8. Legge applicabile e foro',
-        content: 'Questi Termini sono regolati dalla legge italiana. Per qualsiasi controversia sarà competente il foro di Ancona.',
+        content: 'Questi Termini sono regolati dalla legge italiana. Per qualsiasi controversia sarà competente il foro competente.',
       },
       {
         title: '9. Contatti',
-        content: 'Per domande sui presenti Termini: contact@mindmedixai.health. MindMedix AI, Ancona, Italia.',
+        content: 'Per domande sui presenti Termini: contact@mindmedixai.health. MindMedix AI.',
       },
     ],
   },
@@ -128,7 +136,7 @@ export const termsContent: Record<Locale, { title: string; lastUpdated: string; 
     sections: [
       {
         title: '1. Acceptance',
-        content: 'Access to and use of the website mindmedixai.health (the "Site") and related services are governed by these Terms and Conditions ("Terms"). By using the Site, you accept these Terms. If you do not accept, do not use the Site.',
+        content: 'Access to and use of the website www.mindmedixai.health (the "Site") and related services are governed by these Terms and Conditions ("Terms"). By using the Site, you accept these Terms. If you do not accept, do not use the Site.',
       },
       {
         title: '2. Services',
@@ -156,11 +164,11 @@ export const termsContent: Record<Locale, { title: string; lastUpdated: string; 
       },
       {
         title: '8. Governing Law and Jurisdiction',
-        content: 'These Terms are governed by Italian law. For any dispute, the courts of Ancona shall have exclusive jurisdiction.',
+        content: 'These Terms are governed by Italian law. For any dispute, the competent courts shall have jurisdiction.',
       },
       {
         title: '9. Contact',
-        content: 'For questions about these Terms: contact@mindmedixai.health. MindMedix AI, Ancona, Italy.',
+        content: 'For questions about these Terms: contact@mindmedixai.health. MindMedix AI.',
       },
     ],
   },

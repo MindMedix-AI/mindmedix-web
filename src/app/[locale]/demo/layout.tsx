@@ -6,16 +6,18 @@ export async function generateMetadata(
   const isEn = locale === 'en'
   return {
     title: isEn
-      ? 'Live Demo — MindMedix AI | Hospital Staffing Risk Prediction'
-      : 'Demo Live — MindMedix AI | Previsione Rischio Personale Ospedaliero',
+      ? 'Product Experience | MindMedix AI'
+      : 'Esperienza prodotto | MindMedix AI',
     description: isEn
-      ? 'Interactive demo: see how MindMedix AI predicts staffing crises 3 weeks in advance. 97% crisis recall. Validated on 34 real Italian hospital wards.'
-      : 'Demo interattiva: scopri come MindMedix AI prevede le crisi del personale 3 settimane prima. 97% di rilevamento. Validato su 34 reparti reali.',
+      ? 'The illustrative MindMedix product experience uses fictional data. The earlier demonstration with performance figures is retired.'
+      : 'L’esperienza prodotto illustrativa di MindMedix usa dati fittizi. La precedente demo con cifre di performance è stata ritirata.',
     alternates: {
       canonical: `/${locale}/demo`,
-      types: {
-        'application/rss+xml': '/feed.xml',
-      },
+    languages: {
+      en: '/en/demo',
+      it: '/it/demo',
+      'x-default': '/en/demo',
+    },
     },
   }
 }

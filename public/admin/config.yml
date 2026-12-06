@@ -76,3 +76,61 @@ collections:
       - {label: "Bio", name: "bio", widget: "text"}
       - {label: "Avatar", name: "avatar", widget: "image", required: false}
       - {label: "LinkedIn", name: "linkedin", widget: "string", required: false}
+
+  - name: "careers_en"
+    label: "Careers (English)"
+    label_singular: "Job"
+    folder: "content/careers/en"
+    create: true
+    delete: true
+    preview_path: "en/careers/{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{title}} — {{department}}"
+    sortable_fields: ["postedAt", "title"]
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Department", name: "department", widget: "string"}
+      - {label: "Location", name: "location", widget: "string"}
+      - {label: "Employment Type", name: "employmentType", widget: "select", options: ["full-time", "part-time", "contract", "internship"]}
+      - {label: "Work Mode", name: "remote", widget: "select", options: ["onsite", "hybrid", "remote"], required: false}
+      - {label: "Salary Range", name: "salaryRange", widget: "string", required: false, hint: "Example: €48k–€68k. Leave empty to hide."}
+      - {label: "Summary", name: "summary", widget: "text"}
+      - {label: "Posted At", name: "postedAt", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false}
+      - {label: "Closing Date", name: "closingDate", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false}
+      - {label: "Active", name: "active", widget: "boolean", default: true}
+      - {label: "Responsibilities", name: "responsibilities", widget: "list"}
+      - {label: "Requirements", name: "requirements", widget: "list"}
+      - {label: "Nice To Have", name: "niceToHave", widget: "list", required: false}
+      - {label: "Benefits", name: "benefits", widget: "list", required: false}
+      - {label: "Hiring Process", name: "hiringProcess", widget: "list", required: false}
+      - {label: "Intro", name: "body", widget: "markdown", required: false}
+
+  - name: "careers_it"
+    label: "Carriere (Italiano)"
+    label_singular: "Posizione"
+    folder: "content/careers/it"
+    create: true
+    delete: true
+    preview_path: "it/careers/{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{title}} — {{department}}"
+    sortable_fields: ["postedAt", "title"]
+    fields:
+      - {label: "Titolo", name: "title", widget: "string"}
+      - {label: "Dipartimento", name: "department", widget: "string"}
+      - {label: "Sede", name: "location", widget: "string"}
+      - {label: "Tipo di contratto", name: "employmentType", widget: "select", options: ["full-time", "part-time", "contract", "internship"]}
+      - {label: "Modalità di lavoro", name: "remote", widget: "select", options: ["onsite", "hybrid", "remote"], required: false}
+      - {label: "Fascia retributiva", name: "salaryRange", widget: "string", required: false, hint: "Esempio: €48k–€68k. Lasciare vuoto per nascondere."}
+      - {label: "Sintesi", name: "summary", widget: "text"}
+      - {label: "Data pubblicazione", name: "postedAt", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false}
+      - {label: "Data chiusura", name: "closingDate", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false}
+      - {label: "Attiva", name: "active", widget: "boolean", default: true}
+      - {label: "Responsabilità", name: "responsibilities", widget: "list"}
+      - {label: "Requisiti", name: "requirements", widget: "list"}
+      - {label: "Plus", name: "niceToHave", widget: "list", required: false}
+      - {label: "Benefit", name: "benefits", widget: "list", required: false}
+      - {label: "Processo di selezione", name: "hiringProcess", widget: "list", required: false}
+      - {label: "Introduzione", name: "body", widget: "markdown", required: false}

@@ -6,25 +6,29 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/'],
+        disallow: ['/api/', '/admin/'],
       },
       {
         userAgent: 'CCBot',
         allow: ['/', '/llms.txt', '/llms-full.txt'],
+        disallow: ['/api/', '/admin/'],
       },
       {
         userAgent: 'GPTBot',
         allow: ['/', '/llms.txt', '/llms-full.txt'],
+        disallow: ['/api/', '/admin/'],
       },
       {
         userAgent: 'Claude-Web',
         allow: ['/', '/llms.txt', '/llms-full.txt'],
+        disallow: ['/api/', '/admin/'],
       },
       {
         userAgent: 'PerplexityBot',
         allow: ['/', '/llms.txt', '/llms-full.txt'],
+        disallow: ['/api/', '/admin/'],
       },
     ],
-    sitemap: 'https://mindmedixai.health/sitemap.xml',
+    sitemap: 'https://www.mindmedixai.health/sitemap.xml',
   }
 }
